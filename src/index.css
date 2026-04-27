@@ -1,0 +1,1661 @@
+@font-face {
+  font-family: 'Altone Trial';
+  src: url('/fonts/AltoneTrial-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TT Firs Neue Trial';
+  src: url('/fonts/TT Firs Neue Trial Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TT Firs Neue Trial';
+  src: url('/fonts/TT Firs Neue Trial Bold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TT Firs Neue Trial';
+  src: url('/fonts/TT Firs Neue Trial Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TT Firs Neue Trial';
+  src: url('/fonts/TT Firs Neue Trial ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TT Firs Neue Trial';
+  src: url('/fonts/TT Firs Neue Trial Black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg-color: #000000;
+  --text-color: #ffffff;
+  --text-muted: #888888;
+  --accent-color: #3100ff;
+  --accent-light: #522cf0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Altone Trial', sans-serif;
+  overflow: hidden;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+input {
+  font-family: inherit;
+}
+
+.accent-color-text {
+  color: var(--accent-color);
+  font-weight: bold;
+}
+
+/* Custom Cursor */
+.cursor-blob {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9000;
+  opacity: 1;
+  /* Particles manage their own fading alpha */
+  transition: opacity 0.3s ease;
+}
+
+.hero-logo-container {
+  width: 100vw;
+  height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: visible;
+  margin: 20px 0;
+}
+
+@media (min-width: 768px) {
+  .hero-logo-container {
+    height: 80vh;
+  }
+}
+
+.layout-container {
+  width: 100%;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.section {
+  width: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Hero Section */
+.section-hero {
+  min-height: 100vh;
+  justify-content: center;
+  padding: 80px 20px 40px;
+}
+
+.hero-top-text {
+  position: absolute;
+  top: 40px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 12px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.glitch-logo-container {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 40px 0;
+  transform: rotate(-5deg);
+}
+
+@media (min-width: 768px) {
+  .glitch-logo-container {
+    width: 500px;
+    height: 500px;
+  }
+}
+
+.glitch-text {
+  font-size: 4rem;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  text-align: center;
+  position: relative;
+  mix-blend-mode: difference;
+  z-index: 2;
+}
+
+@media (min-width: 768px) {
+  .glitch-text {
+    font-size: 8rem;
+  }
+}
+
+.glitch-text-shadow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--accent-color);
+  opacity: 0.7;
+  transform: translate(4px, 4px);
+  mix-blend-mode: screen;
+  z-index: -1;
+  width: 100%;
+  animation: glitch-anim 3s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% {
+    clip-path: inset(10% 0 80% 0);
+    transform: translate(-2px, 2px);
+  }
+
+  20% {
+    clip-path: inset(80% 0 10% 0);
+    transform: translate(2px, -2px);
+  }
+
+  40% {
+    clip-path: inset(40% 0 50% 0);
+    transform: translate(2px, 2px);
+  }
+
+  60% {
+    clip-path: inset(20% 0 10% 0);
+    transform: translate(-2px, -2px);
+  }
+
+  80% {
+    clip-path: inset(60% 0 30% 0);
+    transform: translate(2px, -2px);
+  }
+
+  100% {
+    clip-path: inset(30% 0 60% 0);
+    transform: translate(-2px, 2px);
+  }
+}
+
+.hero-bottom {
+  margin-top: 40px;
+  text-align: center;
+  padding: 0 16px;
+}
+
+.daredevil-text {
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 48px;
+}
+
+.catch-us-trigger {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.eye-icon {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  transition: color 0.3s ease;
+}
+
+.catch-us-trigger:hover .eye-icon {
+  color: var(--accent-color);
+}
+
+.catch-us-text {
+  color: var(--accent-color);
+  font-size: 12px;
+  font-style: italic;
+  letter-spacing: 0.2em;
+}
+
+/* ── Site Loader ───────────────────────────────────────────────── */
+.site-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+  opacity: 1;
+  visibility: visible;
+}
+
+.site-loader--hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.loader-ring {
+  width: 52px;
+  height: 52px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-top-color: var(--accent-color);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loader-text {
+  font-family: 'Altone Trial', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+
+/* ── Video Hero (Phantom Peptides technique) ────────────────────── */
+/* .video-wrap  — normal block div, height set by JS                 */
+/*               scrolling through it scrubs the video              */
+/* .hero-video  — position:fixed, always covers the full viewport   */
+/*               sections after .video-wrap cover it with bg-color  */
+.video-wrap {
+  position: relative;
+  width: 100%;
+  z-index: 0;
+  min-height: 100vh;
+  /* shown before JS sets the real height        */
+}
+
+.hero-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  /* behind everything — sections cover it via background */
+  display: block;
+}
+
+/* All sections after the hero need a solid background to cover the  */
+/* fixed video as the user scrolls past the video-wrap.              */
+.section {
+  background-color: var(--bg-color);
+  position: relative;
+}
+
+.main-footer {
+  position: relative;
+}
+
+
+/* Intro Section */
+.section-intro {
+  width: 100%;
+  background-color: black;
+  text-align: center;
+  padding: 120px 0px;
+  border-top-right-radius: 50px;
+  border-top-left-radius: 50px;
+  border-top: 1px solid rgba(190, 190, 190, 0.329);
+}
+
+@media (max-width: 768px) {
+  .section-intro {
+    padding: 80px 0px;
+    border-top-right-radius: 30px;
+    border-top-left-radius: 30px;
+  }
+}
+
+.section-intro .introContainer {
+  width: 100%;
+  max-width: 1440px;
+  margin: auto;
+  padding: 30px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.daredevil-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 90px;
+}
+
+.daredevil-text {
+  font-family: 'TT Firs Neue Trial', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 50px;
+}
+
+.daredevil-icon {
+  width: 55px;
+  height: auto;
+  margin-bottom: 12px;
+}
+
+.catch-us-text {
+  font-family: 'TT Firs Neue Trial', sans-serif;
+  font-size: 16px;
+  color: var(--accent-light);
+  margin: 0;
+}
+
+.intro-heading {
+  font-size: 2.2rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 40px;
+}
+
+@media (min-width: 768px) {
+  .intro-heading {
+    font-size: 3.5rem;
+  }
+}
+
+.intro-paragraph {
+  font-family: 'TT Firs Neue Trial', sans-serif;
+  color: #dedede;
+  font-size: 1.15rem;
+  line-height: 1.8;
+}
+
+/* Gallery Section */
+.section-gallery {
+  padding: 20px 0;
+  width: 100vw;
+  background-color: var(--bg-color);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.gallery-title {
+  font-size: 38px;
+  text-align: center;
+  margin-bottom: 0px;
+  line-height: 34px;
+  font-family: 'Altone Trial', sans-serif;
+  z-index: 10;
+  position: relative;
+  font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-transform: lowercase;
+  color: #fff;
+  width: 100%;
+}
+
+.gallery-line-1,
+.gallery-line-2 {
+  display: block;
+  white-space: nowrap;
+  position: relative;
+  overflow: visible;
+}
+
+.gallery-line-1 .char,
+.gallery-line-2 .char {
+  display: inline-block;
+  white-space: pre;
+}
+
+.true-underline {
+  position: absolute;
+  bottom: -60%;
+  left: 50%;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 1;
+  transform: translateX(-50%);
+}
+
+.italic-true {
+  position: relative;
+  display: inline-block;
+}
+
+.true-underline {
+  position: absolute;
+  bottom: -60%;
+  /* Explicitly below the text */
+  left: 50%;
+  width: 100%;
+  /* Slightly wider than the word 'true' */
+  height: auto;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 1;
+  transform: translateX(-50%);
+}
+
+.gallery-track-container {
+  width: 100vw;
+  height: 80vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gallery-track {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  bottom: -12%;
+  left: 0;
+}
+
+.gallery-item {
+  position: absolute;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), z-index 0.3s ease;
+  width: 30vw;
+  top: 30%;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-50%);
+  filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.9));
+}
+
+@media (max-width: 768px) {
+  .gallery-item {
+    width: 35vw;
+    min-width: 160px;
+  }
+}
+
+/* Logos Page Overrides */
+.section-gallery--logos .gallery-track-container {
+  min-height: 80vh;
+  height: auto;
+  padding: 100px 0;
+}
+
+.section-gallery--logos .gallery-item {
+  width: 30vw;
+}
+
+@media (max-width: 768px) {
+  .section-gallery--logos .gallery-item {
+    width: 25vw;
+    min-width: 120px;
+  }
+}
+
+.cursor-blob--hidden {
+  opacity: 0 !important;
+}
+
+.view-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.view-cursor--visible {
+  opacity: 1;
+}
+
+.view-cursor span {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #fff;
+  font-weight: 500;
+}
+
+.gallery-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.tape-img {
+  position: absolute;
+  width: 18px;
+  height: auto;
+  opacity: 0;
+  scale: 0;
+  pointer-events: none;
+  z-index: 5;
+  filter: contrast(1.2) brightness(1.2) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+  mix-blend-mode: screen;
+}
+
+@media (min-width: 768px) {
+  .tape-img {
+    width: 38px;
+  }
+}
+
+.tape-img.tape-top-left {
+  top: -15px;
+  left: -20px;
+}
+
+.tape-img.tape-top-right {
+  top: -15px;
+  right: -20px;
+}
+
+.tape-img.tape-bottom-left {
+  bottom: -15px;
+  left: -20px;
+}
+
+.tape-img.tape-bottom-right {
+  bottom: -15px;
+  right: -20px;
+}
+
+/* Services */
+.section-services {
+  padding: 80px 0 0 0;
+  overflow: hidden;
+}
+
+.services-title {
+  color: var(--accent-color);
+  font-size: 2.5rem;
+  font-family: 'TT Firs Neue Trial', sans-serif;
+  font-weight: 400;
+  margin-top: 30px;
+  padding: 0 20px;
+}
+
+@media (min-width: 768px) {
+  .services-title {
+    font-size: 4rem;
+  }
+}
+
+.services-list-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 50px;
+  padding: 0 20px;
+  font-size: 0.8rem;
+}
+
+@media (min-width: 768px) {
+  .services-list-top {
+    gap: 24px;
+    letter-spacing: 0.2em;
+    font-size: 1rem;
+  }
+}
+
+.services-grid {
+  display: flex;
+  justify-content: center;
+  gap: 120px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.services-col-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+@media (max-width: 1024px) {
+  .services-grid {
+    gap: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .services-title {
+    font-size: 1.5rem;
+  }
+
+  .services-list-top {
+    gap: 12px;
+    font-size: 0.8rem;
+    margin-bottom: 30px;
+  }
+
+  .services-grid {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .services-col-stack {
+    align-items: center;
+    width: 100%;
+  }
+}
+
+.sc-item {
+  line-height: 0.8;
+  margin-bottom: 5px;
+}
+
+.opacity-100 {
+  opacity: 1 !important;
+}
+
+.opacity-90 {
+  opacity: 0.9 !important;
+}
+
+.opacity-80 {
+  opacity: 0.8 !important;
+}
+
+.opacity-70 {
+  opacity: 0.7 !important;
+}
+
+.opacity-60 {
+  opacity: 0.6 !important;
+}
+
+.opacity-50 {
+  opacity: 0.5 !important;
+}
+
+.vertical-line {
+  width: 1px;
+  height: 120px;
+  background-color: #1a1a3a;
+  position: relative;
+}
+
+.diamond-shape {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 12px;
+  height: 12px;
+  background-color: var(--accent-light);
+  border: 1px solid #fff;
+}
+
+/* Form Section */
+.section-form {
+  width: 100%;
+}
+
+.form-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: auto;
+}
+
+.formContainer {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.main-footer {
+  background-color: black;
+  width: 100%;
+}
+
+footer .footerContainer {
+  width: 100%;
+  max-width: 1440px;
+  background-color: black;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+}
+
+.footer-logo img {
+  width: 100% !important;
+  max-width: 80px !important;
+}
+
+.footer-logo {
+  display: flex !important;
+  align-items: center !important;
+  font-size: 22px !important;
+}
+
+.form-title {
+  font-size: 2rem;
+  margin-bottom: 48px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 480px) {
+  .form-title {
+    font-size: 1.5rem;
+  }
+}
+
+.italic-serif {
+  font-family: 'TT Firs Neue Trial', sans-serif;
+  font-weight: 800;
+}
+
+.form-container {
+  width: 100%;
+  background-color: #111;
+  border: 1px solid #222;
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 120px;
+  position: relative;
+  z-index: 9991;
+}
+
+@media (max-width: 768px) {
+  .form-container {
+    padding: 20px;
+  }
+}
+
+.form-container h3 {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 24px;
+}
+
+.quote-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .form-row {
+    flex-direction: row;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.form-group label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.form-group input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #333;
+  padding: 8px;
+  color: #fff;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.form-group input:focus {
+  border-bottom-color: var(--accent-light);
+}
+
+.submit-btn {
+  margin-top: 16px;
+  background-color: #222;
+  color: #fff;
+  border: 1px solid #333;
+  border-radius: 30px;
+  padding: 14px 24px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: bold;
+}
+
+.submit-btn:hover {
+  background-color: #333;
+  border-color: var(--accent-light);
+}
+
+/* Vigilante Text */
+.vigilante-brand {
+  text-align: center;
+  margin-bottom: 80px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.vigilante-brand img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.gallery-title {
+  font-family: 'TT Firs Neue Trial', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-align: center;
+  margin-bottom: 60px;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .gallery-title {
+    font-size: 3.5rem;
+  }
+}
+
+.vigilante-brand h1 {
+  font-family: 'TT Firs Neue Trial', sans-serif;
+  font-size: 5rem;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  color: #fff;
+  margin: 0;
+  will-change: transform;
+}
+
+@media (min-width: 768px) {
+  .vigilante-brand h1 {
+    font-size: 10rem;
+  }
+}
+
+.vigilante-brand p {
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-align: right;
+  margin-top: 0px;
+  margin-right: 5vw;
+}
+
+@media (min-width: 1440px) {
+  .vigilante-brand p {
+    margin-right: 18rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .vigilante-brand p {
+    text-align: center;
+    margin-right: 0;
+    margin-top: 10px;
+  }
+}
+
+/* Footer */
+.main-footer {
+  border-top: 1px solid #222;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+@media (min-width: 768px) {
+  .main-footer {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 40px 80px;
+  }
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer-logo {
+  font-size: 14px;
+  font-weight: bold;
+  color: #fff;
+  display: flex;
+  gap: 8px;
+}
+
+.unlock-text span {
+  display: block;
+}
+
+.unlock-text span:first-child {
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.checkbox-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.address-col a:hover {
+  color: #fff;
+}
+
+.links-col {
+  display: flex;
+  gap: 32px;
+}
+
+.links-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.links-group a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.active-link {
+  color: #fff;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 4px;
+}
+
+.active-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--accent-light);
+}
+
+/* Gallery Hover Effects */
+.gallery-item:hover {
+  transform: translateY(-50%) translateX(-30%) scale(1.05) !important;
+}
+
+.gallery-content-panel {
+  position: absolute;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 350px;
+  max-width: 40vw;
+  padding: 32px;
+  background: rgba(20, 20, 20, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  animation: slideIn 0.4s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) translateX(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+.gallery-content-year {
+  display: block;
+  font-size: 12px;
+  color: var(--accent-color);
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+}
+
+.gallery-content-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #fff;
+}
+
+.gallery-content-category {
+  display: inline-block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+  padding: 4px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+
+.gallery-content-desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+  .gallery-item:hover {
+    transform: translateY(-50%) scale(1.03) !important;
+  }
+}
+
+/* Gallery Click Modal */
+.gallery-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  opacity: 0;
+  background: rgba(0, 0, 0, 0);
+  backdrop-filter: blur(0px);
+  transition: background 0.4s ease, backdrop-filter 0.4s ease;
+}
+
+.gallery-overlay.active {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(12px);
+  pointer-events: all;
+}
+
+.gallery-modal-img-container {
+  position: fixed;
+  z-index: 1001;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.gallery-modal-img-container .gallery-modal-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
+}
+
+.gallery-modal-img-container .gallery-modal-img {
+  width: 100%;
+  height: 100%;
+}
+
+.gallery-modal-info {
+  position: fixed;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40%;
+  max-width: 450px;
+  padding: 40px 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+}
+
+.gallery-modal-close {
+  position: absolute;
+  top: -50px;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 28px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.gallery-modal-close:hover {
+  transform: rotate(90deg);
+}
+
+.gallery-content-year {
+  display: block;
+  font-size: 11px;
+  color: var(--accent-color);
+  letter-spacing: 0.2em;
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+.gallery-content-title {
+  font-size: 2.2rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #fff;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.gallery-content-title .char {
+  display: inline-block;
+}
+
+.gallery-content-category {
+  display: inline-block;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #888;
+  padding: 6px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  margin-bottom: 28px;
+  align-self: flex-start;
+}
+
+.gallery-content-desc {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #999;
+  margin-bottom: 32px;
+}
+
+.gallery-content-desc .word {
+  display: inline-block;
+  margin-right: 4px;
+}
+
+.read-more-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 20px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 100px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+  box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.5);
+}
+
+.read-more-btn span:first-child {
+  position: relative;
+  z-index: 2;
+}
+
+.read-more-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.8s ease;
+}
+
+.read-more-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.6), 0 0 10px rgba(255, 255, 255, 0.05);
+}
+
+.read-more-btn:hover::after {
+  transform: translateX(100%);
+}
+
+.read-more-line {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .gallery-modal-img-container {
+    left: 5% !important;
+    width: 90% !important;
+    top: 10% !important;
+    height: 40vh !important;
+  }
+
+  .gallery-modal-info {
+    position: fixed;
+    right: 0;
+    left: 0;
+    top: auto;
+    bottom: 0;
+    transform: none;
+    width: 100%;
+    max-width: 100%;
+    padding: 24px;
+    background: rgba(0, 0, 0, 0.9);
+    border-radius: 20px 20px 0 0;
+  }
+
+  .gallery-content-title {
+    font-size: 1.6rem;
+  }
+}
+
+/* Testimonials Section */
+.section-testimonials {
+  padding: 70px 80px;
+  background-color: #000;
+  overflow: visible;
+}
+
+.testimonials-layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 80px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.testimonials-left {
+  flex: 0 0 40%;
+}
+
+.testimonials-heading {
+  font-family: 'TT Firs Neue Trial', sans-serif;
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 30px;
+  color: #fff;
+}
+
+.testimonials-para {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  max-width: 90%;
+}
+
+.testimonials-right {
+  flex: 0 0 55%;
+  height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 2000px;
+  position: relative;
+  cursor: grab;
+}
+
+.testimonials-right:active {
+  cursor: grabbing;
+}
+
+.testimonials-right .stack-container-3d {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.testimonial-card {
+  position: absolute;
+  width: 440px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 40px;
+  padding: 50px;
+  box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.6);
+  transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.8s ease;
+  user-select: none;
+  z-index: 9991;
+}
+
+.card-glass-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 100%);
+  border-radius: 40px;
+  pointer-events: none;
+}
+
+.card-content {
+  position: relative;
+  z-index: 1;
+}
+
+.rating-stars {
+  margin-bottom: 25px;
+  display: flex;
+  gap: 6px;
+}
+
+.star {
+  color: var(--accent-light);
+  font-size: 1.3rem;
+}
+
+.testimonial-text {
+  font-style: italic;
+  font-size: 17px;
+  line-height: 26px;
+  color: #eee;
+  margin-bottom: 40px;
+}
+
+.client-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.client-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+}
+
+.client-name {
+  font-family: 'TT Firs Neue Trial', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: #fff;
+  margin: 0;
+}
+
+.client-role {
+  font-size: 16px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+@media (max-width: 1024px) {
+  .testimonials-layout {
+    flex-direction: column;
+    text-align: center;
+    gap: 120px;
+    padding: 0 20px;
+  }
+
+  .testimonials-left {
+    flex: 0 0 100%;
+  }
+
+  .testimonials-para {
+    margin: 0 auto;
+  }
+
+  .testimonials-right {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 800px;
+  }
+
+  .testimonial-card {
+    width: 90%;
+    max-width: 420px;
+    padding: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-testimonials {
+    padding: 100px 24px;
+  }
+
+  .testimonials-heading {
+    font-size: 2.8rem;
+  }
+
+  .testimonial-card {
+    padding: 30px 20px;
+    border-radius: 30px;
+  }
+  
+  .testimonial-text {
+    font-size: 15px;
+    line-height: 22px;
+    margin-bottom: 25px;
+  }
+}
+
+/* ==========================================================================
+   Video Animations Masonry Gallery
+   ========================================================================== */
+
+.video-masonry-grid {
+  column-count: 3;
+  column-gap: 0;
+  width: 100%;
+  max-width: 100vw;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1024px) {
+  .video-masonry-grid {
+    column-count: 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .video-masonry-grid {
+    column-count: 1;
+  }
+}
+
+.video-masonry-item {
+  break-inside: avoid;
+  margin-bottom: 0;
+  position: relative;
+  display: block;
+  overflow: hidden;
+  cursor: pointer;
+  background-color: #111;
+  /* fallback color */
+}
+
+.video-thumbnail-img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.video-masonry-item:hover .video-thumbnail-img {
+  transform: scale(1.05);
+}
+
+.video-hover-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-masonry-item:hover .video-hover-overlay {
+  opacity: 1;
+}
+
+.pulse-play-btn {
+  width: 60px;
+  height: 60px;
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  position: relative;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.pulse-play-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  z-index: -1;
+  animation: pulse-animation 2s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.video-masonry-item:hover .pulse-play-btn {
+  transform: scale(1.1);
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+@keyframes pulse-animation {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(1.6);
+    opacity: 0;
+  }
+}
