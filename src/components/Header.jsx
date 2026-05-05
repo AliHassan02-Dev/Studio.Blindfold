@@ -160,7 +160,7 @@ const Header = () => {
       </div>
       <nav className="header-nav">
         <Link to="/" className="nav-link">Home</Link>
-        <Link to="/#about" className="nav-link">About</Link>
+        <Link to="#about" className="nav-link">About</Link>
         <div className="nav-dropdown-wrapper">
           <Link to="/work/websites" className="nav-link">Work</Link>
           <div className="nav-dropdown-menu">
@@ -171,10 +171,10 @@ const Header = () => {
             ))}
           </div>
         </div>
-        <Link to="/#contact" className="nav-link">Contact</Link>
+        <Link to="#contact" className="nav-link">Contact</Link>
       </nav>
       <div className="header-cta">
-        <Link to="/contact" className="cta-btn">Get Started</Link>
+        <Link to="#contact" className="cta-btn">Get Started</Link>
       </div>
     </>
   );
@@ -215,10 +215,10 @@ const Header = () => {
         <div
           className="sticky-header-notch"
           ref={stickyRef}
-          style={{ 
-            opacity: 0, 
+          style={{
+            opacity: 0,
             transform: 'scaleX(0.5)',
-            pointerEvents: isStickyVisible ? 'auto' : 'none' 
+            pointerEvents: isStickyVisible ? 'auto' : 'none'
           }}
         >
           <div className="header-container header-desktop" ref={contentRef}>
@@ -254,7 +254,7 @@ const Header = () => {
               Home
             </Link>
             <Link
-              to="/#about"
+              to="#about"
               className="mobile-nav-link"
               ref={(el) => (mobileMenuItemsRef.current[1] = el)}
             >
@@ -283,7 +283,7 @@ const Header = () => {
             </div>
 
             <Link
-              to="/#contact"
+              to="#contact"
               className="mobile-nav-link"
               ref={(el) => (mobileMenuItemsRef.current[3] = el)}
             >
