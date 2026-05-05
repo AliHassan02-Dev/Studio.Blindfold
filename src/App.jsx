@@ -13,6 +13,7 @@ import WebsitesPage from './components/WebsitesPage';
 import BookCoversPage from './components/BookCoversPage';
 import VideoAnimationsPage from './components/VideoAnimationsPage';
 import LogosPage from './components/LogosPage';
+import WhatsAppChat from './components/WhatsAppChat';
 import { Routes, Route, useLocation } from 'react-router-dom';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -48,9 +49,11 @@ export default function App() {
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
+      syncTouch: true,
     });
     
-    gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+    const onTick = (time) => { lenis.raf(time * 1000); };
+    gsap.ticker.add(onTick);
     gsap.ticker.lagSmoothing(0);
     lenis.on('scroll', ScrollTrigger.update);
 
@@ -87,7 +90,7 @@ export default function App() {
     });
 
     return () => {
-      gsap.ticker.remove(lenis.raf);
+      gsap.ticker.remove(onTick);
       lenis.destroy();
       ScrollTrigger.getAll().forEach(st => st.kill());
     };
@@ -172,6 +175,9 @@ export default function App() {
           } 
         />
       </Routes>
+
+      {/* WhatsApp floating chat — visible on all pages */}
+      <WhatsAppChat />
     </div>
   );
 }

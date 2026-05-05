@@ -4,14 +4,14 @@ export const websitesData = [
     slug: "blue-oceans",
     projectName: "Blueo Oceans",
     projectDescription: "A dynamic and responsive corporate website for Blueoceans, featuring a modern aesthetic and seamless navigation across all devices.",
-    thumbnail: "/assets/Projects/Websites/Thumbnails/Blueoceans-Thumbnail.jpg",
+    thumbnail: "/assets/projects/Websites/Thumbnails/Blueoceans-Thumbnail.webp",
     service: "Website Development",
     hasBeforeAfter: true,
     projectImage: {
-      before: "/assets/Projects/Websites/Before/Blue Oceans(before).png",
-      after: "/assets/Projects/Websites/After/BlueOceans(after).png"
+      before: "/assets/projects/Websites/Before/Blue Oceans(before).webp",
+      after: "/assets/projects/Websites/After/BlueOceans(after).webp"
     },
-    websiteLink: "https://example.com/blueoceans",
+    websiteLink: "https://blueoceansp.ai/",
     featured: true
   },
   {
@@ -19,14 +19,14 @@ export const websitesData = [
     slug: "9tofit",
     projectName: "9toFit",
     projectDescription: "A fully custom web application tailored for 9toFit Coaching, designed to enhance user engagement and streamline the online coaching process.",
-    thumbnail: "/assets/Projects/Websites/Thumbnails/9toFit-Thumbnail.jpg",
+    thumbnail: "/assets/projects/Websites/Thumbnails/9toFit-Thumbnail.webp",
     service: "Website Development",
     hasBeforeAfter: true,
     projectImage: {
-      before: "/assets/Projects/Websites/Before/9toFit Coaching(before).png",
-      after: "/assets/Projects/Websites/After/9toFit(After).png"
+      before: "/assets/projects/Websites/Before/9toFit Coaching(before).webp",
+      after: "/assets/projects/Websites/After/9toFit(After).png"
     },
-    websiteLink: "https://example.com/9tofit",
+    websiteLink: "https://9tofit.nl/",
     featured: true
   },
   {
@@ -34,14 +34,14 @@ export const websitesData = [
     slug: "loopylamb",
     projectName: "Loopylamb",
     projectDescription: "An engaging e-commerce platform for Loopylamb, focusing on a robust shopping experience from catalog showcasing to secure checkout.",
-    thumbnail: "/assets/Projects/Websites/Thumbnails/Loopylamb-Thumbnail.jpg",
+    thumbnail: "/assets/projects/Websites/Thumbnails/Loopylamb-Thumbnail.webp",
     service: "Website Development",
     hasBeforeAfter: true,
     projectImage: {
-      before: "/assets/Projects/Websites/Before/Loopy(before).jpg",
-      after: "/assets/Projects/Websites/After/Loopy(after).png"
+      before: "/assets/projects/Websites/Before/Loopy(before).webp",
+      after: "/assets/projects/Websites/After/Loopy(after).webp"
     },
-    websiteLink: "https://example.com/loopylamb",
+    websiteLink: "https://theloopylambcrochet.com/",
     featured: true
   },
   {
@@ -49,14 +49,14 @@ export const websitesData = [
     slug: "jessica",
     projectName: "Jessica",
     projectDescription: "A creative portfolio and personal branding website for Jessica, built to showcase achievements with elegant layouts and interactive elements.",
-    thumbnail: "/assets/Projects/Websites/Thumbnails/Jessica-Thumbnail.jpg",
+    thumbnail: "/assets/projects/Websites/Thumbnails/Jessica-Thumbnail.webp",
     service: "Website Development",
     hasBeforeAfter: true,
     projectImage: {
-      before: "/assets/Projects/Websites/Before/Jessica(before).png",
-      after: "/assets/Projects/Websites/After/Jessica(after).png"
+      before: "/assets/projects/Websites/Before/Jessica(before).webp",
+      after: "/assets/projects/Websites/After/Jessica(after).webp"
     },
-    websiteLink: "https://example.com/jessica",
+    websiteLink: "https://jessljackson.com/",
     featured: true
   },
   {
@@ -64,15 +64,15 @@ export const websitesData = [
     slug: "merchandise-me",
     projectName: "Merchandise-me",
     projectDescription: "High-fidelity mockups and conceptual designs for Merchandise-me, emphasizing brand identity and a premium visual experience.",
-    thumbnail: "/assets/Projects/Websites/Thumbnails/Merchandise-me-Thumbnail.jpg",
+    thumbnail: "/assets/projects/Websites/Thumbnails/Merchandise-me-Thumbnail.webp",
     service: "Website Design",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Websites/Design Only/MERCHANDISE ME.jpg",
-      V2: "/assets/Projects/Websites/Design Only/MERCHANDISE ME-02.jpg",
-      V3: "/assets/Projects/Websites/Design Only/MERCHANDISE ME-Rev-1.jpg",
-      V4: "/assets/Projects/Websites/Design Only/MERCHANDISE ME-Rev-2.jpg",
-      V5: "/assets/Projects/Websites/Design Only/MERCHANDISE ME-Rev-3.jpg"
+      V1: "/assets/projects/Websites/Design Only/MERCHANDISE ME.webp",
+      V2: "/assets/projects/Websites/Design Only/MERCHANDISE ME-02.webp",
+      V3: "/assets/projects/Websites/Design Only/MERCHANDISE ME-Rev-1.webp",
+      V4: "/assets/projects/Websites/Design Only/MERCHANDISE ME-Rev-2.webp",
+      V5: "/assets/projects/Websites/Design Only/MERCHANDISE ME-Rev-3.webp"
     },
     websiteLink: null,
     featured: true
@@ -82,14 +82,14 @@ export const websitesData = [
     slug: "mexsabor",
     projectName: "MexSabor",
     projectDescription: "A vibrant online ordering and menu showcase website for MexSabor, designed to drive local customer engagement to their restaurant.",
-    thumbnail: "/assets/Projects/Websites/Thumbnails/MexSabor-Thumbnail.jpg",
+    thumbnail: "/assets/projects/Websites/Thumbnails/MexSabor-Thumbnail.webp",
     service: "Website Development",
     hasBeforeAfter: true,
     projectImage: {
-      before: "/assets/Projects/Websites/Before/MexSabor(before).jpg",
-      after: "/assets/Projects/Websites/After/MexSabor(after).png"
+      before: "/assets/projects/Websites/Before/MexSabor(before).webp",
+      after: "/assets/projects/Websites/After/MexSabor(after).webp"
     },
-    websiteLink: "https://example.com/mexsabor",
+    websiteLink: "https://mexsabor.online/",
     featured: true
   },
   {
@@ -97,10 +97,10 @@ export const websitesData = [
     slug: "tonal-balance",
     projectName: "Tonal-Balance",
     projectDescription: "Aesthetic branding and UI/UX design deliverables crafted for Tonal Balance, showcasing detailed layouts and visual direction.",
-    thumbnail: "/assets/Projects/Websites/Thumbnails/Tonal-Balance-Thumbnail.jpg",
+    thumbnail: "/assets/projects/Websites/Thumbnails/Tonal-Balance-Thumbnail.webp",
     service: "Website Design",
     hasBeforeAfter: false,
-    projectImage: "/assets/Projects/Websites/Design Only/TONAL BALANCE.jpg",
+    projectImage: "/assets/projects/Websites/Design Only/TONAL BALANCE.webp",
     featured: true
   }
 ];

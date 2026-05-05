@@ -18,7 +18,7 @@ const FooterSection = () => {
           </div>
         </div>
         <div className="footer-col address-col anim-fade-up">
-          <a href="mailto:studio.blindfoldinfo@gmail.com">studio.blindfoldinfo@gmail.com</a>
+          <a href="mailto:studio.blindfoldinfo@gmail.com">blindfold.studioz@gmail.com</a>
           <p>500 Terry Francine Street,<br />6th Floor, San Francisco, CA 94158</p>
         </div>
         <div className="footer-col links-col anim-fade-up">

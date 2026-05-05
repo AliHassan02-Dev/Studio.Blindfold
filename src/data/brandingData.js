@@ -4,11 +4,11 @@ export const brandingData = [
     slug: "zetara-finance-branding",
     projectName: "Zetara Finance",
     projectDescription: "A refined financial identity system built to feel credible, sharp, and future-facing. The branding direction balances trust and ambition through a polished mark and premium visual rhythm.",
-    thumbnail: "/assets/Projects/Branding-Logos/Thumbnail/Zetara-Finance.jpg",
+    thumbnail: "/assets/projects/Branding-Logos/Thumbnails/Zetara-Finance.webp",
     service: "Branding / Logo",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Branding-Logos/Presentation/Zetara Finance.jpg"
+      V1: "/assets/projects/Branding-Logos/Presentation/Zetara Finance.webp"
     },
     websiteLink: null
   },
@@ -17,11 +17,11 @@ export const brandingData = [
     slug: "thlevene-branding",
     projectName: "Thlevene",
     projectDescription: "A branding concept designed with a restrained, editorial tone and a strong sense of luxury. The final direction focuses on elegance, clarity, and a memorable visual signature.",
-    thumbnail: "/assets/Projects/Branding-Logos/Thumbnail/Thlevene.jpg",
+    thumbnail: "/assets/projects/Branding-Logos/Thumbnails/Thlevene.webp",
     service: "Branding / Logo",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Branding-Logos/Presentation/Thlevene.jpg"
+      V1: "/assets/projects/Branding-Logos/Presentation/Thlevene.webp"
     },
     websiteLink: null
   },
@@ -30,11 +30,11 @@ export const brandingData = [
     slug: "kubik-trader-branding",
     projectName: "Kubik Trader",
     projectDescription: "Developed to feel smart, technical, and highly legible, this identity gives the brand a strong market-facing presence without losing simplicity. It is clean, confident, and built for recognition.",
-    thumbnail: "/assets/Projects/Branding-Logos/Thumbnail/Kubik-Trader.jpg",
+    thumbnail: "/assets/projects/Branding-Logos/Thumbnails/Kubik-Trader.webp",
     service: "Branding / Logo",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Branding-Logos/Presentation/Kubik Trader.jpg"
+      V1: "/assets/projects/Branding-Logos/Presentation/Kubik Trader.webp"
     },
     websiteLink: null
   },
@@ -43,12 +43,12 @@ export const brandingData = [
     slug: "navarro-law-firm-branding",
     projectName: "Navarro Law Firm",
     projectDescription: "This legal identity was shaped to communicate authority, discretion, and professionalism. The presentation explores a more traditional trust signal while keeping the system modern and visually composed.",
-    thumbnail: "/assets/Projects/Branding-Logos/Thumbnail/Navarro-Law-Firm.jpg",
+    thumbnail: "/assets/projects/Branding-Logos/Thumbnails/Navarro-Law-Firm.webp",
     service: "Branding / Logo",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Branding-Logos/Presentation/Navarro Law Firm V1.png",
-      V2: "/assets/Projects/Branding-Logos/Presentation/Navarro Law Firm V2.jpg"
+      V1: "/assets/projects/Branding-Logos/Presentation/Navarro Law Firm V1.webp",
+      V2: "/assets/projects/Branding-Logos/Presentation/Navarro Law Firm V2.webp"
     },
     websiteLink: null
   },
@@ -57,11 +57,11 @@ export const brandingData = [
     slug: "cbd-branding",
     projectName: "CBD",
     projectDescription: "A bold, packaging-friendly brand direction with a clean silhouette and strong shelf presence. The identity was designed to feel contemporary, flexible, and instantly ownable across touchpoints.",
-    thumbnail: "/assets/Projects/Branding-Logos/Thumbnail/CBD.jpg",
+    thumbnail: "/assets/projects/Branding-Logos/Thumbnails/CBD.webp",
     service: "Branding / Logo",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Branding-Logos/Presentation/CBD.jpg"
+      V1: "/assets/projects/Branding-Logos/Presentation/CBD.webp"
     },
     websiteLink: null
   },
@@ -70,11 +70,11 @@ export const brandingData = [
     slug: "alphagoat-branding",
     projectName: "Alphagoat",
     projectDescription: "This concept leans into bold personality and a confident graphic language. The goal was to make the brand feel energetic and distinct while still holding together as a polished visual system.",
-    thumbnail: "/assets/Projects/Branding-Logos/Thumbnail/Alphagoat.jpg",
+    thumbnail: "/assets/projects/Branding-Logos/Thumbnails/Alphagoat.webp",
     service: "Branding / Logo",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Branding-Logos/Presentation/Alphagoat.jpg"
+      V1: "/assets/projects/Branding-Logos/Presentation/Alphagoat.webp"
     },
     websiteLink: null
   },
@@ -83,11 +83,11 @@ export const brandingData = [
     slug: "copenhagen-branding",
     projectName: "Copenhagen",
     projectDescription: "A branding study with a cooler, more minimal visual mood. The presentation emphasizes restraint, typography, and a quiet kind of confidence rather than decorative excess.",
-    thumbnail: "/assets/Projects/Branding-Logos/Thumbnail/Copenhagen.jpg",
+    thumbnail: "/assets/projects/Branding-Logos/Thumbnails/Copenhagen.webp",
     service: "Branding / Logo",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Branding-Logos/Presentation/Copenhagen.jpg"
+      V1: "/assets/projects/Branding-Logos/Presentation/Copenhagen.webp"
     },
     websiteLink: null
   },
@@ -96,14 +96,14 @@ export const brandingData = [
     slug: "la-boulangerie-branding",
     projectName: "La Boulangerie",
     projectDescription: "Crafted to feel warm, artisanal, and elevated, this bakery identity explores multiple presentation directions while keeping the brand rooted in charm and premium simplicity.",
-    thumbnail: "/assets/Projects/Branding-Logos/Thumbnail/La-Boulangerie.jpg",
+    thumbnail: "/assets/projects/Branding-Logos/Thumbnails/La-Boulangerie.webp",
     service: "Branding / Logo",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Branding-Logos/Presentation/La Boulangerie V1.jpg",
-      V2: "/assets/Projects/Branding-Logos/Presentation/La Boulangerie V2.jpg",
-      V3: "/assets/Projects/Branding-Logos/Presentation/La Boulangerie V3.jpg",
-      V4: "/assets/Projects/Branding-Logos/Presentation/La Boulangerie V4.jpg"
+      V1: "/assets/projects/Branding-Logos/Presentation/La Boulangerie V1.webp",
+      V2: "/assets/projects/Branding-Logos/Presentation/La Boulangerie V2.webp",
+      V3: "/assets/projects/Branding-Logos/Presentation/La Boulangerie V3.webp",
+      V4: "/assets/projects/Branding-Logos/Presentation/La Boulangerie V4.webp"
     },
     websiteLink: null
   },
@@ -112,11 +112,11 @@ export const brandingData = [
     slug: "hex-digital-agency-branding",
     projectName: "Hex Digital Agency",
     projectDescription: "A fast, modern identity system for a digital-facing brand, designed to feel sharp on screens and highly adaptable across motion, decks, and social surfaces.",
-    thumbnail: "/assets/Projects/Branding-Logos/Thumbnail/Hex-Digital-Agency.jpg",
+    thumbnail: "/assets/projects/Branding-Logos/Thumbnails/Hex-Digital-Agency.webp",
     service: "Branding / Logo",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Branding-Logos/Presentation/Hex Digital Agency.jpg"
+      V1: "/assets/projects/Branding-Logos/Presentation/Hex Digital Agency.webp"
     },
     websiteLink: null
   },
@@ -125,12 +125,12 @@ export const brandingData = [
     slug: "vera-rose-branding",
     projectName: "Vera Rose",
     projectDescription: "This identity direction was developed with softness, femininity, and boutique appeal in mind. The presentation explores two refined takes on the same visual character.",
-    thumbnail: "/assets/Projects/Branding-Logos/Thumbnail/Vera-Rose.jpg",
+    thumbnail: "/assets/projects/Branding-Logos/Thumbnails/Vera-Rose.webp",
     service: "Branding / Logo",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Branding-Logos/Presentation/Vera Rose V1.jpg",
-      V2: "/assets/Projects/Branding-Logos/Presentation/Vera Rose V2.jpg"
+      V1: "/assets/projects/Branding-Logos/Presentation/Vera Rose V1.webp",
+      V2: "/assets/projects/Branding-Logos/Presentation/Vera Rose V2.webp"
     },
     websiteLink: null
   },
@@ -139,11 +139,11 @@ export const brandingData = [
     slug: "charriatos-branding",
     projectName: "Charriatos",
     projectDescription: "A logo and identity concept with a bolder silhouette and a strong premium stance. The system was shaped to feel memorable, high-end, and distinctive at first glance.",
-    thumbnail: "/assets/Projects/Branding-Logos/Thumbnail/Charriatos.jpg",
+    thumbnail: "/assets/projects/Branding-Logos/Thumbnails/Charriatos.webp",
     service: "Branding / Logo",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Branding-Logos/Presentation/Charriatos.jpg"
+      V1: "/assets/projects/Branding-Logos/Presentation/Charriatos.webp"
     },
     websiteLink: null
   },
@@ -152,11 +152,11 @@ export const brandingData = [
     slug: "blue-salon-branding",
     projectName: "Blue Salon",
     projectDescription: "Created to feel beauty-led and polished, this salon identity uses clarity and balance to support a clean, sophisticated brand impression across customer touchpoints.",
-    thumbnail: "/assets/Projects/Branding-Logos/Thumbnail/Blue-Salon.jpg",
+    thumbnail: "/assets/projects/Branding-Logos/Thumbnails/Blue-Salon.webp",
     service: "Branding / Logo",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Branding-Logos/Presentation/Blue Salon.jpg"
+      V1: "/assets/projects/Branding-Logos/Presentation/Blue Salon.webp"
     },
     websiteLink: null
   },
@@ -165,11 +165,11 @@ export const brandingData = [
     slug: "expert-it-solutions-branding",
     projectName: "Expert IT Solutions",
     projectDescription: "A practical but modern brand system intended to feel reliable, technical, and scalable. The identity emphasizes precision and usability without looking generic.",
-    thumbnail: "/assets/Projects/Branding-Logos/Thumbnail/Expert-IT-Solutions.jpg",
+    thumbnail: "/assets/projects/Branding-Logos/Thumbnails/Expert-IT-Solutions.webp",
     service: "Branding / Logo",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Branding-Logos/Presentation/Expert IT Solutions.jpg"
+      V1: "/assets/projects/Branding-Logos/Presentation/Expert IT Solutions.webp"
     },
     websiteLink: null
   },
@@ -178,11 +178,11 @@ export const brandingData = [
     slug: "the-ghee-lady-branding",
     projectName: "The Ghee Lady",
     projectDescription: "This identity was designed to feel warm, rooted, and product-ready, with enough personality to stand apart in a crowded category while remaining approachable and memorable.",
-    thumbnail: "/assets/Projects/Branding-Logos/Thumbnail/The-Ghee-Lady.jpg",
+    thumbnail: "/assets/projects/Branding-Logos/Thumbnails/The-Ghee-Lady.webp",
     service: "Branding / Logo",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Branding-Logos/Presentation/The Ghee Lady.jpg"
+      V1: "/assets/projects/Branding-Logos/Presentation/The Ghee Lady.webp"
     },
     websiteLink: null
   }

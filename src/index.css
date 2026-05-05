@@ -67,7 +67,8 @@ body {
   background-color: var(--bg-color);
   color: var(--text-color);
   font-family: 'Altone Trial', sans-serif;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   font-size: 16px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -1659,3 +1660,402 @@ footer .footerContainer {
     opacity: 0;
   }
 }
+
+/* =========================
+   Responsive + Typography Cleanup Overrides
+   ========================= */
+
+/* Safer font URLs for deployment (spaces encoded) */
+@font-face {
+  font-family: 'Altone Trial';
+  src: local('Altone Trial'),
+    url('/fonts/AltoneTrial-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TT Firs Neue Trial';
+  src: local('TT Firs Neue Trial Regular'),
+    url('/fonts/TT%20Firs%20Neue%20Trial%20Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TT Firs Neue Trial';
+  src: local('TT Firs Neue Trial Bold'),
+    url('/fonts/TT%20Firs%20Neue%20Trial%20Bold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TT Firs Neue Trial';
+  src: local('TT Firs Neue Trial Bold'),
+    url('/fonts/TT%20Firs%20Neue%20Trial%20Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TT Firs Neue Trial';
+  src: local('TT Firs Neue Trial ExtraBold'),
+    url('/fonts/TT%20Firs%20Neue%20Trial%20ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TT Firs Neue Trial';
+  src: local('TT Firs Neue Trial Black'),
+    url('/fonts/TT%20Firs%20Neue%20Trial%20Black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Unified section heading scale */
+.intro-heading,
+.gallery-title,
+.services-title,
+.testimonials-heading,
+.form-title {
+  font-family: 'TT Firs Neue Trial', sans-serif;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+.form-title {
+  margin-bottom: 36px;
+}
+
+.services-title,
+.testimonials-heading,
+.gallery-title,
+.intro-heading {
+  margin-bottom: 32px;
+}
+
+/* Keep gallery title visual alignment while using unified size */
+.gallery-title {
+  text-align: center;
+  text-transform: lowercase;
+}
+
+/* Footer cleanup */
+.main-footer {
+  width: 100%;
+  padding: 40px 20px;
+  border-top: 1px solid #222;
+}
+
+/* Testimonials clipping fix */
+.section-testimonials {
+  overflow: visible;
+  padding-bottom: 120px;
+}
+
+.testimonials-layout,
+.testimonials-right,
+.testimonials-right .stack-container-3d {
+  overflow: visible;
+}
+
+.testimonials-right {
+  height: clamp(620px, 72vh, 840px);
+  min-height: 620px;
+}
+
+footer .footerContainer {
+  width: min(100%, 1440px);
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.footer-col {
+  min-width: 0;
+}
+
+.newsletter-col,
+.address-col,
+.links-col {
+  flex: 1;
+}
+
+.footer-logo {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.footer-logo img {
+  width: 72px !important;
+  max-width: 72px !important;
+  height: auto;
+}
+
+.unlock-text span,
+.checkbox-wrap span,
+.address-col,
+.address-col a,
+.links-group a {
+  word-break: break-word;
+}
+
+.links-col {
+  display: flex;
+  justify-content: flex-end;
+  gap: 24px;
+}
+
+/* Global small-screen hardening */
+@media (max-width: 1024px) {
+  .section-intro .introContainer,
+  .formContainer {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .section-testimonials {
+    padding: 80px 24px;
+  }
+
+  .testimonials-layout {
+    gap: 80px;
+    padding: 0;
+  }
+
+  .testimonials-right {
+    height: clamp(600px, 68vh, 760px);
+    min-height: 600px;
+  }
+}
+
+@media (max-width: 768px) {
+  footer .footerContainer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+  }
+
+  .newsletter-col,
+  .address-col,
+  .links-col {
+    width: 100%;
+    flex: 0 0 auto;
+  }
+
+  .links-col {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .testimonials-right {
+    height: clamp(520px, 66vh, 620px);
+    min-height: 520px;
+  }
+
+  .testimonial-card {
+    width: min(100%, 400px);
+    padding: 28px 20px;
+  }
+
+  .video-masonry-grid,
+  .book-masonry-grid {
+    width: 100%;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-intro .introContainer,
+  .formContainer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .section-testimonials {
+    padding: 72px 16px;
+  }
+
+  .testimonials-right {
+    height: 500px;
+    min-height: 500px;
+  }
+
+  .links-col {
+    flex-direction: column;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   WhatsApp Floating Chat Widget
+───────────────────────────────────────────── */
+.wa-widget {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wa-tooltip {
+  background: #111;
+  color: #fff;
+  font-family: 'TT Firs Neue Trial', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  padding: 8px 14px;
+  border-radius: 8px;
+  white-space: nowrap;
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+  animation: wa-tooltip-in 0.18s ease forwards;
+}
+
+@keyframes wa-tooltip-in {
+  from { opacity: 0; transform: translateX(6px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.wa-btn {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #25d366 0%, #128c4a 100%);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.45);
+  transition: transform 0.25s cubic-bezier(0.23, 1, 0.32, 1),
+              box-shadow 0.25s ease;
+  outline: none;
+}
+
+.wa-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 28px rgba(37, 211, 102, 0.65);
+}
+
+.wa-btn:active {
+  transform: scale(0.96);
+}
+
+.wa-icon {
+  width: 30px;
+  height: 30px;
+  color: #fff;
+  position: relative;
+  z-index: 2;
+}
+
+/* Ripple pulse ring */
+.wa-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(37, 211, 102, 0.35);
+  animation: wa-pulse 2.2s ease-out infinite;
+  z-index: 1;
+}
+
+@keyframes wa-pulse {
+  0%   { transform: scale(1);    opacity: 0.7; }
+  70%  { transform: scale(1.6);  opacity: 0; }
+  100% { transform: scale(1.6);  opacity: 0; }
+}
+
+/* ─────────────────────────────────────────────
+   Contact Form Enhancements
+───────────────────────────────────────────── */
+
+/* Input error highlight */
+.quote-form input.input-error {
+  border-color: #ff4d4d !important;
+  background: rgba(255, 77, 77, 0.06);
+}
+
+/* Field-level error message */
+.field-error {
+  display: block;
+  margin-top: 5px;
+  font-family: 'TT Firs Neue Trial', sans-serif;
+  font-size: 11.5px;
+  color: #ff4d4d;
+  letter-spacing: 0.02em;
+}
+
+/* Toast notifications */
+.form-toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  font-family: 'TT Firs Neue Trial', sans-serif;
+  font-size: 13.5px;
+  letter-spacing: 0.02em;
+  animation: toast-in 0.35s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.form-toast svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.form-toast--success {
+  background: rgba(37, 211, 102, 0.12);
+  border: 1px solid rgba(37, 211, 102, 0.35);
+  color: #25d366;
+}
+
+.form-toast--error {
+  background: rgba(255, 77, 77, 0.1);
+  border: 1px solid rgba(255, 77, 77, 0.3);
+  color: #ff6b6b;
+}
+
+/* Submit button loading state */
+.submit-btn--loading {
+  opacity: 0.75;
+  cursor: not-allowed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-spinner {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+

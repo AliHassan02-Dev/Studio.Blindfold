@@ -6,10 +6,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for American Web Coders.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Animated",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/American-Web-Coders.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289207/American-Web-Coders_akds9s.mp4"
     },
     websiteLink: null
   },
@@ -20,10 +20,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for Ami Carcia.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Logo Reveal",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/Ami-Carcia.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289200/Ami-Carcia_vt11h1.mp4"
     },
     websiteLink: null
   },
@@ -34,10 +34,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for Blue Ivy.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Logo Reveal",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/Blue-Ivy.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289188/Blue-Ivy_xakn5q.mp4"
     },
     websiteLink: null
   },
@@ -48,10 +48,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for Carribean Juice.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Product Showcase",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/Carribean-Juice.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289201/Carribean-Juice_bppkqi.mp4"
     },
     websiteLink: null
   },
@@ -62,10 +62,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for Coffe With Coach.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Video Trailer",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/Coffe-With-Coach.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289201/Coffe-With-Coach_vtyeed.mp4"
     },
     websiteLink: null
   },
@@ -76,10 +76,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for Congointegre.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Logo Reveal",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/Congointegre.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289202/Congointegre_xegrux.mp4"
     },
     websiteLink: null
   },
@@ -90,10 +90,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for Cortex.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Logo Reveal",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/Cortex.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289191/Cortex_m6grlw.mp4"
     },
     websiteLink: null
   },
@@ -104,10 +104,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for Dangerous Playthings.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Book Trailer",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/Dangerous-Playthings.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289434/Dangerous-Playthings_gxtea7.mp4"
     },
     websiteLink: null
   },
@@ -118,10 +118,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for Dark Secrets Of Pyramids.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Cinematic Video",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/Dark-Secrets-Of-Pyramids.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289352/Dark-Secrets-Of-Pyramids_rcqpet.mp4"
     },
     websiteLink: null
   },
@@ -132,10 +132,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for Debor.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Product Branding",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/Debor.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289530/Debor_m1d03t.mp4"
     },
     websiteLink: null
   },
@@ -146,10 +146,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for Decaying Souls And Mind Song.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Book Trailer",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/Decaying-Souls-And-Mind-Song.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289531/Decaying-Souls-And-Mind-Song_m6wb3c.mp4"
     },
     websiteLink: null
   },
@@ -160,10 +160,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for Decaying Souls And Mind Songs.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Book Trailer",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/Decaying-Souls-And-Mind-Songs.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289570/Decaying-Souls-And-Mind-Songs_csajoq.mp4"
     },
     websiteLink: null
   },
@@ -174,10 +174,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for G-Force.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Logo Reveal",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/G-Force.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289224/G-Force_ozwhro.mp4"
     },
     websiteLink: null
   },
@@ -188,10 +188,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for Genmarks.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Logo Reveal",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/Genmarks.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289239/Genmarks_axxz84.mp4"
     },
     websiteLink: null
   },
@@ -202,24 +202,24 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for Hallyu.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Animated Video",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/Hallyu.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289241/Hallyu_fheekb.mp4"
     },
     websiteLink: null
   },
   {
     id: "video-16",
-    slug: "housing-by-ryan",
-    projectName: "Housing By Ryan",
-    projectDescription: "Dynamic video animation for Housing By Ryan.",
+    slug: "zombie-run",
+    projectName: "Zombie Run",
+    projectDescription: "Dynamic video animation for Zombie Run.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Book Trailer",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/Housing-By-Ryan.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289534/Zombie-Run_msziid.mp4"
     },
     websiteLink: null
   },
@@ -230,10 +230,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for Kolors.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Logo Animation",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/Kolors.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289230/Kolors_sfzxi1.mp4"
     },
     websiteLink: null
   },
@@ -244,10 +244,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for Light After Dark.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Logo Animation",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/Light-After-Dark.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289234/Light-After-Dark_ph2vhv.mp4"
     },
     websiteLink: null
   },
@@ -258,10 +258,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for Lord Of The Wood.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Book Trailer",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/Lord-Of-The-Wood.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289558/Lord-Of-The-Wood_q6qrwj.mp4"
     },
     websiteLink: null
   },
@@ -272,10 +272,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for Medical Aesthetics.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Logo Animation",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/Medical-Aesthetics.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289270/Medical-Aesthetics_ikpugb.mp4"
     },
     websiteLink: null
   },
@@ -286,10 +286,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for Money By App.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Logo Animation",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/Money-By-App.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289243/Money-By-App_re2jea.mp4"
     },
     websiteLink: null
   },
@@ -300,10 +300,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for Power Logo Animation.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Logo Reveal",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/Power-Logo-Animation.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289245/Power-Logo-Animation_wum3ia.mp4"
     },
     websiteLink: null
   },
@@ -314,10 +314,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for Sarah Simoncini.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Logo Reveal",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/Sarah-Simoncini.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289251/Sarah-Simoncini_ney8ci.mp4"
     },
     websiteLink: null
   },
@@ -328,10 +328,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for Shoe Cookie.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Book Trailer",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/Shoe-Cookie.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289546/Shoe-Cookie_a50yxm.mp4"
     },
     websiteLink: null
   },
@@ -342,10 +342,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for Smart Guys.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Logo Reveal",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/Smart-Guys.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289268/Smart-Guys_a5zc3h.mp4"
     },
     websiteLink: null
   },
@@ -356,10 +356,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for Sporty Trainers.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Product Reveal",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/Sporty-Trainers.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289256/Sporty-Trainers_hjzryv.mp4"
     },
     websiteLink: null
   },
@@ -370,10 +370,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for Sum It Up.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Promotion Video",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/Sum-It-Up.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289378/Sum-It-Up_zx2ycf.mp4"
     },
     websiteLink: null
   },
@@ -384,10 +384,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for Tales From The Pit Crew.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Teaser",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/Tales-From-The-Pit-Crew.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289315/Tales-From-The-Pit-Crew_baabcj.mp4"
     },
     websiteLink: null
   },
@@ -398,10 +398,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for Tall Femme.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Logo Reveal",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/Tall-Femme.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289298/Tall-Femme_vjrig4.mp4"
     },
     websiteLink: null
   },
@@ -412,10 +412,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for The EPP Method.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Book Trailer",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/The-EPP-Method.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289559/The-EPP-Method_s3pztb.mp4"
     },
     websiteLink: null
   },
@@ -440,10 +440,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for The King Of The Forest.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Book Trailer",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/The-King-Of-The-Forest.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289506/The-King-Of-The-Forest_yxtbve.mp4"
     },
     websiteLink: null
   },
@@ -454,10 +454,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for The Royal Eagle.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Book Trailer",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/The-Royal-Eagle.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289559/The-Royal-Eagle_joqmyi.mp4"
     },
     websiteLink: null
   },
@@ -468,10 +468,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for The Turtles.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Book Trailer",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/The-Turtles.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289453/The-Turtles_tovdwi.mp4"
     },
     websiteLink: null
   },
@@ -482,10 +482,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for The Violated Visitants.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Book Trailer",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/The-Violated-Visitants.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289482/The-Violated-Visitants_szdvfn.mp4"
     },
     websiteLink: null
   },
@@ -496,10 +496,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for Ucking Love.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Book Trailer",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/Ucking-Love.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289594/Ucking-Love_dcmo3r.mp4"
     },
     websiteLink: null
   },
@@ -510,10 +510,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for Vickie Beckham Pawson Kitties.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Logo Animation",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/Vickie-Beckham-Pawson-Kitties.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289322/Vickie-Beckham-Pawson-Kitties_svk7sz.mp4"
     },
     websiteLink: null
   },
@@ -524,10 +524,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for Vipers.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Logo Reveal",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/Vipers.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289351/Vipers_o4j5xq.mp4"
     },
     websiteLink: null
   },
@@ -538,10 +538,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for We Are Light And Glory 2.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Book Trailer",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/We-Are-Light-And-Glory-2.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289569/We-Are-Light-And-Glory-2_fgn3z2.mp4"
     },
     websiteLink: null
   },
@@ -552,24 +552,10 @@ export const videoAnimationsData = [
     projectDescription: "Dynamic video animation for We Are Light And Glory.",
     thumbnail: "",
     service: "Video Animation",
-    videoType: "Uncategorized",
+    videoType: "Book Trailer",
     hasBeforeAfter: false,
     projectImage: {
-      V1: "/assets/Projects/Videos/We-Are-Light-And-Glory.mp4"
-    },
-    websiteLink: null
-  },
-  {
-    id: "video-41",
-    slug: "zombie-run",
-    projectName: "Zombie Run",
-    projectDescription: "Dynamic video animation for Zombie Run.",
-    thumbnail: "",
-    service: "Video Animation",
-    videoType: "Uncategorized",
-    hasBeforeAfter: false,
-    projectImage: {
-      V1: "/assets/Projects/Videos/Zombie-Run.mp4"
+      V1: "https://res.cloudinary.com/dlwzb28fl/video/upload/v1777289521/We-Are-Light-And-Glory_pf7nq1.mp4"
     },
     websiteLink: null
   }
