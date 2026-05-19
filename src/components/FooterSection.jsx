@@ -6,7 +6,7 @@ const FooterSection = () => {
       <div className="footerContainer">
         <div className="footer-col newsletter-col anim-fade-up">
           <div className="footer-logo">
-            <img src="/assets/real/HeroIco .png" alt="" /> blindfold
+            <img src="/assets/real/HeroIco .png" alt="" />
           </div>
           <div className="unlock-text">
             <span>Unlock Your Potential</span>
