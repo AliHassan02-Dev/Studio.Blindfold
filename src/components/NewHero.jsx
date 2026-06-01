@@ -93,7 +93,7 @@ const NewHero = ({ setLoaded }) => {
                 <motion.img
                     id='heroIcon'
                     src={HeroIcon}
-                    alt=""
+                    alt="Studio Blindfold hero icon — creative branding and design agency"
                     className="heroIconMotion"
                     initial={iconIntro.initial}
                     animate={iconIntro.animate}

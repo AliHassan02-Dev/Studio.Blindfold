@@ -2,26 +2,290 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Studio Blindfold | App & Web Development, Branding & Design Agency</title>
-    <meta name="description" content="Studio Blindfold is a creative branding and design agency specializing in app development, website development, book covers, and revealing the raw soul of your brand." />
-    <meta name="keywords" content="app development, website development, book covers, branding, design, web design, agency, creative agency, studio blindfold" />
-    <link rel="canonical" href="https://studioblindfold.com/" />
-    
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://studioblindfold.com/" />
-    <meta property="og:title" content="Studio Blindfold | App & Web Development, Branding & Design Agency" />
-    <meta property="og:description" content="Revealing the raw, unfiltered soul of your brand through app development, web development, identity, and content built on instinct." />
-    <meta property="og:image" content="https://studioblindfold.com/assets/real/logo.svg" />
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://studioblindfold.com/" />
-    <meta property="twitter:title" content="Studio Blindfold | App & Web Development, Branding & Design Agency" />
-    <meta property="twitter:description" content="Revealing the raw, unfiltered soul of your brand through app development, web development, identity, and content built on instinct." />
-    <meta property="twitter:image" content="https://studioblindfold.com/assets/real/logo.svg" />
+    <!-- ═══════════════════════════════════════════
+         FAVICONS
+    ════════════════════════════════════════════ -->
+    <link rel="icon" href="/assets/favicon/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon/favicon-96x96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="/assets/favicon/site.webmanifest" />
+
+    <!-- ═══════════════════════════════════════════
+         VIEWPORT
+    ════════════════════════════════════════════ -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ═══════════════════════════════════════════
+         PRIMARY SEO — TITLE & META
+    ════════════════════════════════════════════ -->
+    <title>Studio Blindfold | Brand Identity, Web &amp; App Development Agency — Silicon Valley, NYC, LA</title>
+
+    <meta name="description" content="Studio Blindfold is a premium creative agency specializing in brand identity design, logo design, custom web development, mobile app development, and book cover design. Serving startups and tech companies across Silicon Valley, New York, Los Angeles, California, and Canada." />
+
+    <meta name="keywords" content="brand identity design agency, branding studio for startups, logo design agency, web design and development, custom app development, mobile app development for startups, book cover design services, creative agency Silicon Valley, branding agency New York, design studio Los Angeles, startup branding agency, visual identity design, full-service creative studio, web3 branding agency, SaaS branding agency, corporate brand design, brand strategy agency, UI UX design agency, digital branding agency, brand creation agency, brand design studio, creative branding agency California, tech startup branding, brand positioning agency" />
+
+    <meta name="author" content="Studio Blindfold" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="theme-color" content="#0a0a0a" />
+
+    <link rel="canonical" href="https://studio-blindfold.com/" />
+
+    <!-- ═══════════════════════════════════════════
+         OPEN GRAPH (Facebook / LinkedIn)
+    ════════════════════════════════════════════ -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Studio Blindfold" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://studio-blindfold.com/" />
+    <meta property="og:title" content="Studio Blindfold | Brand Identity, Web &amp; App Development Agency" />
+    <meta property="og:description" content="We don't just design — we expose the raw soul of your brand. Premium brand identity, web development, app development, and book cover design for startups across Silicon Valley, NYC &amp; LA." />
+    <meta property="og:image" content="https://studio-blindfold.com/assets/real/logo.svg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Studio Blindfold — Creative Branding &amp; Development Agency" />
+
+    <!-- ═══════════════════════════════════════════
+         TWITTER / X CARDS
+    ════════════════════════════════════════════ -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@studioblindfold" />
+    <meta name="twitter:creator" content="@studioblindfold" />
+    <meta name="twitter:url" content="https://studio-blindfold.com/" />
+    <meta name="twitter:title" content="Studio Blindfold | Brand Identity, Web &amp; App Development Agency" />
+    <meta name="twitter:description" content="Premium brand identity, logo design, web development, app development &amp; book covers for startups and tech companies. Silicon Valley · New York · Los Angeles · Canada." />
+    <meta name="twitter:image" content="https://studio-blindfold.com/assets/real/logo.svg" />
+    <meta name="twitter:image:alt" content="Studio Blindfold Logo" />
+
+    <!-- ═══════════════════════════════════════════
+         GEO TARGETING
+    ════════════════════════════════════════════ -->
+    <meta name="geo.region" content="US-CA" />
+    <meta name="geo.placename" content="San Francisco, California" />
+    <meta name="geo.position" content="37.7749;-122.4194" />
+    <meta name="ICBM" content="37.7749, -122.4194" />
+
+    <!-- ═══════════════════════════════════════════
+         JSON-LD STRUCTURED DATA
+    ════════════════════════════════════════════ -->
+
+    <!-- 1. WebSite Schema — helps Google know your site name + enables sitelinks -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": "https://studio-blindfold.com/#website",
+      "name": "Studio Blindfold",
+      "alternateName": ["Studio Blindfold Agency", "Blindfold Studio"],
+      "url": "https://studio-blindfold.com/",
+      "description": "Premium creative agency offering brand identity, web development, app development, logo design, and book cover design for startups across the US and Canada.",
+      "inLanguage": "en-US",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://studio-blindfold.com/?s={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <!-- 2. Organization Schema — brand entity, social links, contact -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": "https://studio-blindfold.com/#organization",
+      "name": "Studio Blindfold",
+      "alternateName": "Blindfold Studio",
+      "url": "https://studio-blindfold.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://studio-blindfold.com/assets/real/logo.svg",
+        "width": 200,
+        "height": 60,
+        "caption": "Studio Blindfold Logo"
+      },
+      "image": "https://studio-blindfold.com/assets/real/logo.svg",
+      "description": "Studio Blindfold is a premium creative branding and development agency. We specialize in brand identity design, logo design, web development, mobile app development, and book cover design. We serve tech startups, SaaS companies, and entrepreneurs across Silicon Valley, New York, Los Angeles, California, and Canada.",
+      "foundingDate": "2022",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "500 Terry Francine Street, 6th Floor",
+        "addressLocality": "San Francisco",
+        "addressRegion": "CA",
+        "postalCode": "94158",
+        "addressCountry": "US"
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "email": "blindfold.studioz@gmail.com",
+          "contactType": "customer service",
+          "areaServed": ["US", "CA"],
+          "availableLanguage": "English"
+        }
+      ],
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "San Francisco"
+        },
+        {
+          "@type": "City",
+          "name": "New York City"
+        },
+        {
+          "@type": "City",
+          "name": "Los Angeles"
+        },
+        {
+          "@type": "City",
+          "name": "Toronto"
+        },
+        {
+          "@type": "City",
+          "name": "Vancouver"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        },
+        {
+          "@type": "Country",
+          "name": "Canada"
+        }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/studioblindfold",
+        "https://www.behance.net/studioblindfold",
+        "https://www.linkedin.com/company/studio-blindfold",
+        "https://twitter.com/studioblindfold"
+      ],
+      "knowsAbout": [
+        "Brand Identity Design",
+        "Logo Design",
+        "Web Design and Development",
+        "Mobile App Development",
+        "Book Cover Design",
+        "Brand Strategy",
+        "UI UX Design",
+        "Visual Identity Systems",
+        "Corporate Design",
+        "Digital Branding",
+        "SaaS Branding",
+        "Startup Branding",
+        "Web3 Design"
+      ]
+    }
+    </script>
+
+    <!-- 3. ProfessionalService Schema — service catalog with area served -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "@id": "https://studio-blindfold.com/#service",
+      "name": "Studio Blindfold",
+      "url": "https://studio-blindfold.com/",
+      "image": "https://studio-blindfold.com/assets/real/logo.svg",
+      "description": "Full-service creative agency offering brand identity, logo design, web development, mobile app development, and book cover design for startups and tech companies.",
+      "priceRange": "$$",
+      "telephone": "",
+      "email": "blindfold.studioz@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "500 Terry Francine Street, 6th Floor",
+        "addressLocality": "San Francisco",
+        "addressRegion": "CA",
+        "postalCode": "94158",
+        "addressCountry": "US"
+      },
+      "areaServed": [
+        "Silicon Valley",
+        "San Francisco",
+        "New York",
+        "Los Angeles",
+        "California",
+        "Toronto",
+        "Vancouver",
+        "United States",
+        "Canada"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Studio Blindfold Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Brand Identity Design",
+              "description": "Strategic brand identity design including visual identity systems, brand guidelines, and positioning for startups and tech companies."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Logo Design",
+              "description": "Custom logo design and corporate identity design for businesses across Silicon Valley, New York, Los Angeles, and Canada."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Web Design and Development",
+              "description": "Custom website design and development for startups and enterprises. Conversion-focused, mobile-first web development."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Mobile App Development",
+              "description": "Custom mobile app design and development for iOS and Android. App development for startups and tech companies."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Book Cover Design",
+              "description": "Professional book cover design services for authors and publishers. Custom book cover design for all genres."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Brand Strategy and Marketing",
+              "description": "Brand strategy, positioning, and marketing consulting for startups, SaaS companies, and growing businesses."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "2D and 3D Animation",
+              "description": "Professional 2D and 3D graphics, animation, and video production for brands and digital products."
+            }
+          }
+        ]
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5",
+        "reviewCount": "4",
+        "bestRating": "5",
+        "worstRating": "1"
+      }
+    }
+    </script>
+
   </head>
   <body>
     <div id="root"></div>

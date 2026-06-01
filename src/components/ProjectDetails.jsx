@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { projectsData } from '../data/projectsData';
 import './ProjectDetails.css';
+import useSEOMeta from '../hooks/useSEOMeta';
 
 const HOVER_RADIUS    = 220;
 const FULL_RADIUS     = 3000;
@@ -12,6 +13,12 @@ const ProjectDetails = ({ setActiveGalleryItem, setLoaded }) => {
   const { slug } = useParams();
   const project = projectsData.find(p => p.slug === slug);
   const navigate = useNavigate();
+
+  useSEOMeta({
+    title: project ? `${project.projectName} | ${project.service} Portfolio — Studio Blindfold` : 'Project Not Found | Studio Blindfold',
+    description: project ? `${project.projectName} — ${project.projectDescription} Strategic design and development by Studio Blindfold.` : 'Project not found.',
+    canonical: project ? `https://studio-blindfold.com/project/${project.slug}` : 'https://studio-blindfold.com/',
+  });
 
   const imageWrapRef = useRef(null);
   const revealLayerRef = useRef(null);

@@ -1,4 +1,25 @@
+# Studio Blindfold — robots.txt
+# https://studio-blindfold.com/
+
 User-agent: *
 Allow: /
 
-Sitemap: https://studioblindfold.com/sitemap.xml
+# Block development/build artifacts
+Disallow: /dist/
+Disallow: /node_modules/
+
+# Allow key crawlers explicitly
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+# Sitemap location
+Sitemap: https://studio-blindfold.com/sitemap.xml

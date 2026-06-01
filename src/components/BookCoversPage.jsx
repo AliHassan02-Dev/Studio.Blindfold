@@ -2,8 +2,15 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { bookCoversData } from '../data/bookCoversData';
 import './BookCoversPage.css';
+import useSEOMeta from '../hooks/useSEOMeta';
 
 const BookCoversPage = ({ setLoaded }) => {
+  useSEOMeta({
+    title: 'Book Cover Design Portfolio | Studio Blindfold — Professional Book Cover Designer',
+    description: 'Browse Studio Blindfold\'s professional book cover design portfolio. Custom book cover design services for authors, publishers, and self-published writers across the US and Canada.',
+    canonical: 'https://studio-blindfold.com/work/book-covers',
+  });
+
   useEffect(() => {
     window.scrollTo(0, 0);
     if (setLoaded) setLoaded(true);
@@ -14,10 +21,10 @@ const BookCoversPage = ({ setLoaded }) => {
       <div className="book-covers-shell">
         <div className="book-covers-header">
           <span className="book-covers-kicker">Works / Book Covers</span>
-          <h1 className="book-covers-title">Book Covers</h1>
+          <h1 className="book-covers-title">Book Cover Design</h1>
           <p className="book-covers-intro">
-            A curated wall of cover design work pulled from the Studio Blindfold archive.
-            Each piece opens into its full presentation set.
+            Professional book cover design for authors, publishers, and storytellers worldwide.
+            A curated archive of Studio Blindfold cover design work — each piece built to stop the scroll and sell the story.
           </p>
         </div>
 
