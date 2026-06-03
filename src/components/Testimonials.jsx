@@ -58,10 +58,10 @@ const Testimonials = () => {
     return () => clearInterval(autoPlayRef.current);
   }, [nextSlide]);
 
-  const resetAutoPlay = () => {
+  const resetAutoPlay = useCallback(() => {
     clearInterval(autoPlayRef.current);
     autoPlayRef.current = setInterval(nextSlide, 4500);
-  };
+  }, [nextSlide]);
 
   const handleCardClick = (index) => {
     if (isDragging.current) return;
@@ -69,9 +69,13 @@ const Testimonials = () => {
     resetAutoPlay();
   };
 
+  const pauseAutoPlay = () => {
+    clearInterval(autoPlayRef.current);
+  };
+
   useEffect(() => {
     const proxy = document.createElement('div');
-    Draggable.create(proxy, {
+    const draggable = Draggable.create(proxy, {
       type: 'x',
       trigger: containerRef.current,
       onDragStart: () => {
@@ -86,21 +90,36 @@ const Testimonials = () => {
         gsap.set(this.target, { x: 0 });
       }
     });
-  }, [nextSlide, prevSlide]);
+
+    return () => {
+      draggable.forEach((instance) => instance.kill());
+    };
+  }, [nextSlide, prevSlide, resetAutoPlay]);
 
   return (
     <section className="section section-testimonials">
-      <div className="testimonials-layout">
-        <div className="testimonials-left">
-          <h2 className="testimonials-heading anim-fade-up">
-            What they <span className="italic-serif">say about</span> us.
+      <div className="testimonials-shell anim-fade-up">
+        <div className="testimonials-ambient testimonials-ambient--left" />
+        <div className="testimonials-ambient testimonials-ambient--right" />
+
+        <div className="testimonials-copy">
+          <p className="testimonials-kicker">Client proof</p>
+          <h2 className="testimonials-heading">
+            Here’s how we <span className="italic-serif">crafted</span> their success
           </h2>
-          <p className="testimonials-para anim-fade-up">
-            We don't just build interfaces; we forge digital identities. Our clients are leaders in innovation, design, and architecture who demand nothing less than perfection.
+          <p className="testimonials-para">
+            Swipe, drag, or tap through a few notes from teams who trusted us with their brand worlds.
           </p>
         </div>
 
-        <div className="testimonials-right anim-fade-up" ref={containerRef}>
+        <div
+          className="testimonials-stage"
+          ref={containerRef}
+          onMouseEnter={pauseAutoPlay}
+          onMouseLeave={resetAutoPlay}
+          onFocus={pauseAutoPlay}
+          onBlur={resetAutoPlay}
+        >
           <div className="stack-container-3d">
             {testimonials.map((item, index) => {
               let diff = index - activeIndex;
@@ -109,32 +128,40 @@ const Testimonials = () => {
 
               const absDiff = Math.abs(diff);
               const isActive = index === activeIndex;
-
-              const xPos = diff * 110;
-              const zPos = absDiff * -150;
-              const rotY = diff * -25;
-              const opacity = Math.max(0, 1 - absDiff * 0.4);
-              const scale = 1 - absDiff * 0.15;
+              const isVisible = absDiff <= 1;
+              const xPos = diff * 260;
+              const yPos = isActive ? 0 : 20;
+              const scale = isActive ? 1 : 0.88;
+              const opacity = isVisible ? (isActive ? 1 : 0.48) : 0;
+              const rotation = diff * 2;
 
               return (
-                <div
+                <article
                   key={item.id}
                   className={`testimonial-card ${isActive ? 'active' : ''}`}
                   onClick={() => handleCardClick(index)}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      handleCardClick(index);
+                    }
+                  }}
+                  role="button"
+                  tabIndex={isVisible ? 0 : -1}
+                  aria-label={`Show testimonial from ${item.name}`}
+                  aria-current={isActive ? 'true' : undefined}
                   style={{
-                    transform: `translate3d(${xPos}px, 0, ${zPos}px) rotateY(${rotY}deg) scale(${scale})`,
-                    opacity: opacity,
-                    zIndex: 100 - absDiff,
+                    '--card-x': `${xPos}px`,
+                    '--card-y': `${yPos}px`,
+                    '--card-scale': scale,
+                    '--card-rotate': `${rotation}deg`,
+                    opacity,
+                    zIndex: isActive ? 10 : 5 - absDiff,
                     pointerEvents: absDiff > 1 ? 'none' : 'auto'
                   }}
                 >
                   <div className="card-glass-overlay"></div>
                   <div className="card-content">
-                    <div className="rating-stars">
-                      {[...Array(item.rating)].map((_, i) => (
-                        <span key={i} className="star">★</span>
-                      ))}
-                    </div>
                     <p className="testimonial-text">"{item.text}"</p>
                     <div className="client-info">
                       <img src={item.image} alt={item.name} className="client-avatar" />
@@ -144,10 +171,23 @@ const Testimonials = () => {
                       </div>
                     </div>
                   </div>
-                </div>
+                </article>
               );
             })}
           </div>
+        </div>
+
+        <div className="testimonial-dots" aria-label="Choose testimonial">
+          {testimonials.map((item, index) => (
+            <button
+              key={item.id}
+              type="button"
+              className={`testimonial-dot ${index === activeIndex ? 'active' : ''}`}
+              aria-label={`Show testimonial ${index + 1}`}
+              aria-pressed={index === activeIndex}
+              onClick={() => handleCardClick(index)}
+            />
+          ))}
         </div>
       </div>
     </section>
