@@ -13,6 +13,14 @@ const ProjectDetails = ({ setActiveGalleryItem, setLoaded }) => {
   const { slug } = useParams();
   const project = projectsData.find(p => p.slug === slug);
   const navigate = useNavigate();
+  const goBackToProjects = () => {
+    if (window.history.length > 1) {
+      navigate(-1);
+      return;
+    }
+
+    navigate('/work/logos-brandings');
+  };
 
   useSEOMeta({
     title: project ? `${project.projectName} | ${project.service} Portfolio — Studio Blindfold` : 'Project Not Found | Studio Blindfold',
@@ -318,9 +326,9 @@ const ProjectDetails = ({ setActiveGalleryItem, setLoaded }) => {
       <button
         type="button"
         className="project-back-btn"
-        onClick={() => navigate('/')}
+        onClick={goBackToProjects}
       >
-        <span>←</span> Back to Home
+        <span>←</span> Back to Projects
       </button>
 
       <div className="project-layout-full">

@@ -4,7 +4,6 @@ import gsap from 'gsap';
 import './Header.css';
 
 const workLinks = [
-  { to: '/brand-identity-design', label: 'Brand Identity' },
   { to: '/work/websites', label: 'Websites' },
   { to: '/work/book-covers', label: 'Book Covers' },
   { to: '/work/video-animations', label: 'Video Animations' },

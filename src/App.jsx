@@ -16,7 +16,6 @@ import VideoAnimationsPage from './components/VideoAnimationsPage';
 import LogosPage from './components/LogosPage';
 import AboutPage from './components/AboutPage';
 import ContactPage from './components/ContactPage';
-import BrandIdentityPage from './components/BrandIdentityPage';
 import PageTransition from './components/PageTransition';
 import WhatsAppChat from './components/WhatsAppChat';
 import { Routes, Route, useLocation } from 'react-router-dom';
@@ -31,6 +30,8 @@ export default function App() {
   const { pathname, hash } = location;
 
   useEffect(() => {
+    setIsGalleryHovered(false);
+
     if (hash) {
       const id = hash.replace('#', '');
       const element = document.getElementById(id);
@@ -138,7 +139,6 @@ export default function App() {
             />
             <Route path="/about" element={<AboutPage setLoaded={setLoaded} />} />
             <Route path="/contact" element={<ContactPage setLoaded={setLoaded} />} />
-            <Route path="/brand-identity-design" element={<BrandIdentityPage setLoaded={setLoaded} />} />
             <Route 
               path="/work/websites" 
               element={

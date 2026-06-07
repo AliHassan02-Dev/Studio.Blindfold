@@ -25,8 +25,8 @@ const FooterSection = () => {
         </div>
         <div className="footer-col links-col anim-fade-up">
           <div className="links-group">
-            <Link to="/brand-identity-design">Brand Identity Design</Link>
             <Link to="/work/logos-brandings">Logo &amp; Branding Work</Link>
+            <Link to="/work/brandings">Branding Portfolio</Link>
           </div>
           <div className="links-group">
             <Link to="/work/websites">Web Design Work</Link>

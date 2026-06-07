@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import gsap from 'gsap';
-import GalleryModal from './GalleryModal';
 import { projectsData, websiteProjectsOnly } from '../data/projectsData';
 
 const positions = [
@@ -62,7 +62,6 @@ export const galleryImages = buildGalleryImages(websiteProjects);
 
 const GallerySection = ({
   activeGalleryItem,
-  setActiveGalleryItem,
   setIsGalleryHovered,
   projects = websiteProjects,
   titleLine1 = 'websites',
@@ -78,6 +77,16 @@ const GallerySection = ({
   const hoverLeaveTimerRef = useRef(null);
   const items = buildGalleryImages(projects, isLogosPage ? logosPositions : positions);
   const [trackHeight, setTrackHeight] = useState(0);
+
+  useEffect(() => {
+    return () => {
+      if (hoverLeaveTimerRef.current) {
+        clearTimeout(hoverLeaveTimerRef.current);
+        hoverLeaveTimerRef.current = null;
+      }
+      setIsGalleryHovered(false);
+    };
+  }, [setIsGalleryHovered]);
 
   useEffect(() => {
     if (!isLogosPage) return;
@@ -183,7 +192,12 @@ const GallerySection = ({
       <h2 className="gallery-title">
         {isInlineTitle ? (
           <span className="gallery-line-inline">
-            {inlineTitle.split('').map((char, i) => <span key={`wg-${i}`} className="char">{char === ' ' ? '\u00A0' : char}</span>)}
+            {titleLine1.split('').map((char, i) => <span key={`w-${i}`} className="char">{char === ' ' ? '\u00A0' : char}</span>)}
+            <span className="char">&nbsp;</span>
+            <span className="italic-true">
+              {titleLine2.split('').map((char, i) => <span key={`g-${i}`} className="char">{char === ' ' ? '\u00A0' : char}</span>)}
+              <img src="/assets/real/546cc7_3a99cdb3e4a04b2a82bb4e86cd51ed40~mv2.png" className="true-underline" alt="" />
+            </span>
           </span>
         ) : (
           <>
@@ -215,7 +229,8 @@ const GallerySection = ({
             const xPos = isMobile ? (img.x * 0.7 + 15) : img.x;
 
             return (
-              <div
+              <Link
+                to={`/project/${img.slug}`}
                 key={idx}
                 data-index={idx}
                 className={`gallery-item ${activeGalleryItem === idx ? 'gallery-item--active' : ''}`}
@@ -225,7 +240,13 @@ const GallerySection = ({
                   top: topStyle,
                   zIndex: img.z
                 }}
-                onClick={() => setActiveGalleryItem(idx)}
+                onClick={() => {
+                  if (hoverLeaveTimerRef.current) {
+                    clearTimeout(hoverLeaveTimerRef.current);
+                    hoverLeaveTimerRef.current = null;
+                  }
+                  setIsGalleryHovered(false);
+                }}
                 onMouseEnter={() => {
                   // Cancel any pending leave timer so cursor stays visible
                   if (hoverLeaveTimerRef.current) {
@@ -246,19 +267,10 @@ const GallerySection = ({
                 {img.tapes.map((pos, tIdx) => (
                   <img key={tIdx} src="/assets/real/chit.png" className={`tape-img tape-${pos}`} alt="" />
                 ))}
-              </div>
+              </Link>
             );
           })}
         </div>
-
-        {activeGalleryItem !== null && items[activeGalleryItem] && (
-          <GalleryModal
-            data={items[activeGalleryItem]}
-            index={activeGalleryItem}
-            rotation={items[activeGalleryItem].rot}
-            onClose={() => setActiveGalleryItem(null)}
-          />
-        )}
       </div>
     </section>
   );
