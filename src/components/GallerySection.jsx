@@ -70,6 +70,12 @@ const GallerySection = ({
   isLogosPage = false,
 }) => {
   const galleryRef = useRef(null);
+  const isInlineTitle = !isLogosPage && titleLine1 === 'websites' && titleLine2 === 'gallery';
+  const inlineTitle = `${titleLine1} ${titleLine2}`;
+  // Debounce ref: prevents 'View Project' cursor from flickering when moving
+  // quickly between adjacent gallery items (onMouseLeave fires before onMouseEnter
+  // of the next item, causing a brief gap where nothing is hovered).
+  const hoverLeaveTimerRef = useRef(null);
   const items = buildGalleryImages(projects, isLogosPage ? logosPositions : positions);
   const [trackHeight, setTrackHeight] = useState(0);
 
@@ -118,7 +124,7 @@ const GallerySection = ({
     const gallerySection = galleryRef.current;
     if (!gallerySection) return;
 
-    const chars1 = gallerySection.querySelectorAll('.gallery-line-1 .char');
+    const chars1 = gallerySection.querySelectorAll('.gallery-line-1 .char, .gallery-line-inline .char');
     const chars2 = gallerySection.querySelectorAll('.gallery-line-2 .char');
     const underline = gallerySection.querySelector('.true-underline');
 
@@ -175,15 +181,23 @@ const GallerySection = ({
       className={`section section-gallery ${isLogosPage ? 'section-gallery--logos' : ''}`}
     >
       <h2 className="gallery-title">
-        <span className="gallery-line-1">
-          {titleLine1.split('').map((char, i) => <span key={`w-${i}`} className="char">{char === ' ' ? '\u00A0' : char}</span>)}
-        </span>
-        <span className="gallery-line-2">
-          <span className="italic-true">
-            {titleLine2.split('').map((char, i) => <span key={`g-${i}`} className="char">{char === ' ' ? '\u00A0' : char}</span>)}
-            <img src="/assets/real/546cc7_3a99cdb3e4a04b2a82bb4e86cd51ed40~mv2.png" className="true-underline" alt="" />
+        {isInlineTitle ? (
+          <span className="gallery-line-inline">
+            {inlineTitle.split('').map((char, i) => <span key={`wg-${i}`} className="char">{char === ' ' ? '\u00A0' : char}</span>)}
           </span>
-        </span>
+        ) : (
+          <>
+            <span className="gallery-line-1">
+              {titleLine1.split('').map((char, i) => <span key={`w-${i}`} className="char">{char === ' ' ? '\u00A0' : char}</span>)}
+            </span>
+            <span className="gallery-line-2">
+              <span className="italic-true">
+                {titleLine2.split('').map((char, i) => <span key={`g-${i}`} className="char">{char === ' ' ? '\u00A0' : char}</span>)}
+                <img src="/assets/real/546cc7_3a99cdb3e4a04b2a82bb4e86cd51ed40~mv2.png" className="true-underline" alt="" />
+              </span>
+            </span>
+          </>
+        )}
       </h2>
 
       <div className="gallery-track-container">
@@ -212,8 +226,21 @@ const GallerySection = ({
                   zIndex: img.z
                 }}
                 onClick={() => setActiveGalleryItem(idx)}
-                onMouseEnter={() => setIsGalleryHovered(true)}
-                onMouseLeave={() => setIsGalleryHovered(false)}
+                onMouseEnter={() => {
+                  // Cancel any pending leave timer so cursor stays visible
+                  if (hoverLeaveTimerRef.current) {
+                    clearTimeout(hoverLeaveTimerRef.current);
+                    hoverLeaveTimerRef.current = null;
+                  }
+                  setIsGalleryHovered(true);
+                }}
+                onMouseLeave={() => {
+                  // Delay hiding so cross-item moves don't cause a flicker
+                  hoverLeaveTimerRef.current = setTimeout(() => {
+                    setIsGalleryHovered(false);
+                    hoverLeaveTimerRef.current = null;
+                  }, 80);
+                }}
               >
                 <img src={img.url} alt={img.title} className="gallery-image" loading="lazy" />
                 {img.tapes.map((pos, tIdx) => (

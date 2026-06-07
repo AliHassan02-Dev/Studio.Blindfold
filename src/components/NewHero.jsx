@@ -1,9 +1,12 @@
 import React from 'react';
+import { Mail } from 'lucide-react';
 import { motion, useReducedMotion } from "framer-motion";
 import "./NewHero.css"
 
 const HeroIcon = "/assets/real/HeroIco .png";
 const heroLogo = "/assets/real/logo.svg";
+const contactEmail = "blindfold.studioz@gmail.com";
+const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${contactEmail}&su=${encodeURIComponent("Project Inquiry")}`;
 
 const NewHero = ({ setLoaded }) => {
     const prefersReducedMotion = useReducedMotion();
@@ -131,6 +134,30 @@ const NewHero = ({ setLoaded }) => {
                 >
                     <img className="heroLogoBase" src={heroLogo} alt="Studio Blindfold logo" />
                 </div>
+                </motion.div>
+                <motion.div
+                    className="heroCtaReveal"
+                    initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 22, filter: "blur(10px)" }}
+                    animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, filter: "blur(0px)" }}
+                    transition={
+                        prefersReducedMotion
+                            ? { duration: 0 }
+                            : {
+                                duration: 0.72,
+                                delay: 0.72,
+                                ease: [0.22, 1, 0.36, 1],
+                            }
+                    }
+                >
+                    <a
+                        href={gmailComposeUrl}
+                        className="heroCtaButton"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <span>let's chat</span>
+                        <Mail size={16} strokeWidth={1.8} aria-hidden="true" />
+                    </a>
                 </motion.div>
             </div>
         </div>

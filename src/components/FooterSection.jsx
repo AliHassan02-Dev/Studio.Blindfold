@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 const FooterSection = () => {
   return (
@@ -24,17 +25,17 @@ const FooterSection = () => {
         </div>
         <div className="footer-col links-col anim-fade-up">
           <div className="links-group">
-            <a href="#">Privacy Policy</a>
-            <a href="#">Accessibility Statement</a>
+            <Link to="/brand-identity-design">Brand Identity Design</Link>
+            <Link to="/work/logos-brandings">Logo &amp; Branding Work</Link>
           </div>
           <div className="links-group">
-            <a href="#">Terms &amp; Conditions</a>
-            <a href="#" className="active-link">Refund Policy</a>
+            <Link to="/work/websites">Web Design Work</Link>
+            <Link to="/contact" className="active-link">Start a Project</Link>
           </div>
         </div>
       </div>
       <div className="footer-bottom anim-fade-up">
-        <p>© {new Date().getFullYear()} Studio Blindfold. All rights reserved. Brand Identity · Web Development · App Development · Book Cover Design.</p>
+        <p>© {new Date().getFullYear()} Studio Blindfold. All rights reserved. Brand Identity Design · Web Development · App Development · Book Cover Design.</p>
       </div>
     </footer>
   );

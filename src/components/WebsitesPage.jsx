@@ -7,7 +7,7 @@ const WebsitesPage = ({ activeGalleryItem, setActiveGalleryItem, setIsGalleryHov
   useSEOMeta({
     title: 'Web Design & Development Portfolio | Studio Blindfold — Custom Websites for Startups',
     description: 'Explore Studio Blindfold\'s web design and development portfolio. We build custom, conversion-focused websites for startups and tech companies across Silicon Valley, New York, Los Angeles, and Canada.',
-    canonical: 'https://studio-blindfold.com/work/websites',
+    canonical: 'https://studioblindfold.com/work/websites',
   });
 
   useEffect(() => {

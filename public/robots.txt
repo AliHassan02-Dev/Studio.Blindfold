@@ -1,5 +1,5 @@
 # Studio Blindfold — robots.txt
-# https://studio-blindfold.com/
+# https://studioblindfold.com/
 
 User-agent: *
 Allow: /
@@ -22,4 +22,4 @@ User-agent: facebookexternalhit
 Allow: /
 
 # Sitemap location
-Sitemap: https://studio-blindfold.com/sitemap.xml
+Sitemap: https://studioblindfold.com/sitemap.xml

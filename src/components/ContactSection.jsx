@@ -13,7 +13,7 @@ const INIT_FORM = {
   service: '',
 };
 
-const ContactSection = () => {
+const ContactSection = ({ isPage = false }) => {
   const formRef = useRef(null);
   const [fields, setFields] = useState(INIT_FORM);
   const [errors, setErrors] = useState({});
@@ -75,7 +75,7 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="section section-form">
+    <section id="contact" className={`section section-form ${isPage ? 'section-page' : ''}`}>
       <div className="formContainer">
         <h2 className="form-title anim-fade-up">
           dare to <span className="italic-serif">shoot us</span>{' '}

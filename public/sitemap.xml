@@ -1,63 +1,90 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-
-  <!-- Homepage — highest priority -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://studio-blindfold.com/</loc>
-    <lastmod>2026-06-01</lastmod>
+    <loc>https://studioblindfold.com/</loc>
+    <lastmod>2026-06-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
-
-  <!-- Web Design & Development Portfolio -->
   <url>
-    <loc>https://studio-blindfold.com/work/websites</loc>
-    <lastmod>2026-06-01</lastmod>
+    <loc>https://studioblindfold.com/brand-identity-design</loc>
+    <lastmod>2026-06-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://studioblindfold.com/about</loc>
+    <lastmod>2026-06-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://studioblindfold.com/contact</loc>
+    <lastmod>2026-06-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://studioblindfold.com/work/websites</loc>
+    <lastmod>2026-06-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://studioblindfold.com/work/book-covers</loc>
+    <lastmod>2026-06-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://studioblindfold.com/work/video-animations</loc>
+    <lastmod>2026-06-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://studioblindfold.com/work/logos-brandings</loc>
+    <lastmod>2026-06-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
-
-  <!-- Book Cover Design Portfolio -->
   <url>
-    <loc>https://studio-blindfold.com/work/book-covers</loc>
-    <lastmod>2026-06-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Video & Animation Portfolio -->
-  <url>
-    <loc>https://studio-blindfold.com/work/video-animations</loc>
-    <lastmod>2026-06-01</lastmod>
+    <loc>https://studioblindfold.com/work/logos</loc>
+    <lastmod>2026-06-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-
-  <!-- Logo & Branding Portfolio -->
   <url>
-    <loc>https://studio-blindfold.com/work/logos</loc>
-    <lastmod>2026-06-01</lastmod>
+    <loc>https://studioblindfold.com/work/brandings</loc>
+    <lastmod>2026-06-07</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.85</priority>
   </url>
-
-  <!-- Logos & Brandings Combined -->
-  <url>
-    <loc>https://studio-blindfold.com/work/logos-brandings</loc>
-    <lastmod>2026-06-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Brandings -->
-  <url>
-    <loc>https://studio-blindfold.com/work/brandings</loc>
-    <lastmod>2026-06-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
+  <url><loc>https://studioblindfold.com/project/zetara-finance-branding</loc><lastmod>2026-06-07</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://studioblindfold.com/project/thlevene-branding</loc><lastmod>2026-06-07</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://studioblindfold.com/project/kubik-trader-branding</loc><lastmod>2026-06-07</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://studioblindfold.com/project/navarro-law-firm-branding</loc><lastmod>2026-06-07</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://studioblindfold.com/project/cbd-branding</loc><lastmod>2026-06-07</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://studioblindfold.com/project/alphagoat-branding</loc><lastmod>2026-06-07</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://studioblindfold.com/project/copenhagen-branding</loc><lastmod>2026-06-07</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://studioblindfold.com/project/la-boulangerie-branding</loc><lastmod>2026-06-07</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://studioblindfold.com/project/hex-digital-agency-branding</loc><lastmod>2026-06-07</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://studioblindfold.com/project/vera-rose-branding</loc><lastmod>2026-06-07</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://studioblindfold.com/project/charriatos-branding</loc><lastmod>2026-06-07</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://studioblindfold.com/project/blue-salon-branding</loc><lastmod>2026-06-07</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://studioblindfold.com/project/expert-it-solutions-branding</loc><lastmod>2026-06-07</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://studioblindfold.com/project/the-ghee-lady-branding</loc><lastmod>2026-06-07</lastmod><changefreq>monthly</changefreq><priority>0.65</priority></url>
+  <url><loc>https://studioblindfold.com/project/blue-oceans</loc><lastmod>2026-06-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://studioblindfold.com/project/9tofit</loc><lastmod>2026-06-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://studioblindfold.com/project/loopylamb</loc><lastmod>2026-06-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://studioblindfold.com/project/jessica</loc><lastmod>2026-06-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://studioblindfold.com/project/merchandise-me</loc><lastmod>2026-06-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://studioblindfold.com/project/mexsabor</loc><lastmod>2026-06-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://studioblindfold.com/project/tonal-balance</loc><lastmod>2026-06-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://studioblindfold.com/project/fae-exchange</loc><lastmod>2026-06-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://studioblindfold.com/project/amidst-dreams</loc><lastmod>2026-06-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://studioblindfold.com/project/tyme</loc><lastmod>2026-06-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://studioblindfold.com/project/escaping-the-devil-and-surviving</loc><lastmod>2026-06-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://studioblindfold.com/project/a-cloak-of-good-fortune</loc><lastmod>2026-06-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://studioblindfold.com/project/the-just-queen</loc><lastmod>2026-06-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>

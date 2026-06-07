@@ -13,9 +13,13 @@ const srOnly = {
   borderWidth: '0',
 };
 
-const Intro = () => {
+const Intro = ({ isPage = false }) => {
   return (
-    <section id="about" className="section section-intro" aria-label="About Studio Blindfold — Brand Identity and Creative Agency">
+    <section
+      id="about"
+      className={`section section-intro ${isPage ? 'section-page' : ''}`}
+      aria-label="About Studio Blindfold — Brand Identity and Creative Agency"
+    >
       <div className="introContainer">
 
         {/* Visually hidden H1 — primary SEO keyword signal for Google */}

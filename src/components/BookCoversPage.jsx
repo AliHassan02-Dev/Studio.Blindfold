@@ -8,7 +8,7 @@ const BookCoversPage = ({ setLoaded }) => {
   useSEOMeta({
     title: 'Book Cover Design Portfolio | Studio Blindfold — Professional Book Cover Designer',
     description: 'Browse Studio Blindfold\'s professional book cover design portfolio. Custom book cover design services for authors, publishers, and self-published writers across the US and Canada.',
-    canonical: 'https://studio-blindfold.com/work/book-covers',
+    canonical: 'https://studioblindfold.com/work/book-covers',
   });
 
   useEffect(() => {

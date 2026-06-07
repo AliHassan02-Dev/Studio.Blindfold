@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import { AnimatePresence } from 'framer-motion';
 
 // Components
 import Loader from './components/Loader';
@@ -13,6 +14,10 @@ import WebsitesPage from './components/WebsitesPage';
 import BookCoversPage from './components/BookCoversPage';
 import VideoAnimationsPage from './components/VideoAnimationsPage';
 import LogosPage from './components/LogosPage';
+import AboutPage from './components/AboutPage';
+import ContactPage from './components/ContactPage';
+import BrandIdentityPage from './components/BrandIdentityPage';
+import PageTransition from './components/PageTransition';
 import WhatsAppChat from './components/WhatsAppChat';
 import { Routes, Route, useLocation } from 'react-router-dom';
 
@@ -22,7 +27,8 @@ export default function App() {
   const [loaded, setLoaded] = useState(false);
   const [activeGalleryItem, setActiveGalleryItem] = useState(null);
   const [isGalleryHovered, setIsGalleryHovered] = useState(false);
-  const { pathname, hash } = useLocation();
+  const location = useLocation();
+  const { pathname, hash } = location;
 
   useEffect(() => {
     if (hash) {
@@ -107,74 +113,81 @@ export default function App() {
 
       <Header />
 
-      <Routes>
-        <Route 
-          path="/" 
-          element={
-            <Home 
-              setLoaded={setLoaded}
-              activeGalleryItem={activeGalleryItem}
-              setActiveGalleryItem={setActiveGalleryItem}
-              setIsGalleryHovered={setIsGalleryHovered}
+      <AnimatePresence mode="wait" initial={false}>
+        <PageTransition key={pathname}>
+          <Routes location={location}>
+            <Route 
+              path="/" 
+              element={
+                <Home 
+                  setLoaded={setLoaded}
+                  activeGalleryItem={activeGalleryItem}
+                  setActiveGalleryItem={setActiveGalleryItem}
+                  setIsGalleryHovered={setIsGalleryHovered}
+                />
+              } 
             />
-          } 
-        />
-        <Route 
-          path="/project/:slug" 
-          element={
-            <ProjectDetails 
-              setActiveGalleryItem={setActiveGalleryItem} 
-              setLoaded={setLoaded}
+            <Route 
+              path="/project/:slug" 
+              element={
+                <ProjectDetails 
+                  setActiveGalleryItem={setActiveGalleryItem} 
+                  setLoaded={setLoaded}
+                />
+              } 
             />
-          } 
-        />
-        <Route 
-          path="/work/websites" 
-          element={
-            <WebsitesPage 
-              activeGalleryItem={activeGalleryItem}
-              setActiveGalleryItem={setActiveGalleryItem}
-              setIsGalleryHovered={setIsGalleryHovered}
-              setLoaded={setLoaded}
+            <Route path="/about" element={<AboutPage setLoaded={setLoaded} />} />
+            <Route path="/contact" element={<ContactPage setLoaded={setLoaded} />} />
+            <Route path="/brand-identity-design" element={<BrandIdentityPage setLoaded={setLoaded} />} />
+            <Route 
+              path="/work/websites" 
+              element={
+                <WebsitesPage 
+                  activeGalleryItem={activeGalleryItem}
+                  setActiveGalleryItem={setActiveGalleryItem}
+                  setIsGalleryHovered={setIsGalleryHovered}
+                  setLoaded={setLoaded}
+                />
+              } 
             />
-          } 
-        />
-        <Route path="/work/book-covers" element={<BookCoversPage setLoaded={setLoaded} />} />
-        <Route path="/work/video-animations" element={<VideoAnimationsPage setLoaded={setLoaded} />} />
-        <Route 
-          path="/work/logos" 
-          element={
-            <LogosPage
-              activeGalleryItem={activeGalleryItem}
-              setActiveGalleryItem={setActiveGalleryItem}
-              setIsGalleryHovered={setIsGalleryHovered}
-              setLoaded={setLoaded}
+            <Route path="/work/book-covers" element={<BookCoversPage setLoaded={setLoaded} />} />
+            <Route path="/work/video-animations" element={<VideoAnimationsPage setLoaded={setLoaded} />} />
+            <Route 
+              path="/work/logos" 
+              element={
+                <LogosPage
+                  activeGalleryItem={activeGalleryItem}
+                  setActiveGalleryItem={setActiveGalleryItem}
+                  setIsGalleryHovered={setIsGalleryHovered}
+                  setLoaded={setLoaded}
+                />
+              } 
             />
-          } 
-        />
-        <Route 
-          path="/work/brandings" 
-          element={
-            <LogosPage
-              activeGalleryItem={activeGalleryItem}
-              setActiveGalleryItem={setActiveGalleryItem}
-              setIsGalleryHovered={setIsGalleryHovered}
-              setLoaded={setLoaded}
+            <Route 
+              path="/work/brandings" 
+              element={
+                <LogosPage
+                  activeGalleryItem={activeGalleryItem}
+                  setActiveGalleryItem={setActiveGalleryItem}
+                  setIsGalleryHovered={setIsGalleryHovered}
+                  setLoaded={setLoaded}
+                />
+              } 
             />
-          } 
-        />
-        <Route 
-          path="/work/logos-brandings" 
-          element={
-            <LogosPage
-              activeGalleryItem={activeGalleryItem}
-              setActiveGalleryItem={setActiveGalleryItem}
-              setIsGalleryHovered={setIsGalleryHovered}
-              setLoaded={setLoaded}
+            <Route 
+              path="/work/logos-brandings" 
+              element={
+                <LogosPage
+                  activeGalleryItem={activeGalleryItem}
+                  setActiveGalleryItem={setActiveGalleryItem}
+                  setIsGalleryHovered={setIsGalleryHovered}
+                  setLoaded={setLoaded}
+                />
+              } 
             />
-          } 
-        />
-      </Routes>
+          </Routes>
+        </PageTransition>
+      </AnimatePresence>
 
       {/* WhatsApp floating chat — visible on all pages */}
       <WhatsAppChat />

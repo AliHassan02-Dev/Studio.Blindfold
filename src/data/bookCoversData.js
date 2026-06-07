@@ -100,7 +100,7 @@ export const bookCoversData = [
     "service": "Book Design",
     "hasBeforeAfter": false,
     "projectImage": {
-      "V1": "/assets/Projects/Book Cover/Presentation/A Cold Journey Home.jpeg"
+      "V1": "/assets/Projects/Book Cover/Presentation/A Cold Journey Home.webp"
     },
     "websiteLink": null,
     "featured": false
@@ -114,7 +114,7 @@ export const bookCoversData = [
     "service": "Book Design",
     "hasBeforeAfter": false,
     "projectImage": {
-      "V1": "/assets/Projects/Book Cover/Presentation/A Sista's Amongst Soldiers.jpeg"
+      "V1": "/assets/Projects/Book Cover/Presentation/A Sista's Amongst Soldiers.webp"
     },
     "websiteLink": null,
     "featured": false
@@ -128,7 +128,7 @@ export const bookCoversData = [
     "service": "Book Design",
     "hasBeforeAfter": false,
     "projectImage": {
-      "V1": "/assets/Projects/Book Cover/Presentation/A Splash Of Green & Blue.jpeg"
+      "V1": "/assets/Projects/Book Cover/Presentation/A Splash Of Green & Blue.webp"
     },
     "websiteLink": null,
     "featured": false
@@ -142,7 +142,7 @@ export const bookCoversData = [
     "service": "Book Design",
     "hasBeforeAfter": false,
     "projectImage": {
-      "V1": "/assets/Projects/Book Cover/Presentation/Addiction Or Spiritual Warfare.jpeg"
+      "V1": "/assets/Projects/Book Cover/Presentation/Addiction Or Spiritual Warfare.webp"
     },
     "websiteLink": null,
     "featured": false
@@ -156,7 +156,7 @@ export const bookCoversData = [
     "service": "Book Design",
     "hasBeforeAfter": false,
     "projectImage": {
-      "V1": "/assets/Projects/Book Cover/Presentation/The Adevtorous Luna ANd Friends.jpeg"
+      "V1": "/assets/Projects/Book Cover/Presentation/The Adevtorous Luna ANd Friends.webp"
     },
     "websiteLink": null,
     "featured": false
@@ -170,7 +170,7 @@ export const bookCoversData = [
     "service": "Book Design",
     "hasBeforeAfter": false,
     "projectImage": {
-      "V1": "/assets/Projects/Book Cover/Presentation/Animus Triology.jpeg"
+      "V1": "/assets/Projects/Book Cover/Presentation/Animus Triology.webp"
     },
     "websiteLink": null,
     "featured": false
@@ -184,7 +184,7 @@ export const bookCoversData = [
     "service": "Book Design",
     "hasBeforeAfter": false,
     "projectImage": {
-      "V1": "/assets/Projects/Book Cover/Presentation/Coded Conscience.jpeg"
+      "V1": "/assets/Projects/Book Cover/Presentation/Coded Conscience.webp"
     },
     "websiteLink": null,
     "featured": false
@@ -198,7 +198,7 @@ export const bookCoversData = [
     "service": "Book Design",
     "hasBeforeAfter": false,
     "projectImage": {
-      "V1": "/assets/Projects/Book Cover/Presentation/Dark Briar.jpeg"
+      "V1": "/assets/Projects/Book Cover/Presentation/Dark Briar.webp"
     },
     "websiteLink": null,
     "featured": false
@@ -212,7 +212,7 @@ export const bookCoversData = [
     "service": "Book Design",
     "hasBeforeAfter": false,
     "projectImage": {
-      "V1": "/assets/Projects/Book Cover/Presentation/Docile Tragedy.jpeg"
+      "V1": "/assets/Projects/Book Cover/Presentation/Docile Tragedy.webp"
     },
     "websiteLink": null,
     "featured": false
@@ -226,10 +226,10 @@ export const bookCoversData = [
     "service": "Book Design",
     "hasBeforeAfter": false,
     "projectImage": {
-      "V1": "/assets/Projects/Book Cover/Presentation/Echoes Of Imagination V1.jpeg",
-      "V2": "/assets/Projects/Book Cover/Presentation/Echoes Of Imagination V2.jpeg",
-      "V3": "/assets/Projects/Book Cover/Presentation/Echoes Of Imagination V3.jpeg",
-      "V4": "/assets/Projects/Book Cover/Presentation/Echoes Of Imagination V4.jpeg"
+      "V1": "/assets/Projects/Book Cover/Presentation/Echoes Of Imagination V1.webp",
+      "V2": "/assets/Projects/Book Cover/Presentation/Echoes Of Imagination V2.webp",
+      "V3": "/assets/Projects/Book Cover/Presentation/Echoes Of Imagination V3.webp",
+      "V4": "/assets/Projects/Book Cover/Presentation/Echoes Of Imagination V4.webp"
     },
     "websiteLink": null,
     "featured": false
@@ -243,7 +243,7 @@ export const bookCoversData = [
     "service": "Book Design",
     "hasBeforeAfter": false,
     "projectImage": {
-      "V1": "/assets/Projects/Book Cover/Presentation/Edge Of Reality.jpeg"
+      "V1": "/assets/Projects/Book Cover/Presentation/Edge Of Reality.webp"
     },
     "websiteLink": null,
     "featured": false
@@ -257,7 +257,7 @@ export const bookCoversData = [
     "service": "Book Design",
     "hasBeforeAfter": false,
     "projectImage": {
-      "V1": "/assets/Projects/Book Cover/Presentation/Glen And Henley Build.jpeg"
+      "V1": "/assets/Projects/Book Cover/Presentation/Glen And Henley Build.webp"
     },
     "websiteLink": null,
     "featured": false
@@ -271,7 +271,7 @@ export const bookCoversData = [
     "service": "Book Design",
     "hasBeforeAfter": false,
     "projectImage": {
-      "V1": "/assets/Projects/Book Cover/Presentation/The Human Edsge In Ai.jpeg"
+      "V1": "/assets/Projects/Book Cover/Presentation/The Human Edsge In Ai.webp"
     },
     "websiteLink": null,
     "featured": false
@@ -285,7 +285,7 @@ export const bookCoversData = [
     "service": "Book Design",
     "hasBeforeAfter": false,
     "projectImage": {
-      "V1": "/assets/Projects/Book Cover/Presentation/Lover Girl.jpeg"
+      "V1": "/assets/Projects/Book Cover/Presentation/Lover Girl.webp"
     },
     "websiteLink": null,
     "featured": false
@@ -299,7 +299,7 @@ export const bookCoversData = [
     "service": "Book Design",
     "hasBeforeAfter": false,
     "projectImage": {
-      "V1": "/assets/Projects/Book Cover/Presentation/Patch Notes.jpeg"
+      "V1": "/assets/Projects/Book Cover/Presentation/Patch Notes.webp"
     },
     "websiteLink": null,
     "featured": false
@@ -313,7 +313,7 @@ export const bookCoversData = [
     "service": "Book Design",
     "hasBeforeAfter": false,
     "projectImage": {
-      "V1": "/assets/Projects/Book Cover/Presentation/Remember Who You Are.jpeg"
+      "V1": "/assets/Projects/Book Cover/Presentation/Remember Who You Are.webp"
     },
     "websiteLink": null,
     "featured": false
@@ -327,9 +327,9 @@ export const bookCoversData = [
     "service": "Book Design",
     "hasBeforeAfter": false,
     "projectImage": {
-      "V1": "/assets/Projects/Book Cover/Presentation/Secomnd Hand Sunset v1.jpeg",
-      "V2": "/assets/Projects/Book Cover/Presentation/Second Hand Sunset V2.jpeg",
-      "V3": "/assets/Projects/Book Cover/Presentation/Second Hand Sunset v3.jpeg"
+      "V1": "/assets/Projects/Book Cover/Presentation/Secomnd Hand Sunset v1.webp",
+      "V2": "/assets/Projects/Book Cover/Presentation/Second Hand Sunset V2.webp",
+      "V3": "/assets/Projects/Book Cover/Presentation/Second Hand Sunset v3.webp"
     },
     "websiteLink": null,
     "featured": false
@@ -343,7 +343,7 @@ export const bookCoversData = [
     "service": "Book Design",
     "hasBeforeAfter": false,
     "projectImage": {
-      "V1": "/assets/Projects/Book Cover/Presentation/The Acacia Heist.jpeg"
+      "V1": "/assets/Projects/Book Cover/Presentation/The Acacia Heist.webp"
     },
     "websiteLink": null,
     "featured": false
@@ -357,8 +357,8 @@ export const bookCoversData = [
     "service": "Book Design",
     "hasBeforeAfter": false,
     "projectImage": {
-      "V1": "/assets/Projects/Book Cover/Presentation/The Divine Aligned Agent V1.jpeg",
-      "V2": "/assets/Projects/Book Cover/Presentation/The Divine Aligned Agent v2.jpeg"
+      "V1": "/assets/Projects/Book Cover/Presentation/The Divine Aligned Agent V1.webp",
+      "V2": "/assets/Projects/Book Cover/Presentation/The Divine Aligned Agent v2.webp"
     },
     "websiteLink": null,
     "featured": false
@@ -372,7 +372,7 @@ export const bookCoversData = [
     "service": "Book Design",
     "hasBeforeAfter": false,
     "projectImage": {
-      "V1": "/assets/Projects/Book Cover/Presentation/The Epic Of Gilgamesh.jpeg"
+      "V1": "/assets/Projects/Book Cover/Presentation/The Epic Of Gilgamesh.webp"
     },
     "websiteLink": null,
     "featured": false
@@ -386,7 +386,7 @@ export const bookCoversData = [
     "service": "Book Design",
     "hasBeforeAfter": false,
     "projectImage": {
-      "V1": "/assets/Projects/Book Cover/Presentation/The Extraordinary Escape.jpeg"
+      "V1": "/assets/Projects/Book Cover/Presentation/The Extraordinary Escape.webp"
     },
     "websiteLink": null,
     "featured": false
@@ -400,8 +400,8 @@ export const bookCoversData = [
     "service": "Book Design",
     "hasBeforeAfter": false,
     "projectImage": {
-      "V1": "/assets/Projects/Book Cover/Presentation/The Heirs Of Sarah.jpeg",
-      "V2": "/assets/Projects/Book Cover/Presentation/The Heirs Of Sarah V2.jpeg"
+      "V1": "/assets/Projects/Book Cover/Presentation/The Heirs Of Sarah.webp",
+      "V2": "/assets/Projects/Book Cover/Presentation/The Heirs Of Sarah V2.webp"
     },
     "websiteLink": null,
     "featured": false
@@ -415,9 +415,9 @@ export const bookCoversData = [
     "service": "Book Design",
     "hasBeforeAfter": false,
     "projectImage": {
-      "V1": "/assets/Projects/Book Cover/Presentation/Thriving After Surviving.jpeg",
-      "V2": "/assets/Projects/Book Cover/Presentation/Thriving After Surviving V2.jpeg",
-      "V3": "/assets/Projects/Book Cover/Presentation/Thriving After Surviving V3.jpeg"
+      "V1": "/assets/Projects/Book Cover/Presentation/Thriving After Surviving.webp",
+      "V2": "/assets/Projects/Book Cover/Presentation/Thriving After Surviving V2.webp",
+      "V3": "/assets/Projects/Book Cover/Presentation/Thriving After Surviving V3.webp"
     },
     "websiteLink": null,
     "featured": false
@@ -431,7 +431,7 @@ export const bookCoversData = [
     "service": "Book Design",
     "hasBeforeAfter": false,
     "projectImage": {
-      "V1": "/assets/Projects/Book Cover/Presentation/Tornado.jpeg"
+      "V1": "/assets/Projects/Book Cover/Presentation/Tornado.webp"
     },
     "websiteLink": null,
     "featured": false
@@ -445,7 +445,7 @@ export const bookCoversData = [
     "service": "Book Design",
     "hasBeforeAfter": false,
     "projectImage": {
-      "V1": "/assets/Projects/Book Cover/Presentation/Unchained Consciousness.jpeg"
+      "V1": "/assets/Projects/Book Cover/Presentation/Unchained Consciousness.webp"
     },
     "websiteLink": null,
     "featured": false
@@ -459,7 +459,7 @@ export const bookCoversData = [
     "service": "Book Design",
     "hasBeforeAfter": false,
     "projectImage": {
-      "V1": "/assets/Projects/Book Cover/Presentation/You Brought The Sunshine.jpeg"
+      "V1": "/assets/Projects/Book Cover/Presentation/You Brought The Sunshine.webp"
     },
     "websiteLink": null,
     "featured": false

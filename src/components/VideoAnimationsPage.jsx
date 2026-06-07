@@ -9,7 +9,7 @@ const VideoAnimationsPage = ({ setLoaded }) => {
   useSEOMeta({
     title: 'Video Animation & Motion Graphics Portfolio | Studio Blindfold',
     description: 'Browse Studio Blindfold\'s high-impact 2D & 3D video animations and motion graphics. Custom video assets built to elevate SaaS, Web3, and startup brands worldwide.',
-    canonical: 'https://studio-blindfold.com/work/video-animations',
+    canonical: 'https://studioblindfold.com/work/video-animations',
   });
   useEffect(() => {
     window.scrollTo(0, 0);

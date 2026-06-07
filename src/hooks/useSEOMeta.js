@@ -50,9 +50,9 @@ const useSEOMeta = ({ title, description, canonical }) => {
     if (twDesc && description) twDesc.setAttribute('content', description);
 
     // Restore homepage values on unmount
-    const originalTitle = 'Studio Blindfold | Brand Identity, Web & App Development Agency — Silicon Valley, NYC, LA';
-    const originalDesc = 'Studio Blindfold is a premium creative agency specializing in brand identity design, logo design, custom web development, mobile app development, and book cover design. Serving startups and tech companies across Silicon Valley, New York, Los Angeles, California, and Canada.';
-    const originalCanonical = 'https://studio-blindfold.com/';
+    const originalTitle = 'Brand Identity Design Agency for Startups | Studio Blindfold';
+    const originalDesc = 'Studio Blindfold is a brand identity design agency for startups, SaaS companies, and digital businesses. We create logos, visual identity systems, websites, app design, motion, and launch assets.';
+    const originalCanonical = 'https://studioblindfold.com/';
 
     return () => {
       document.title = originalTitle;

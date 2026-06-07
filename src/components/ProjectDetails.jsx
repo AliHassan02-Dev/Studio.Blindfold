@@ -17,7 +17,7 @@ const ProjectDetails = ({ setActiveGalleryItem, setLoaded }) => {
   useSEOMeta({
     title: project ? `${project.projectName} | ${project.service} Portfolio — Studio Blindfold` : 'Project Not Found | Studio Blindfold',
     description: project ? `${project.projectName} — ${project.projectDescription} Strategic design and development by Studio Blindfold.` : 'Project not found.',
-    canonical: project ? `https://studio-blindfold.com/project/${project.slug}` : 'https://studio-blindfold.com/',
+    canonical: project ? `https://studioblindfold.com/project/${project.slug}` : 'https://studioblindfold.com/',
   });
 
   const imageWrapRef = useRef(null);
