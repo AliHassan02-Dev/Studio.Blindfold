@@ -17,7 +17,7 @@ import LogosPage from './components/LogosPage';
 import AboutPage from './components/AboutPage';
 import ContactPage from './components/ContactPage';
 import PageTransition from './components/PageTransition';
-import WhatsAppChat from './components/WhatsAppChat';
+// import WhatsAppChat from './components/WhatsAppChat';
 import { Routes, Route, useLocation } from 'react-router-dom';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -190,7 +190,7 @@ export default function App() {
       </AnimatePresence>
 
       {/* WhatsApp floating chat — visible on all pages */}
-      <WhatsAppChat />
+      {/* <WhatsAppChat /> */}
     </div>
   );
 }
