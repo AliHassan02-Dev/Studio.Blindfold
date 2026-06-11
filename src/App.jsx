@@ -18,6 +18,7 @@ import AboutPage from './components/AboutPage';
 import ContactPage from './components/ContactPage';
 import PageTransition from './components/PageTransition';
 // import WhatsAppChat from './components/WhatsAppChat';
+import ThankYouPage from './components/ThankYouPage';
 import { Routes, Route, useLocation } from 'react-router-dom';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -184,6 +185,10 @@ export default function App() {
                   setLoaded={setLoaded}
                 />
               } 
+            />
+            <Route
+              path="/thank-you"
+              element={<ThankYouPage setLoaded={setLoaded} />}
             />
           </Routes>
         </PageTransition>

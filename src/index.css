@@ -2434,3 +2434,263 @@ footer .footerContainer {
   animation: spin 0.7s linear infinite;
   flex-shrink: 0;
 }
+
+/* ─────────────────────────────────────────────────────────────
+   THANK YOU PAGE
+───────────────────────────────────────────────────────────── */
+.thankyou-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 140px 24px 80px;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-color);
+  border-top-right-radius: 50px;
+  border-top-left-radius: 50px;
+  border-top: 1px solid rgba(190, 190, 190, 0.15);
+}
+
+/* Ambient glow blobs */
+.ty-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.18;
+}
+
+.ty-blob--left {
+  width: 500px;
+  height: 500px;
+  background: var(--accent-color);
+  top: -100px;
+  left: -200px;
+  animation: ty-float 8s ease-in-out infinite;
+}
+
+.ty-blob--right {
+  width: 400px;
+  height: 400px;
+  background: var(--accent-light);
+  bottom: -80px;
+  right: -150px;
+  animation: ty-float 10s ease-in-out infinite reverse;
+}
+
+@keyframes ty-float {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50%       { transform: translateY(-30px) scale(1.05); }
+}
+
+.ty-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 28px;
+}
+
+/* Animated checkmark */
+.ty-check-wrap {
+  width: 72px;
+  height: 72px;
+  color: var(--accent-color);
+}
+
+.ty-check {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ty-check__circle {
+  stroke-dasharray: 160;
+  stroke-dashoffset: 160;
+  animation: ty-circle 0.7s cubic-bezier(0.65, 0, 0.45, 1) 0.2s forwards;
+}
+
+.ty-check__tick {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: ty-tick 0.4s cubic-bezier(0.65, 0, 0.45, 1) 0.85s forwards;
+}
+
+@keyframes ty-circle {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes ty-tick {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Badge */
+.ty-badge {
+  font-family: 'TT Firs Neue Trial', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  border: 1px solid rgba(49, 0, 255, 0.4);
+  border-radius: 999px;
+  padding: 6px 18px;
+  animation: ty-fade-up 0.6s ease 0.3s both;
+}
+
+/* Headline */
+.ty-heading {
+  font-family: 'Altone Trial', sans-serif;
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #fff;
+  animation: ty-fade-up 0.6s ease 0.45s both;
+}
+
+.ty-heading--accent {
+  color: #fff;
+}
+
+/* Body text */
+.ty-body {
+  font-family: 'TT Firs Neue Trial', sans-serif;
+  font-size: 1rem;
+  color: #999;
+  line-height: 1.8;
+  max-width: 480px;
+  animation: ty-fade-up 0.6s ease 0.6s both;
+}
+
+.ty-body strong {
+  color: #dedede;
+  font-weight: 600;
+}
+
+/* Step chips */
+.ty-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  list-style: none;
+  animation: ty-fade-up 0.6s ease 0.75s both;
+}
+
+.ty-chip {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 12px;
+  padding: 14px 20px;
+  text-align: left;
+  font-family: 'TT Firs Neue Trial', sans-serif;
+  font-size: 0.9rem;
+  color: #ccc;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.ty-chip:hover {
+  border-color: rgba(49, 0, 255, 0.5);
+  background: #141414;
+}
+
+.ty-chip__num {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--accent-color);
+  font-weight: 700;
+  flex-shrink: 0;
+  min-width: 22px;
+}
+
+/* CTA buttons */
+.ty-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  animation: ty-fade-up 0.6s ease 0.9s both;
+}
+
+.ty-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 32px;
+  border-radius: 8px;
+  font-family: 'TT Firs Neue Trial', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  text-decoration: none;
+}
+
+.ty-btn--primary {
+  background: #fff;
+  color: #0a0a0a;
+  border: none;
+}
+
+.ty-btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(255, 255, 255, 0.15);
+}
+
+.ty-btn--ghost {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #333;
+}
+
+.ty-btn--ghost:hover {
+  border-color: rgba(49, 0, 255, 0.6);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(49, 0, 255, 0.12);
+}
+
+/* Stagger animation */
+@keyframes ty-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .thankyou-section {
+    border-top-right-radius: 30px;
+    border-top-left-radius: 30px;
+    padding: 120px 20px 60px;
+  }
+
+  .ty-heading {
+    font-size: 2rem;
+  }
+
+  .ty-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .ty-btn {
+    width: 100%;
+  }
+}
+

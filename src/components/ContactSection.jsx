@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
 import emailjs from '@emailjs/browser';
+import { useNavigate } from 'react-router-dom';
 
 const SERVICE_ID  = 'service_f9tt0v9';
 const TEMPLATE_ID = 'template_vsf0lnp';   // updated template ID
@@ -15,9 +16,10 @@ const INIT_FORM = {
 
 const ContactSection = ({ isPage = false }) => {
   const formRef = useRef(null);
+  const navigate = useNavigate();
   const [fields, setFields] = useState(INIT_FORM);
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState('idle'); // idle | sending | success | error
+  const [status, setStatus] = useState('idle'); // idle | sending | error
 
   const validate = () => {
     const e = {};
@@ -63,10 +65,10 @@ const ContactSection = ({ isPage = false }) => {
       await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams, {
         publicKey: PUBLIC_KEY,
       });
-      setStatus('success');
       setFields(INIT_FORM);
       setErrors({});
-      setTimeout(() => setStatus('idle'), 5000);
+      // Redirect to the dedicated Thank You page
+      navigate('/thank-you', { state: { fromForm: true } });
     } catch (err) {
       console.error('EmailJS error:', err);
       setStatus('error');
@@ -85,14 +87,6 @@ const ContactSection = ({ isPage = false }) => {
           <h3>Get a Price Quote</h3>
 
           {/* ── Toast Notifications ── */}
-          {status === 'success' && (
-            <div className="form-toast form-toast--success">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M20 6L9 17l-5-5"/>
-              </svg>
-              <span>Message sent! We'll get back to you soon 🎉</span>
-            </div>
-          )}
           {status === 'error' && (
             <div className="form-toast form-toast--error">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
