@@ -56,30 +56,30 @@ const ThankYouPage = ({ setLoaded }) => {
           {/* Headline */}
           <h1 className="ty-heading">
             we got your{' '}
-            <span className="italic-serif ty-heading--accent">brief</span>{' '}
+            <span className="italic-serif ty-heading--accent">message</span>{' '}
             <span className="accent-color-text">&rarr;</span>
           </h1>
 
           {/* Body */}
           <p className="ty-body">
-            Thanks for reaching out. We review every inquiry personally and
+            Thanks for reaching out! We review every inquiry personally and
             typically respond within <strong>24&ndash;48 hours</strong>. We'll
-            hit your inbox soon with next steps.
+            hit your inbox soon to say hi and discuss your project.
           </p>
 
           {/* Info chips */}
           <ul className="ty-chips" aria-label="What happens next">
             <li className="ty-chip">
               <span className="ty-chip__num">01</span>
-              <span>We review your brief</span>
+              <span>We review your inquiry</span>
             </li>
             <li className="ty-chip">
               <span className="ty-chip__num">02</span>
-              <span>We prepare a tailored proposal</span>
+              <span>We reach out to say hi</span>
             </li>
             <li className="ty-chip">
               <span className="ty-chip__num">03</span>
-              <span>You receive our response within 48h</span>
+              <span>We discuss your project</span>
             </li>
           </ul>
 
