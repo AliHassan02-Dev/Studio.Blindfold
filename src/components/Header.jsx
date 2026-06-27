@@ -4,10 +4,10 @@ import gsap from 'gsap';
 import './Header.css';
 
 const workLinks = [
-  { to: '/work/websites', label: 'Websites' },
-  { to: '/work/book-covers', label: 'Book Covers' },
-  { to: '/work/video-animations', label: 'Video Animations' },
-  { to: '/work/logos-brandings', label: 'Logos / Brandings' },
+  { to: '/work/websites', label: 'Web & Apps' },
+  { to: '/work/book-covers', label: 'Book Design & Publishing' },
+  { to: '/work/video-animations', label: '2D-3D Video Animations' },
+  { to: '/work/logos-brandings', label: 'Logo/Branding' },
 ];
 
 const Header = () => {

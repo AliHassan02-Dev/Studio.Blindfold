@@ -8,8 +8,8 @@ export const websitesData = [
     service: "Website Development",
     hasBeforeAfter: true,
     projectImage: {
-      before: "/assets/Projects/Websites/Before/Blue Oceans(before).webp",
-      after: "/assets/Projects/Websites/After/BlueOceans(after).webp"
+      before: "/assets/Projects/Websites/Before/Blue Oceans(before).png",
+      after: "/assets/Projects/Websites/After/BlueOceans(after).png"
     },
     websiteLink: "https://blueoceansp.ai/",
     featured: true
@@ -23,7 +23,7 @@ export const websitesData = [
     service: "Website Development",
     hasBeforeAfter: true,
     projectImage: {
-      before: "/assets/Projects/Websites/Before/9toFit Coaching(before).webp",
+      before: "/assets/Projects/Websites/Before/9toFit Coaching(before).png",
       after: "/assets/Projects/Websites/After/9toFit(After).png"
     },
     websiteLink: "https://9tofit.nl/",
@@ -38,8 +38,8 @@ export const websitesData = [
     service: "Website Development",
     hasBeforeAfter: true,
     projectImage: {
-      before: "/assets/Projects/Websites/Before/Loopy(before).webp",
-      after: "/assets/Projects/Websites/After/Loopy(after).webp"
+      before: "/assets/Projects/Websites/Before/Loopy(before).jpg",
+      after: "/assets/Projects/Websites/After/Loopy(after).png"
     },
     websiteLink: "https://theloopylambcrochet.com/",
     featured: true
@@ -53,8 +53,8 @@ export const websitesData = [
     service: "Website Development",
     hasBeforeAfter: true,
     projectImage: {
-      before: "/assets/Projects/Websites/Before/Jessica(before).webp",
-      after: "/assets/Projects/Websites/After/Jessica(after).webp"
+      before: "/assets/Projects/Websites/Before/Jessica(before).png",
+      after: "/assets/Projects/Websites/After/Jessica(after).png"
     },
     websiteLink: "https://jessljackson.com/",
     featured: true
@@ -86,8 +86,8 @@ export const websitesData = [
     service: "Website Development",
     hasBeforeAfter: true,
     projectImage: {
-      before: "/assets/Projects/Websites/Before/MexSabor(before).webp",
-      after: "/assets/Projects/Websites/After/MexSabor(after).webp"
+      before: "/assets/Projects/Websites/Before/MexSabor(before).jpg",
+      after: "/assets/Projects/Websites/After/MexSabor(after).png"
     },
     websiteLink: "https://mexsabor.online/",
     featured: true

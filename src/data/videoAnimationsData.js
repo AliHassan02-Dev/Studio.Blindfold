@@ -420,20 +420,6 @@ export const videoAnimationsData = [
     websiteLink: null
   },
   {
-    id: "video-31",
-    slug: "the-king-of-the-forest-2",
-    projectName: "The King Of The Forest 2",
-    projectDescription: "Dynamic video animation for The King Of The Forest 2.",
-    thumbnail: "",
-    service: "Video Animation",
-    videoType: "Uncategorized",
-    hasBeforeAfter: false,
-    projectImage: {
-      V1: "/assets/Projects/Videos/The-King-Of-The-Forest-2.mp4"
-    },
-    websiteLink: null
-  },
-  {
     id: "video-32",
     slug: "the-king-of-the-forest",
     projectName: "The King Of The Forest",
