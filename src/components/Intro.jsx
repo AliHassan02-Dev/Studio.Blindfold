@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 
 // Visually hidden utility — invisible to users, fully readable by search engines & screen readers

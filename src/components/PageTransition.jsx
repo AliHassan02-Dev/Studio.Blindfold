@@ -1,12 +1,19 @@
-import React from 'react';
+'use client';
+
+import React, { useState, useEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 
 const ease = [0.22, 1, 0.36, 1];
 
 const PageTransition = ({ children }) => {
   const prefersReducedMotion = useReducedMotion();
+  const [isMounted, setIsMounted] = useState(false);
 
-  if (prefersReducedMotion) {
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  if (prefersReducedMotion || !isMounted) {
     return <main className="page-transition-surface">{children}</main>;
   }
 

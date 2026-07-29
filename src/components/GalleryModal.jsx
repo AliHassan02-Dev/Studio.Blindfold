@@ -1,5 +1,7 @@
+'use client';
+
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 import gsap from 'gsap';
 
 export default function GalleryModal({ data, index, rotation, onClose }) {
@@ -11,7 +13,7 @@ export default function GalleryModal({ data, index, rotation, onClose }) {
   const titleRef = useRef(null);
   const descRef = useRef(null);
   const originalImgRef = useRef(null);
-  const navigate = useNavigate();
+  const router = useRouter();
 
   useEffect(() => {
     const activeItem = document.querySelector(`.gallery-item[data-index="${index}"]`);
@@ -173,7 +175,7 @@ export default function GalleryModal({ data, index, rotation, onClose }) {
         <h3 className="gallery-content-title" ref={titleRef}>{data.title}</h3>
         <span className="gallery-content-category">{data.category}</span>
         <p className="gallery-content-desc" ref={descRef}>{data.description}</p>
-        <button className="read-more-btn" onClick={(e) => { e.stopPropagation(); navigate(`/project/${data.slug}`); handleClose(); }}>
+        <button className="read-more-btn" onClick={(e) => { e.stopPropagation(); router.push(`/project/${data.slug}`); handleClose(); }}>
           <span>Read More</span>
         </button>
       </div>

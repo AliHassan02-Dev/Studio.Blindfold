@@ -1,6 +1,9 @@
+'use client';
+
 import React from 'react';
 import { Mail } from 'lucide-react';
 import { motion, useReducedMotion } from "framer-motion";
+import { useLayout } from '../context/LayoutContext';
 import "./NewHero.css"
 
 const HeroIcon = "/assets/real/HeroIco .png";
@@ -8,7 +11,9 @@ const heroLogo = "/assets/real/logo.svg";
 const contactEmail = "blindfold.studioz@gmail.com";
 const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${contactEmail}&su=${encodeURIComponent("Project Inquiry")}`;
 
-const NewHero = ({ setLoaded }) => {
+const NewHero = (props) => {
+    const context = useLayout();
+    const setLoaded = props.setLoaded ?? context.setLoaded;
     const prefersReducedMotion = useReducedMotion();
     const [logoHover, setLogoHover] = React.useState(false);
     const [logoTilt, setLogoTilt] = React.useState({

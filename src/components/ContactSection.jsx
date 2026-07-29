@@ -1,6 +1,8 @@
+'use client';
+
 import React, { useState, useRef } from 'react';
 import emailjs from '@emailjs/browser';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 
 const SERVICE_ID  = 'service_f9tt0v9';
 const TEMPLATE_ID = 'template_vsf0lnp';   // updated template ID
@@ -16,7 +18,7 @@ const INIT_FORM = {
 
 const ContactSection = ({ isPage = false }) => {
   const formRef = useRef(null);
-  const navigate = useNavigate();
+  const router = useRouter();
   const [fields, setFields] = useState(INIT_FORM);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | sending | error
@@ -68,7 +70,10 @@ const ContactSection = ({ isPage = false }) => {
       setFields(INIT_FORM);
       setErrors({});
       // Redirect to the dedicated Thank You page
-      navigate('/thank-you', { state: { fromForm: true } });
+      if (typeof window !== 'undefined') {
+        sessionStorage.setItem('fromForm', 'true');
+      }
+      router.push('/thank-you');
     } catch (err) {
       console.error('EmailJS error:', err);
       setStatus('error');

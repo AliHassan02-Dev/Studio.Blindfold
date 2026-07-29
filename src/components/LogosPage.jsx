@@ -1,32 +1,19 @@
+'use client';
+
 import React, { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { usePathname } from 'next/navigation';
+import { useLayout } from '../context/LayoutContext';
 import GallerySection from './GallerySection';
 import { brandingData } from '../data/brandingData';
-import useSEOMeta from '../hooks/useSEOMeta';
 
-const LogosPage = ({ activeGalleryItem, setActiveGalleryItem, setIsGalleryHovered, setLoaded }) => {
-  const { pathname } = useLocation();
+const LogosPage = (props) => {
+  const context = useLayout();
+  const activeGalleryItem = props.activeGalleryItem ?? context.activeGalleryItem;
+  const setActiveGalleryItem = props.setActiveGalleryItem ?? context.setActiveGalleryItem;
+  const setIsGalleryHovered = props.setIsGalleryHovered ?? context.setIsGalleryHovered;
+  const setLoaded = props.setLoaded ?? context.setLoaded;
 
-  // Dynamic SEO meta based on the exact path requested
-  let seoTitle = 'Logo Design & Brand Identity Portfolio | Studio Blindfold';
-  let seoDesc = 'Explore Studio Blindfold\'s premium logo design and visual brand identity systems. Bespoke designs crafted for high-growth tech startups and SaaS companies in Silicon Valley, NY, LA, and Canada.';
-  let canonicalUrl = 'https://studioblindfold.com/work/logos';
-
-  if (pathname.includes('/work/brandings')) {
-    seoTitle = 'Brand Identity & Visual Design Portfolio | Studio Blindfold';
-    seoDesc = 'Bespoke corporate branding and brand identity design services by Studio Blindfold. We construct iconic visual systems, brand strategy, guidelines, and assets for tech leaders.';
-    canonicalUrl = 'https://studioblindfold.com/work/brandings';
-  } else if (pathname.includes('/work/logos-brandings')) {
-    seoTitle = 'Logo Design & Brand Identity Systems Portfolio | Studio Blindfold';
-    seoDesc = 'Discover the complete corporate design archive of Studio Blindfold. Handcrafted logos and comprehensive branding packages that help startups stand out in competitive global markets.';
-    canonicalUrl = 'https://studioblindfold.com/work/logos-brandings';
-  }
-
-  useSEOMeta({
-    title: seoTitle,
-    description: seoDesc,
-    canonical: canonicalUrl,
-  });
+  const pathname = usePathname();
 
   useEffect(() => {
     window.scrollTo(0, 0);

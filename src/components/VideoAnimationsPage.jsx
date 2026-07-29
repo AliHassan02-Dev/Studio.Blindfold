@@ -1,16 +1,16 @@
+'use client';
+
 import React, { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
+import { useLayout } from '../context/LayoutContext';
 import { videoAnimationsData } from '../data/videoAnimationsData';
 import VideoThumbnail from './VideoThumbnail';
 import gsap from 'gsap';
-import useSEOMeta from '../hooks/useSEOMeta';
 
-const VideoAnimationsPage = ({ setLoaded }) => {
-  useSEOMeta({
-    title: 'Video Animation & Motion Graphics Portfolio | Studio Blindfold',
-    description: 'Browse Studio Blindfold\'s high-impact 2D & 3D video animations and motion graphics. Custom video assets built to elevate SaaS, Web3, and startup brands worldwide.',
-    canonical: 'https://studioblindfold.com/work/video-animations',
-  });
+const VideoAnimationsPage = (props) => {
+  const context = useLayout();
+  const setLoaded = props.setLoaded ?? context.setLoaded;
+
   useEffect(() => {
     window.scrollTo(0, 0);
     if (setLoaded) setLoaded(true);
@@ -49,7 +49,7 @@ const VideoAnimationsPage = ({ setLoaded }) => {
       <div className="video-masonry-grid">
         {videoAnimationsData.map((project, idx) => (
           <Link 
-            to={`/project/${project.slug}`} 
+            href={`/project/${project.slug}`} 
             key={project.id} 
             className="video-masonry-item"
           >

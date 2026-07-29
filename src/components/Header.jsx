@@ -1,5 +1,8 @@
+'use client';
+
 import React, { useEffect, useState, useRef } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import gsap from 'gsap';
 import './Header.css';
 
@@ -14,7 +17,7 @@ const Header = () => {
   const [isStickyVisible, setIsStickyVisible] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobileWorksOpen, setIsMobileWorksOpen] = useState(false);
-  const location = useLocation();
+  const pathname = usePathname();
   const stickyRef = useRef(null);
   const contentRef = useRef(null);
   const mobileMenuRef = useRef(null);
@@ -25,7 +28,7 @@ const Header = () => {
     const handleScroll = () => {
       let threshold = 500;
 
-      if (location.pathname === '/') {
+      if (pathname === '/') {
         const videoWrap = document.querySelector('.video-wrap');
         if (videoWrap) {
           threshold = videoWrap.getBoundingClientRect().top + window.scrollY + videoWrap.offsetHeight;
@@ -43,7 +46,7 @@ const Header = () => {
     return () => {
       window.removeEventListener('scroll', handleScroll);
     };
-  }, [location.pathname]);
+  }, [pathname]);
 
   useEffect(() => {
     if (!stickyRef.current || !contentRef.current) return;
@@ -91,7 +94,7 @@ const Header = () => {
   useEffect(() => {
     setIsMobileMenuOpen(false);
     setIsMobileWorksOpen(false);
-  }, [location.pathname]);
+  }, [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = isMobileMenuOpen ? 'hidden' : '';
@@ -154,27 +157,27 @@ const Header = () => {
   const DesktopNav = () => (
     <>
       <div className="header-logo">
-        <Link to="/">
+        <Link href="/">
           <img src="/assets/real/logo.svg" alt="Studio Blindfold Logo" />
         </Link>
       </div>
       <nav className="header-nav">
-        <Link to="/" className="nav-link">Home</Link>
-        <Link to="/about" className="nav-link">About</Link>
+        <Link href="/" className="nav-link">Home</Link>
+        <Link href="/about" className="nav-link">About</Link>
         <div className="nav-dropdown-wrapper">
-          <Link to="/work/websites" className="nav-link">Work</Link>
+          <Link href="/work/websites" className="nav-link">Work</Link>
           <div className="nav-dropdown-menu">
             {workLinks.map((item) => (
-              <Link key={item.to} to={item.to} className="dropdown-link">
+              <Link key={item.to} href={item.to} className="dropdown-link">
                 {item.label}
               </Link>
             ))}
           </div>
         </div>
-        <Link to="/contact" className="nav-link">Contact</Link>
+        <Link href="/contact" className="nav-link">Contact</Link>
       </nav>
       <div className="header-cta">
-        <Link to="/contact" className="cta-btn">Get Started</Link>
+        <Link href="/contact" className="cta-btn">Get Started</Link>
       </div>
     </>
   );
@@ -182,7 +185,7 @@ const Header = () => {
   const MobileBar = () => (
     <>
       <div className="header-logo">
-        <Link to="/">
+        <Link href="/">
           <img src="/assets/real/logo.svg" alt="Studio Blindfold Logo" />
         </Link>
       </div>
@@ -247,14 +250,14 @@ const Header = () => {
 
           <div className="mobile-menu-links">
             <Link
-              to="/"
+              href="/"
               className="mobile-nav-link"
               ref={(el) => (mobileMenuItemsRef.current[0] = el)}
             >
               Home
             </Link>
             <Link
-              to="/about"
+              href="/about"
               className="mobile-nav-link"
               ref={(el) => (mobileMenuItemsRef.current[1] = el)}
             >
@@ -275,7 +278,7 @@ const Header = () => {
               </button>
               <div className="mobile-work-links">
                 {workLinks.map((item) => (
-                  <Link key={item.to} to={item.to} className="mobile-sub-link">
+                  <Link key={item.to} href={item.to} className="mobile-sub-link">
                     {item.label}
                   </Link>
                 ))}
@@ -283,7 +286,7 @@ const Header = () => {
             </div>
 
             <Link
-              to="/contact"
+              href="/contact"
               className="mobile-nav-link"
               ref={(el) => (mobileMenuItemsRef.current[3] = el)}
             >

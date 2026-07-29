@@ -1,5 +1,7 @@
+'use client';
+
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import gsap from 'gsap';
 import { X } from 'lucide-react';
 import './CircularBookCarousel.css';
@@ -399,7 +401,7 @@ const CircularBookCarousel = () => {
             ref={(el) => (notchContentRefs.current.right = el)}
             className="notch-content-right"
           >
-            <Link to={`/project/${BOOKS[activeIndex]?.slug}`} className="notch-btn">
+            <Link href={`/project/${BOOKS[activeIndex]?.slug}`} className="notch-btn">
               Read More
             </Link>
           </div>

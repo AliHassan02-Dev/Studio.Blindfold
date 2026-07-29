@@ -1,8 +1,16 @@
+'use client';
+
 import React, { useEffect } from 'react';
+import { useLayout } from '../context/LayoutContext';
 import GallerySection from './GallerySection';
 import { brandingData } from '../data/brandingData';
 
-const BrandingsPage = ({ activeGalleryItem, setActiveGalleryItem, setIsGalleryHovered }) => {
+const BrandingsPage = (props) => {
+  const context = useLayout();
+  const activeGalleryItem = props.activeGalleryItem ?? context.activeGalleryItem;
+  const setActiveGalleryItem = props.setActiveGalleryItem ?? context.setActiveGalleryItem;
+  const setIsGalleryHovered = props.setIsGalleryHovered ?? context.setIsGalleryHovered;
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);

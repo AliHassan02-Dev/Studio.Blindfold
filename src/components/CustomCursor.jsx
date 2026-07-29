@@ -1,6 +1,8 @@
+'use client';
+
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { useLocation } from 'react-router-dom';
+import { usePathname } from 'next/navigation';
 
 class TrailParticle {
   constructor(x, y) {
@@ -39,8 +41,8 @@ const CustomCursor = ({ isGalleryHovered, activeGalleryItem }) => {
   const mouseRef = useRef({ x: -100, y: -100, isMoving: false });
   // Mirror prop into a ref so mousemove listener never needs to be re-mounted
   const isGalleryHoveredRef = useRef(isGalleryHovered);
-  const location = useLocation();
-  const isProjectPage = location.pathname.startsWith('/project');
+  const pathname = usePathname();
+  const isProjectPage = pathname.startsWith('/project');
 
   // Keep the ref in sync with the prop without re-mounting any effect
   useEffect(() => {

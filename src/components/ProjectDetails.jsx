@@ -1,32 +1,33 @@
+'use client';
+
 import React, { useState, useEffect, useRef } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useRouter } from 'next/navigation';
 import gsap from 'gsap';
+import { useLayout } from '../context/LayoutContext';
 import { projectsData } from '../data/projectsData';
 import './ProjectDetails.css';
-import useSEOMeta from '../hooks/useSEOMeta';
 
 const HOVER_RADIUS    = 220;
 const FULL_RADIUS     = 3000;
 const SWAP_THRESHOLD  = 1600;
 
-const ProjectDetails = ({ setActiveGalleryItem, setLoaded }) => {
-  const { slug } = useParams();
+const ProjectDetails = (props) => {
+  const context = useLayout();
+  const propSlug = props.slug;
+  const setActiveGalleryItem = props.setActiveGalleryItem ?? context.setActiveGalleryItem;
+  const setLoaded = props.setLoaded ?? context.setLoaded;
+  const params = useParams();
+  const slug = propSlug || params?.slug;
   const project = projectsData.find(p => p.slug === slug);
-  const navigate = useNavigate();
+  const router = useRouter();
   const goBackToProjects = () => {
-    if (window.history.length > 1) {
-      navigate(-1);
+    if (typeof window !== 'undefined' && window.history.length > 1) {
+      router.back();
       return;
     }
 
-    navigate('/work/logos-brandings');
+    router.push('/work/logos-brandings');
   };
-
-  useSEOMeta({
-    title: project ? `${project.projectName} | ${project.service} Portfolio — Studio Blindfold` : 'Project Not Found | Studio Blindfold',
-    description: project ? `${project.projectName} — ${project.projectDescription} Strategic design and development by Studio Blindfold.` : 'Project not found.',
-    canonical: project ? `https://studioblindfold.com/project/${project.slug}` : 'https://studioblindfold.com/',
-  });
 
   const imageWrapRef = useRef(null);
   const revealLayerRef = useRef(null);
@@ -283,7 +284,7 @@ const ProjectDetails = ({ setActiveGalleryItem, setLoaded }) => {
         <button
           type="button"
           className="project-nav-fallback"
-          onClick={() => navigate('/')}
+          onClick={() => router.push('/')}
         >
           Return to Home
         </button>

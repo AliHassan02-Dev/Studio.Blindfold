@@ -1,6 +1,9 @@
+'use client';
+
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import gsap from 'gsap';
+import { useLayout } from '../context/LayoutContext';
 import { projectsData, websiteProjectsOnly } from '../data/projectsData';
 
 const positions = [
@@ -57,17 +60,18 @@ export const buildGalleryImages = (projects, customPositions) => projects.map((p
   };
 });
 
-export const websiteProjects = websiteProjectsOnly.filter(p => p.featured);
+export const websiteProjects = websiteProjectsOnly.slice(0, 7);
 export const galleryImages = buildGalleryImages(websiteProjects);
 
-const GallerySection = ({
-  activeGalleryItem,
-  setIsGalleryHovered,
-  projects = websiteProjects,
-  titleLine1 = 'websites',
-  titleLine2 = 'gallery',
-  isLogosPage = false,
-}) => {
+const GallerySection = (props) => {
+  const context = useLayout();
+  const activeGalleryItem = props.activeGalleryItem ?? context.activeGalleryItem;
+  const setIsGalleryHovered = props.setIsGalleryHovered ?? context.setIsGalleryHovered;
+  const projects = props.projects || websiteProjects;
+  const titleLine1 = props.titleLine1 || 'websites';
+  const titleLine2 = props.titleLine2 || 'gallery';
+  const isLogosPage = props.isLogosPage || false;
+
   const galleryRef = useRef(null);
   const isInlineTitle = !isLogosPage && titleLine1 === 'websites' && titleLine2 === 'gallery';
   const inlineTitle = `${titleLine1} ${titleLine2}`;
@@ -84,7 +88,10 @@ const GallerySection = ({
         clearTimeout(hoverLeaveTimerRef.current);
         hoverLeaveTimerRef.current = null;
       }
-      setIsGalleryHovered(false);
+
+      if (typeof setIsGalleryHovered === "function") {
+        setIsGalleryHovered?.(false);
+      }
     };
   }, [setIsGalleryHovered]);
 
@@ -137,15 +144,19 @@ const GallerySection = ({
     const chars2 = gallerySection.querySelectorAll('.gallery-line-2 .char');
     const underline = gallerySection.querySelector('.true-underline');
 
-    gsap.fromTo(chars1,
-      { y: 60, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.8, stagger: 0.03, ease: 'power3.out', scrollTrigger: { trigger: gallerySection, start: 'top 85%' } }
-    );
+    if (chars1.length > 0) {
+      gsap.fromTo(chars1,
+        { y: 60, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.8, stagger: 0.03, ease: 'power3.out', scrollTrigger: { trigger: gallerySection, start: 'top 85%' } }
+      );
+    }
 
-    gsap.fromTo(chars2,
-      { y: 60, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.8, stagger: 0.03, ease: 'power3.out', delay: 0.2, scrollTrigger: { trigger: gallerySection, start: 'top 85%' } }
-    );
+    if (chars2.length > 0) {
+      gsap.fromTo(chars2,
+        { y: 60, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.8, stagger: 0.03, ease: 'power3.out', delay: 0.2, scrollTrigger: { trigger: gallerySection, start: 'top 85%' } }
+      );
+    }
 
     if (underline) {
       gsap.fromTo(underline,
@@ -225,12 +236,12 @@ const GallerySection = ({
           {items.map((img, idx) => {
             const row = isLogosPage ? Math.floor(idx / 7) : 0;
             const topStyle = isLogosPage ? `calc(${img.y * 0.8}vh + ${row * 100}vh)` : `${img.y}%`;
-            const isMobile = window.innerWidth < 768;
+            const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
             const xPos = isMobile ? (img.x * 0.7 + 15) : img.x;
 
             return (
               <Link
-                to={`/project/${img.slug}`}
+                href={`/project/${img.slug}`}
                 key={idx}
                 data-index={idx}
                 className={`gallery-item ${activeGalleryItem === idx ? 'gallery-item--active' : ''}`}
@@ -245,7 +256,7 @@ const GallerySection = ({
                     clearTimeout(hoverLeaveTimerRef.current);
                     hoverLeaveTimerRef.current = null;
                   }
-                  setIsGalleryHovered(false);
+                  setIsGalleryHovered?.(false);
                 }}
                 onMouseEnter={() => {
                   // Cancel any pending leave timer so cursor stays visible
@@ -258,7 +269,9 @@ const GallerySection = ({
                 onMouseLeave={() => {
                   // Delay hiding so cross-item moves don't cause a flicker
                   hoverLeaveTimerRef.current = setTimeout(() => {
-                    setIsGalleryHovered(false);
+                    if (typeof setIsGalleryHovered === 'function') {
+                      setIsGalleryHovered?.(false);
+                    }
                     hoverLeaveTimerRef.current = null;
                   }, 80);
                 }}

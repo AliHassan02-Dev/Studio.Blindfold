@@ -1,3 +1,5 @@
+'use client';
+
 import React, { Suspense, useRef, useMemo } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { useGLTF, Center, Environment, PerspectiveCamera, ContactShadows, AdaptiveDpr, OrbitControls } from '@react-three/drei';
@@ -86,4 +88,6 @@ export default function Logo3D() {
 }
 
 // Preload the model
-useGLTF.preload('/assets/real/model.glb');
+if (typeof window !== 'undefined') {
+  useGLTF.preload('/assets/real/model.glb');
+}

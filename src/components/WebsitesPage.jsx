@@ -1,14 +1,16 @@
+'use client';
+
 import React, { useEffect } from 'react';
+import { useLayout } from '../context/LayoutContext';
 import GallerySection from './GallerySection';
 import { websitesData } from '../data/websitesData';
-import useSEOMeta from '../hooks/useSEOMeta';
 
-const WebsitesPage = ({ activeGalleryItem, setActiveGalleryItem, setIsGalleryHovered, setLoaded }) => {
-  useSEOMeta({
-    title: 'Web Design & Development Portfolio | Studio Blindfold — Custom Websites for Startups',
-    description: 'Explore Studio Blindfold\'s web design and development portfolio. We build custom, conversion-focused websites for startups and tech companies across Silicon Valley, New York, Los Angeles, and Canada.',
-    canonical: 'https://studioblindfold.com/work/websites',
-  });
+const WebsitesPage = (props) => {
+  const context = useLayout();
+  const activeGalleryItem = props.activeGalleryItem ?? context.activeGalleryItem;
+  const setActiveGalleryItem = props.setActiveGalleryItem ?? context.setActiveGalleryItem;
+  const setIsGalleryHovered = props.setIsGalleryHovered ?? context.setIsGalleryHovered;
+  const setLoaded = props.setLoaded ?? context.setLoaded;
 
   useEffect(() => {
     window.scrollTo(0, 0);

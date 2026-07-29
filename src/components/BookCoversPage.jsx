@@ -1,15 +1,14 @@
+'use client';
+
 import React, { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
+import { useLayout } from '../context/LayoutContext';
 import { bookCoversData } from '../data/bookCoversData';
 import './BookCoversPage.css';
-import useSEOMeta from '../hooks/useSEOMeta';
 
-const BookCoversPage = ({ setLoaded }) => {
-  useSEOMeta({
-    title: 'Book Cover Design Portfolio | Studio Blindfold — Professional Book Cover Designer',
-    description: 'Browse Studio Blindfold\'s professional book cover design portfolio. Custom book cover design services for authors, publishers, and self-published writers across the US and Canada.',
-    canonical: 'https://studioblindfold.com/work/book-covers',
-  });
+const BookCoversPage = (props) => {
+  const context = useLayout();
+  const setLoaded = props.setLoaded ?? context.setLoaded;
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -32,7 +31,7 @@ const BookCoversPage = ({ setLoaded }) => {
           {bookCoversData.map((project) => (
             <Link
               key={project.id}
-              to={`/project/${project.slug}`}
+              href={`/project/${project.slug}`}
               className="book-masonry-card"
             >
               <div className="book-masonry-image-wrap">

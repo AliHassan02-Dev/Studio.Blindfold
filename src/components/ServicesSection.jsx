@@ -1,5 +1,11 @@
+'use client';
+
 import React from 'react';
-import FallingPillsServices from './FallingPillsServices';
+import dynamic from 'next/dynamic';
+
+const FallingPillsServices = dynamic(() => import('./FallingPillsServices'), {
+  ssr: false,
+});
 
 const ServicesSection = () => (
   <section

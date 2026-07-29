@@ -1,5 +1,7 @@
+'use client';
+
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 
 const FooterSection = () => {
   return (
@@ -25,12 +27,12 @@ const FooterSection = () => {
         </div>
         <div className="footer-col links-col anim-fade-up">
           <div className="links-group">
-            <Link to="/work/logos-brandings">Logo &amp; Branding Work</Link>
-            <Link to="/work/brandings">Branding Portfolio</Link>
+            <Link href="/work/logos-brandings">Logo &amp; Branding Work</Link>
+            <Link href="/work/brandings">Branding Portfolio</Link>
           </div>
           <div className="links-group">
-            <Link to="/work/websites">Web Design Work</Link>
-            <Link to="/contact" className="active-link">Start a Project</Link>
+            <Link href="/work/websites">Web Design Work</Link>
+            <Link href="/contact" className="active-link">Start a Project</Link>
           </div>
         </div>
       </div>

@@ -1,30 +1,30 @@
-import React, { useEffect } from 'react';
-import { useLocation, useNavigate, Link } from 'react-router-dom';
-import useSEOMeta from '../hooks/useSEOMeta';
+'use client';
+
+import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useLayout } from '../context/LayoutContext';
 import FooterSection from './FooterSection';
 
-const ThankYouPage = ({ setLoaded }) => {
-  const location = useLocation();
-  const navigate = useNavigate();
-
-  // Guard: if user lands here without going through the form, redirect them
-  const fromForm = location.state?.fromForm === true;
-
-  useSEOMeta({
-    title: 'Thank You | Studio Blindfold',
-    description: 'Thank you for reaching out to Studio Blindfold. We have received your message and will get back to you shortly.',
-    canonical: 'https://studioblindfold.com/thank-you',
-  });
+const ThankYouPage = (props) => {
+  const context = useLayout();
+  const setLoaded = props.setLoaded ?? context.setLoaded;
+  const router = useRouter();
+  const [fromForm, setFromForm] = useState(true);
 
   useEffect(() => {
     window.scrollTo(0, 0);
     if (setLoaded) setLoaded(true);
 
-    // If someone navigates here directly without submitting the form, bounce them
-    if (!fromForm) {
-      navigate('/', { replace: true });
+    const isFromForm = typeof window !== 'undefined' && sessionStorage.getItem('fromForm') === 'true';
+    if (!isFromForm) {
+      setFromForm(false);
+      router.replace('/');
+    } else {
+      // Clear flag after accessing
+      sessionStorage.removeItem('fromForm');
     }
-  }, [fromForm, navigate, setLoaded]);
+  }, [router, setLoaded]);
 
   if (!fromForm) return null;
 
@@ -85,10 +85,10 @@ const ThankYouPage = ({ setLoaded }) => {
 
           {/* CTA buttons */}
           <div className="ty-actions">
-            <Link to="/" className="ty-btn ty-btn--primary">
+            <Link href="/" className="ty-btn ty-btn--primary">
               Back to Home
             </Link>
-            <Link to="/work/logos-brandings" className="ty-btn ty-btn--ghost">
+            <Link href="/work/logos-brandings" className="ty-btn ty-btn--ghost">
               See Our Work
             </Link>
           </div>

@@ -1,4 +1,8 @@
+'use client';
+
 import React from 'react';
+import { useLayout } from '../context/LayoutContext';
+import { websitesData } from '../data/websitesData';
 import Intro from './Intro';
 import GallerySection from './GallerySection';
 import ServicesSection from './ServicesSection';
@@ -8,7 +12,15 @@ import ContactSection from './ContactSection';
 import FooterSection from './FooterSection';
 import NewHero from './NewHero';
 
-const Home = ({ setLoaded, activeGalleryItem, setActiveGalleryItem, setIsGalleryHovered }) => {
+const Home = (props) => {
+  const context = useLayout();
+  const setLoaded = props.setLoaded ?? context.setLoaded;
+  const activeGalleryItem = props.activeGalleryItem ?? context.activeGalleryItem;
+  const setActiveGalleryItem = props.setActiveGalleryItem ?? context.setActiveGalleryItem;
+  const setIsGalleryHovered = props.setIsGalleryHovered ?? context.setIsGalleryHovered;
+
+  const homepageWebsites = websitesData.slice(0, 7);
+
   return (
     <>
       <NewHero setLoaded={setLoaded} />
@@ -17,6 +29,7 @@ const Home = ({ setLoaded, activeGalleryItem, setActiveGalleryItem, setIsGallery
         activeGalleryItem={activeGalleryItem}
         setActiveGalleryItem={setActiveGalleryItem}
         setIsGalleryHovered={setIsGalleryHovered}
+        projects={homepageWebsites}
       />
       <ServicesSection />
       <CircularBookCarousel />
