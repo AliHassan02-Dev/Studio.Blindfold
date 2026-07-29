@@ -1,1 +1,0 @@
-self.__REACT_LOADABLE_MANIFEST="{\"src/components/ServicesSection.jsx -> ./FallingPillsServices\":{\"id\":\"src/components/ServicesSection.jsx -> ./FallingPillsServices\",\"files\":[\"static/css/_app-pages-browser_src_components_FallingPillsServices_jsx.css\",\"static/chunks/_app-pages-browser_src_components_FallingPillsServices_jsx.js\"]}}"
