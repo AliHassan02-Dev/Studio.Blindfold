@@ -3,8 +3,104 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
+import { Draggable } from 'gsap/Draggable';
+import { InertiaPlugin } from 'gsap/InertiaPlugin';
 import { useLayout } from '../context/LayoutContext';
 import { projectsData, websiteProjectsOnly } from '../data/projectsData';
+import { imageProps } from '../utils/media';
+
+gsap.registerPlugin(Draggable, InertiaPlugin);
+
+// Lets every piece in the pile be picked up and thrown. The tape peels off when a piece is
+// grabbed and slaps back on where it lands. A plain click still opens the project.
+const makeThrowable = (items, onGrab) => {
+  const mouse = window.matchMedia('(hover: hover)').matches;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const track = items[0].parentElement;
+
+  const setups = items.map((item) => {
+    const tapes = item.querySelectorAll('.tape-img');
+    const home = Number(item.style.zIndex) || 1;
+    let tilt = Number(item.dataset.tilt) || 0;
+    let held = false;
+    let off = false;
+    const turn = gsap.quickTo(item, 'rotation', { duration: 0.45, ease: 'power3.out' });
+
+    const peel = () => {
+      off = true;
+      tapes.forEach((tape) => gsap.to(tape, {
+        rotate: `+=${gsap.utils.random([-1, 1]) * 70}`, y: 46, scale: 1.25, opacity: 0, duration: still ? 0 : 0.42, ease: 'power2.in', overwrite: true,
+      }));
+    };
+    const land = () => {
+      if (!off || held) return;
+      off = false;
+      gsap.to(item, { scale: 1, duration: 0.16, ease: 'power3.in' });
+      tapes.forEach((tape, i) => gsap.fromTo(tape,
+        { y: 0, scale: 2.6, opacity: 0, rotate: gsap.utils.random(-50, 50) },
+        { scale: 1, opacity: 0.9, rotate: gsap.utils.random(-30, 30), duration: still ? 0 : 0.18, delay: still ? 0 : 0.12 + i * 0.07, ease: 'expo.in', overwrite: true }));
+      if (!still) gsap.fromTo(track, { y: 5 }, { y: 0, duration: 0.5, delay: 0.26, ease: 'elastic.out(1.4, 0.3)' });
+    };
+
+    const [drag] = Draggable.create(item, {
+      // On touch screens pieces slide sideways, so a finger moving up or down still scrolls the page
+      type: mouse ? 'x,y' : 'x',
+      inertia: true,
+      bounds: track.parentElement,
+      edgeResistance: 0.6,
+      dragResistance: 0,
+      throwResistance: 1800,
+      minimumMovement: 6,
+      allowContextMenu: true,
+      cursor: 'grab',
+      activeCursor: 'grabbing',
+      onDragStart() {
+        held = true;
+        item.classList.add('is-held');
+        onGrab(true);
+        peel();
+        gsap.to(item, { scale: 1.07, duration: 0.25, ease: 'power3.out' });
+      },
+      onDrag() { turn(gsap.utils.clamp(-22, 22, tilt * 0.4 + this.deltaX * 1.1)); },
+      onDragEnd() {
+        held = false;
+        item.classList.remove('is-held');
+        onGrab(false);
+        tilt = gsap.utils.clamp(-26, 26, InertiaPlugin.getVelocity(item, 'x') / 90 + gsap.utils.random(-9, 9));
+        turn(tilt);
+        if (!this.tween) land();
+      },
+      onThrowComplete: land,
+    });
+
+    const lift = () => {
+      if (held) return;
+      item.style.zIndex = Math.max(Number(item.style.zIndex) || 0, 60);
+      turn(tilt * 0.3);
+      gsap.to(item, { scale: 1.05, duration: 0.35, ease: 'power3.out' });
+    };
+    const rest = () => {
+      if (held || off) return;
+      if (item.style.zIndex === '60') item.style.zIndex = home;
+      turn(tilt);
+      gsap.to(item, { scale: 1, duration: 0.35, ease: 'power3.out' });
+    };
+    if (mouse) {
+      item.addEventListener('mouseenter', lift);
+      item.addEventListener('mouseleave', rest);
+    }
+    item.addEventListener('focus', lift);
+    item.addEventListener('blur', rest);
+    return () => {
+      drag.kill();
+      item.removeEventListener('mouseenter', lift);
+      item.removeEventListener('mouseleave', rest);
+      item.removeEventListener('focus', lift);
+      item.removeEventListener('blur', rest);
+    };
+  });
+  return () => setups.forEach((undo) => undo());
+};
 
 const positions = [
   { tapes: ['top-left', 'bottom-right'], rot: -8, x: 0, y: 45, z: 20 },
@@ -71,6 +167,8 @@ const GallerySection = (props) => {
   const titleLine1 = props.titleLine1 || 'websites';
   const titleLine2 = props.titleLine2 || 'gallery';
   const isLogosPage = props.isLogosPage || false;
+  // The title is the main heading on a portfolio page, and a section heading on the homepage.
+  const TitleTag = props.titleTag || 'h2';
 
   const galleryRef = useRef(null);
   const isInlineTitle = !isLogosPage && titleLine1 === 'websites' && titleLine2 === 'gallery';
@@ -168,9 +266,16 @@ const GallerySection = (props) => {
     const galleryItems = gallerySection.querySelectorAll('.gallery-item');
     if (galleryItems.length === 0) return;
 
+    let undoThrow = () => {};
+    let throwTimer;
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
+          throwTimer = gsap.delayedCall(galleryItems.length * 0.1 + 0.6, () => {
+            undoThrow = makeThrowable([...galleryItems], (grabbing) => {
+              if (grabbing) setIsGalleryHovered?.(false);
+            });
+          });
           galleryItems.forEach((item, idx) => {
             gsap.fromTo(item,
               { x: '100vw', opacity: 0, visibility: 'visible' },
@@ -192,7 +297,12 @@ const GallerySection = (props) => {
     }, { threshold: 0.1 });
 
     observer.observe(gallerySection);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      throwTimer?.kill();
+      undoThrow();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
@@ -200,14 +310,14 @@ const GallerySection = (props) => {
       ref={galleryRef}
       className={`section section-gallery ${isLogosPage ? 'section-gallery--logos' : ''}`}
     >
-      <h2 className="gallery-title">
+      <TitleTag className="gallery-title">
         {isInlineTitle ? (
           <span className="gallery-line-inline">
             {titleLine1.split('').map((char, i) => <span key={`w-${i}`} className="char">{char === ' ' ? '\u00A0' : char}</span>)}
             <span className="char">&nbsp;</span>
             <span className="italic-true">
               {titleLine2.split('').map((char, i) => <span key={`g-${i}`} className="char">{char === ' ' ? '\u00A0' : char}</span>)}
-              <img src="/assets/real/546cc7_3a99cdb3e4a04b2a82bb4e86cd51ed40~mv2.png" className="true-underline" alt="" />
+              <img src="/assets/real/paint-stroke.webp" className="true-underline" alt="" />
             </span>
           </span>
         ) : (
@@ -218,12 +328,13 @@ const GallerySection = (props) => {
             <span className="gallery-line-2">
               <span className="italic-true">
                 {titleLine2.split('').map((char, i) => <span key={`g-${i}`} className="char">{char === ' ' ? '\u00A0' : char}</span>)}
-                <img src="/assets/real/546cc7_3a99cdb3e4a04b2a82bb4e86cd51ed40~mv2.png" className="true-underline" alt="" />
+                <img src="/assets/real/paint-stroke.webp" className="true-underline" alt="" />
               </span>
             </span>
           </>
         )}
-      </h2>
+      </TitleTag>
+      {props.hint && <p className="gallery-hint">{props.hint}</p>}
 
       <div className="gallery-track-container">
         <div
@@ -236,18 +347,22 @@ const GallerySection = (props) => {
           {items.map((img, idx) => {
             const row = isLogosPage ? Math.floor(idx / 7) : 0;
             const topStyle = isLogosPage ? `calc(${img.y * 0.8}vh + ${row * 100}vh)` : `${img.y}%`;
-            const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-            const xPos = isMobile ? (img.x * 0.7 + 15) : img.x;
+            // Both positions are rendered and CSS picks one, so the server and client HTML match.
+            // The websites pile uses wider cards, so it is packed tighter to stay on screen.
+            const mobileX = isLogosPage ? img.x * 0.7 + 15 : img.x * 0.6 + 6;
 
             return (
               <Link
                 href={`/project/${img.slug}`}
                 key={idx}
                 data-index={idx}
+                data-tilt={img.rot}
+                draggable={false}
                 className={`gallery-item ${activeGalleryItem === idx ? 'gallery-item--active' : ''}`}
                 style={{
                   transform: `rotate(${img.rot}deg)`,
-                  left: `${xPos}%`,
+                  '--gallery-x': `${img.x}%`,
+                  '--gallery-x-mobile': `${mobileX}%`,
                   top: topStyle,
                   zIndex: img.z
                 }}
@@ -276,10 +391,11 @@ const GallerySection = (props) => {
                   }, 80);
                 }}
               >
-                <img src={img.url} alt={img.title} className="gallery-image" loading="lazy" />
+                <img {...imageProps(img.url, '(max-width: 768px) 70vw, 40vw')} alt={img.title} className="gallery-image" loading="lazy" draggable={false} />
                 {img.tapes.map((pos, tIdx) => (
-                  <img key={tIdx} src="/assets/real/chit.png" className={`tape-img tape-${pos}`} alt="" />
+                  <img key={tIdx} src="/assets/real/chit.png" className={`tape-img tape-${pos}`} alt="" draggable={false} />
                 ))}
+                <span className="gallery-name" aria-hidden="true">{img.title.replace(/-/g, ' ')}</span>
               </Link>
             );
           })}

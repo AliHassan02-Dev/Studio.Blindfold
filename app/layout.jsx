@@ -2,15 +2,14 @@ import './globals.css';
 import './app.css';
 import Script from 'next/script';
 import ClientLayout from './ClientLayout';
+import JsonLd from '../src/components/JsonLd';
+import { ORGANIZATION_ID, SITE_URL } from '../src/utils/seo';
 
 export const metadata = {
-  title: 'Brand Identity Design Agency for Startups | Studio Blindfold',
+  title: 'Studio Blindfold | Independent Creative & Digital Studio',
   description:
-    'Studio Blindfold is a brand identity design agency for startups, SaaS companies, and digital businesses. We create logos, visual identity systems, websites, app design, motion, and launch assets.',
-  metadataBase: new URL('https://studioblindfold.com'),
-  alternates: {
-    canonical: '/',
-  },
+    'Studio Blindfold is an independent creative and digital studio for ambitious businesses worldwide. We create brand identities, websites, apps, motion and publishing design.',
+  metadataBase: new URL(SITE_URL),
   authors: [{ name: 'Studio Blindfold', url: 'https://studioblindfold.com' }],
   robots: {
     index: true,
@@ -23,37 +22,7 @@ export const metadata = {
       'max-video-preview': -1,
     },
   },
-  openGraph: {
-    type: 'website',
-    siteName: 'Studio Blindfold',
-    locale: 'en_US',
-    url: 'https://studioblindfold.com/',
-    title: 'Brand Identity Design Agency for Startups | Studio Blindfold',
-    description:
-      'Brand identity design, logo systems, websites, app design, motion, and launch assets for startups, SaaS companies, and digital businesses.',
-    images: [
-      {
-        url: 'https://studioblindfold.com/assets/real/logo.svg',
-        width: 1200,
-        height: 630,
-        alt: 'Studio Blindfold — Creative Branding & Development Agency',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    site: '@studioblindfold',
-    creator: '@studioblindfold',
-    title: 'Brand Identity Design Agency for Startups | Studio Blindfold',
-    description:
-      'Brand identity design, logo systems, websites, app design, motion, and launch assets for startups, SaaS companies, and digital businesses.',
-    images: ['https://studioblindfold.com/assets/real/logo.svg'],
-  },
   other: {
-    'geo.region': 'US-CA',
-    'geo.placename': 'San Francisco, California',
-    'geo.position': '37.7749;-122.4194',
-    ICBM: '37.7749, -122.4194',
     'theme-color': '#0a0a0a',
   },
   icons: {
@@ -75,50 +44,49 @@ const websiteSchema = {
   alternateName: ['Studio Blindfold Agency', 'Blindfold Studio'],
   url: 'https://studioblindfold.com/',
   description:
-    'Brand identity design agency offering visual identity systems, logo design, web design, app design, motion, and launch assets for startups and digital businesses.',
+    'Studio Blindfold is an independent creative and digital studio for ambitious businesses worldwide. We create brand identities, websites, apps, motion and publishing design.',
   inLanguage: 'en-US',
+  publisher: { '@id': ORGANIZATION_ID },
 };
 
 const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  '@id': 'https://studioblindfold.com/#organization',
+  '@id': ORGANIZATION_ID,
   name: 'Studio Blindfold',
   alternateName: 'Blindfold Studio',
   url: 'https://studioblindfold.com/',
   logo: {
     '@type': 'ImageObject',
-    url: 'https://studioblindfold.com/assets/real/logo.svg',
-    width: 200,
-    height: 60,
+    url: `${SITE_URL}/assets/share/logo.png`,
+    width: 600,
+    height: 600,
     caption: 'Studio Blindfold Logo',
   },
-  image: 'https://studioblindfold.com/assets/real/logo.svg',
+  image: `${SITE_URL}/assets/share/studio-blindfold.jpg`,
   description:
-    'Studio Blindfold is a brand identity design agency for startups, SaaS companies, tech teams, and digital businesses.',
-  foundingDate: '2022',
+    'Studio Blindfold is an independent creative and digital studio for ambitious businesses worldwide. We create brand identities, websites, apps, motion and publishing design.',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: '500 Terry Francine Street, 6th Floor',
-    addressLocality: 'San Francisco',
-    addressRegion: 'CA',
-    postalCode: '94158',
-    addressCountry: 'US',
+    addressLocality: 'Karachi',
+    addressRegion: 'Sindh',
+    addressCountry: 'PK',
   },
+  founder: { '@type': 'Person', '@id': SITE_URL + '/#founder', name: 'Faham Hassan', jobTitle: 'Founder and Creative Director', worksFor: { '@id': ORGANIZATION_ID } },
+  areaServed: 'Worldwide',
+  hasOfferCatalog: { '@id': SITE_URL + '/services#catalog' },
+  email: 'blindfold.studioz@gmail.com',
+  telephone: '+923463308679',
+  // Add `sameAs: [...]` with the studio's social profile addresses once they are live.
   contactPoint: [
     {
       '@type': 'ContactPoint',
+      telephone: '+923463308679',
       email: 'blindfold.studioz@gmail.com',
       contactType: 'customer service',
-      areaServed: ['US', 'CA'],
+      areaServed: 'Worldwide',
       availableLanguage: 'English',
     },
-  ],
-  sameAs: [
-    'https://www.instagram.com/studioblindfold',
-    'https://www.behance.net/studioblindfold',
-    'https://www.linkedin.com/company/studio-blindfold',
-    'https://twitter.com/studioblindfold',
   ],
 };
 
@@ -126,20 +94,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body suppressHydrationWarning>
+        <JsonLd data={websiteSchema} />
+        <JsonLd data={organizationSchema} />
         <ClientLayout>{children}</ClientLayout>
-
-        <Script
-          id="json-ld-website"
-          strategy="afterInteractive"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-        />
-        <Script
-          id="json-ld-org"
-          strategy="afterInteractive"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-        />
 
         <Script
           id="google-analytics"

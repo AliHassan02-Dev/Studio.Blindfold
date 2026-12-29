@@ -2,45 +2,51 @@
 
 import React from 'react';
 import Link from 'next/link';
+import './FooterSection.css';
 
-const FooterSection = () => {
-  return (
-    <footer className="main-footer">
-      <div className="footerContainer">
-        <div className="footer-col newsletter-col anim-fade-up">
-          <div className="footer-logo">
-            <img src="/assets/real/HeroIco .png" alt="Studio Blindfold icon — brand identity and creative agency" />
-          </div>
-          <div className="unlock-text">
-            <span>Unlock Your Potential</span>
-            <span>Email *</span>
-          </div>
-          <div className="checkbox-wrap">
-            <input type="checkbox" />
-            <span>Yes, subscribe me to your newsletter.*</span>
-          </div>
-        </div>
-        <div className="footer-col contact-col anim-fade-up" itemScope itemType="https://schema.org/Organization">
-          <meta itemProp="name" content="Studio Blindfold" />
-          <a href="mailto:blindfold.studioz@gmail.com" itemProp="email">blindfold.studioz@gmail.com</a>
-          <a href="tel:+923140341251" itemProp="telephone">+92 314 0341251</a>
-        </div>
-        <div className="footer-col links-col anim-fade-up">
-          <div className="links-group">
-            <Link href="/work/logos-brandings">Logo &amp; Branding Work</Link>
-            <Link href="/work/brandings">Branding Portfolio</Link>
-          </div>
-          <div className="links-group">
-            <Link href="/work/websites">Web Design Work</Link>
-            <Link href="/contact" className="active-link">Start a Project</Link>
-          </div>
-        </div>
+const WORK = [
+  ['/work/logos-brandings', 'Logos & Branding'],
+  ['/work/websites', 'Web Design'],
+  ['/work/video-animations', 'Video Animations'],
+  ['/work/book-covers', 'Book Covers'],
+];
+const STUDIO = [
+  ['/about', 'About'],
+  ['/authors', 'For Authors'],
+  ['/services', 'Services'],
+  ['/contact', 'Contact'],
+];
+
+const Links = ({ title, links }) => (
+  <nav className="footer-list anim-fade-up" aria-label={`${title} pages`}>
+    <h2>{title}</h2>
+    {links.map(([to, label]) => <Link key={to} href={to}>{label}</Link>)}
+  </nav>
+);
+
+const FooterSection = () => (
+  <footer className="main-footer">
+    <div className="footer-top">
+      <div className="footer-lead anim-fade-up">
+        <img src="/assets/home/hero-icon.webp" loading="lazy" alt="Studio Blindfold icon — brand identity and creative agency" />
+        <p className="footer-lead__title">Unlock Your Potential</p>
+        <p>Independent creative &amp; digital studio.</p>
+        <Link href="/contact" className="footer-start">Start a project</Link>
       </div>
-      <div className="footer-bottom anim-fade-up">
-        <p>© {new Date().getFullYear()} Studio Blindfold. All rights reserved. Brand Identity Design · Web Development · App Development · Book Cover Design.</p>
+      <Links title="Work" links={WORK} />
+      <Links title="Studio" links={STUDIO} />
+      <div className="footer-list footer-list--contact anim-fade-up" itemScope itemType="https://schema.org/Organization">
+        <meta itemProp="name" content="Studio Blindfold" />
+        <h2>Get in touch</h2>
+        <a href="mailto:blindfold.studioz@gmail.com" itemProp="email">blindfold.studioz@gmail.com</a>
+        <a href="tel:+923463308679" itemProp="telephone">+92 346 3308679</a>
       </div>
-    </footer>
-  );
-};
+    </div>
+    <div className="footer-bottom">
+      <p>© {new Date().getFullYear()} Studio Blindfold. All rights reserved.</p>
+      <p>Brand Identity Design, Web Development, App Development, Book Cover Design.</p>
+    </div>
+  </footer>
+);
 
 export default FooterSection;

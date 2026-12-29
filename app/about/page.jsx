@@ -1,14 +1,13 @@
 import AboutPage from '../../src/components/AboutPage';
+import { pageMetadata } from '../../src/utils/seo';
 
-export const metadata = {
-  title: 'About Studio Blindfold | Brand Identity Design Agency',
+export const metadata = pageMetadata({
+  title: 'About Studio Blindfold | Independent Creative & Digital Studio',
   description:
-    'Learn about Studio Blindfold, a brand identity design agency creating visual identity systems, websites, app design, motion, and launch assets for startups and digital businesses.',
-  alternates: {
-    canonical: '/about',
-  },
-};
+    'Meet the founder-led Studio Blindfold team in Karachi, Pakistan, bringing creative direction, full-stack development and motion production together for businesses worldwide.',
+  path: '/about',
+});
 
-export default function Page(props) {
-  return <AboutPage {...props} />;
+export default function Page() {
+  return <AboutPage />;
 }

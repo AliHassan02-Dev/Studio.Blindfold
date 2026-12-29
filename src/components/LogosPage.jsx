@@ -4,7 +4,11 @@ import React, { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { useLayout } from '../context/LayoutContext';
 import GallerySection from './GallerySection';
+import ContactCta from './ContactCta';
+import FooterSection from './FooterSection';
 import { brandingData } from '../data/brandingData';
+import { startAtTop } from '../utils/scroll';
+import './WorkPages.css';
 
 const LogosPage = (props) => {
   const context = useLayout();
@@ -16,12 +20,12 @@ const LogosPage = (props) => {
   const pathname = usePathname();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    startAtTop();
     if (setLoaded) setLoaded(true);
   }, [setLoaded]);
 
   return (
-    <div style={{ paddingTop: '160px', minHeight: '100vh', backgroundColor: 'var(--bg-color)' }}>
+    <div className="work-page">
       <GallerySection
         activeGalleryItem={activeGalleryItem}
         setActiveGalleryItem={setActiveGalleryItem}
@@ -30,7 +34,10 @@ const LogosPage = (props) => {
         titleLine1="logos /"
         titleLine2="brandings"
         isLogosPage={true}
+        titleTag="h1"
       />
+      <ContactCta title="Want a brand that stands out?" service="branding" />
+      <FooterSection />
     </div>
   );
 };

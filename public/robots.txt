@@ -21,5 +21,15 @@ Allow: /
 User-agent: facebookexternalhit
 Allow: /
 
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /dist/
+Disallow: /node_modules/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /dist/
+Disallow: /node_modules/
+
 # Sitemap location
 Sitemap: https://studioblindfold.com/sitemap.xml

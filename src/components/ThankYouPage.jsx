@@ -4,7 +4,9 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useLayout } from '../context/LayoutContext';
+import { wasEnquirySent } from '../utils/contact';
 import FooterSection from './FooterSection';
+import { startAtTop } from '../utils/scroll';
 
 const ThankYouPage = (props) => {
   const context = useLayout();
@@ -13,16 +15,12 @@ const ThankYouPage = (props) => {
   const [fromForm, setFromForm] = useState(true);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    startAtTop();
     if (setLoaded) setLoaded(true);
 
-    const isFromForm = typeof window !== 'undefined' && sessionStorage.getItem('fromForm') === 'true';
-    if (!isFromForm) {
+    if (!wasEnquirySent()) {
       setFromForm(false);
       router.replace('/');
-    } else {
-      // Clear flag after accessing
-      sessionStorage.removeItem('fromForm');
     }
   }, [router, setLoaded]);
 

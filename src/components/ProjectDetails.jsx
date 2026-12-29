@@ -4,12 +4,20 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import gsap from 'gsap';
 import { useLayout } from '../context/LayoutContext';
+import Link from 'next/link';
 import { projectsData } from '../data/projectsData';
+import { contactHref, serviceKeyForProject } from '../utils/contact';
+import { imageProps, videoPoster } from '../utils/media';
+import ContactCta from './ContactCta';
+import FooterSection from './FooterSection';
+import ProjectNotFound from './ProjectNotFound';
+import { startAtTop } from '../utils/scroll';
 import './ProjectDetails.css';
 
 const HOVER_RADIUS    = 220;
 const FULL_RADIUS     = 3000;
 const SWAP_THRESHOLD  = 1600;
+const IMAGE_SIZES     = '(max-width: 600px) calc(100vw - 32px), calc(100vw - 120px)';
 
 const ProjectDetails = (props) => {
   const context = useLayout();
@@ -68,8 +76,13 @@ const ProjectDetails = (props) => {
   useEffect(() => {
     if (!images.length) return;
     const preload = new Image();
+    const { src, srcSet, sizes } = imageProps(images[(currentIndex + 1) % images.length], IMAGE_SIZES);
     preload.decoding = 'async';
-    preload.src = images[(currentIndex + 1) % images.length];
+    if (srcSet) {
+      preload.sizes = sizes;
+      preload.srcset = srcSet;
+    }
+    preload.src = src;
   }, [currentIndex, images]);
 
   const notchRef = useRef(null);
@@ -79,7 +92,7 @@ const ProjectDetails = (props) => {
 
   useEffect(() => {
     setActiveGalleryItem(null);
-    window.scrollTo(0, 0);
+    startAtTop();
 
     if (!project) return;
 
@@ -278,18 +291,7 @@ const ProjectDetails = (props) => {
   }, [project, images]);
 
   if (!project) {
-    return (
-      <div className="section section-project-not-found">
-        <h2>Project Not Found</h2>
-        <button
-          type="button"
-          className="project-nav-fallback"
-          onClick={() => router.push('/')}
-        >
-          Return to Home
-        </button>
-      </div>
-    );
+    return <ProjectNotFound />;
   }
 
   const baseImgSrc   = images[currentIndex];
@@ -320,9 +322,13 @@ const ProjectDetails = (props) => {
     return lines;
   };
 
-  const descLines = splitIntoLines(`${project.projectDescription} At Studio Blindfold, we strip away the unnecessary to uncover the raw identity waiting underneath.`);
+  const descLines = splitIntoLines(project.projectDescription);
+
+  const serviceKey = serviceKeyForProject(project.service);
+  const imageAlt = `${project.projectName} — ${project.service}`;
 
   return (
+    <>
     <section className="section section-project-details">
       <button
         type="button"
@@ -340,8 +346,10 @@ const ProjectDetails = (props) => {
             style={{ backgroundColor: '#000', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
           >
             <video 
+              aria-label={`${project.projectName} — ${project.videoType || project.service}`}
               key={project.projectImage.V1}
               src={project.projectImage.V1} 
+              poster={videoPoster(project, 1280)}
               autoPlay={true} 
               muted={true}
               controls 
@@ -352,9 +360,9 @@ const ProjectDetails = (props) => {
           </div>
         ) : (
           <div
-            className="project-image-container"
+            className={`project-image-container ${images.length === 1 ? 'project-image-container--single' : ''}`}
             ref={imageWrapRef}
-            style={{ cursor: 'none' }}
+            style={images.length > 1 ? { cursor: 'none' } : undefined}
           >
             <svg className="fluid-mask-svg" aria-hidden="true">
               <defs>
@@ -392,14 +400,13 @@ const ProjectDetails = (props) => {
               </defs>
             </svg>
 
-            <img src={baseImgSrc} alt={`${project.projectName}`} className="project-img project-img-base" draggable={false} loading="eager" />
-
-            <div ref={revealLayerRef} className="project-reveal-layer">
-              <img src={revealImgSrc} alt={`${project.projectName}`} className="project-img project-img-reveal" draggable={false} loading="eager" />
-            </div>
+            <img {...imageProps(baseImgSrc, IMAGE_SIZES)} alt={imageAlt} className="project-img project-img-base" draggable={false} loading="eager" />
 
             {images.length > 1 && (
               <>
+                <div ref={revealLayerRef} className="project-reveal-layer">
+                  <img {...imageProps(revealImgSrc, IMAGE_SIZES)} alt={`${imageAlt}, ${revealLabel.toLowerCase()}`} className="project-img project-img-reveal" draggable={false} loading="eager" />
+                </div>
                 <div className={`reveal-label-before ${isHovering ? 'label-hidden' : ''}`}>{baseLabel}</div>
                 <div className={`reveal-label-after ${isHovering ? 'label-show' : ''}`}>{revealLabel}</div>
                 <div className={`toggle-hint ${isAnimating ? 'hint-faded' : ''}`}>
@@ -420,7 +427,7 @@ const ProjectDetails = (props) => {
 
       <div className="project-fixed-notch" ref={notchRef}>
         <div className="notch-left">
-          <h2 className="pd-notch-title" ref={titleRef}>{project.projectName}</h2>
+          <h1 className="pd-notch-title" ref={titleRef}>{project.projectName}</h1>
           <div className="pd-notch-desc" ref={descRef}>
             {descLines.map((line, i) => (
               <div key={i} className="desc-line-wrapper">
@@ -430,18 +437,24 @@ const ProjectDetails = (props) => {
           </div>
         </div>
         <div className="notch-right" ref={notchBtnRef}>
+          <Link href={contactHref(serviceKey)} className="notch-link-btn" data-cta="project-panel">
+            Start a project
+          </Link>
           {project.websiteLink && (
-            <a href={project.websiteLink} target="_blank" rel="noopener noreferrer" className="notch-link-btn">
+            <a href={project.websiteLink} target="_blank" rel="noopener noreferrer" className="notch-link-btn notch-link-btn--ghost">
               <svg className="chain-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
                 <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
               </svg>
-              <span>Visit the website!</span>
+              <span>Visit the website</span>
             </a>
           )}
         </div>
       </div>
     </section>
+    <ContactCta title="Want something like this?" service={serviceKey} projectName={project.projectName} />
+    <FooterSection />
+    </>
   );
 };
 

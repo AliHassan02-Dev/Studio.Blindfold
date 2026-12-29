@@ -2,24 +2,20 @@
 
 import React from 'react';
 import { Mail } from 'lucide-react';
+import Link from 'next/link';
 import { motion, useReducedMotion } from "framer-motion";
 import { useLayout } from '../context/LayoutContext';
+import HeatLogo from './HeatLogo';
+import StudioClock from './StudioClock';
 import "./NewHero.css"
 
-const HeroIcon = "/assets/real/HeroIco .png";
-const heroLogo = "/assets/real/logo.svg";
-const contactEmail = "blindfold.studioz@gmail.com";
-const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${contactEmail}&su=${encodeURIComponent("Project Inquiry")}`;
+const HeroIcon = "/assets/home/hero-icon.webp";
 
 const NewHero = (props) => {
     const context = useLayout();
     const setLoaded = props.setLoaded ?? context.setLoaded;
     const prefersReducedMotion = useReducedMotion();
-    const [logoHover, setLogoHover] = React.useState(false);
-    const [logoTilt, setLogoTilt] = React.useState({
-        rotateX: "0deg",
-        rotateY: "0deg",
-    });
+    const logoRef = React.useRef(null);
 
     React.useEffect(() => {
         if (setLoaded) {
@@ -59,49 +55,40 @@ const NewHero = (props) => {
                 opacity: 0,
                 y: 42,
                 scale: 0.94,
-                clipPath: "inset(0 50% 0 50%)",
                 filter: "blur(16px)",
             },
             animate: {
                 opacity: 1,
                 y: 0,
                 scale: 1,
-                clipPath: "inset(-14% -6% -14% -6%)",
                 filter: "blur(0px)",
             },
         };
 
-    const handleHeroMove = React.useCallback((event) => {
+    const tiltLogo = (rotateX, rotateY) => {
+        logoRef.current?.style.setProperty("--logo-rotate-x", `${rotateX}deg`);
+        logoRef.current?.style.setProperty("--logo-rotate-y", `${rotateY}deg`);
+    };
+
+    const handleHeroMove = (event) => {
+        if (event.pointerType !== "mouse" || prefersReducedMotion) return;
         const bounds = event.currentTarget.getBoundingClientRect();
         const x = (event.clientX - bounds.left) / bounds.width;
         const y = (event.clientY - bounds.top) / bounds.height;
-        const rotateY = (x - 0.5) * 42;
-        const rotateX = (0.5 - y) * 40;
-
-        setLogoTilt({
-            rotateX: `${rotateX}deg`,
-            rotateY: `${rotateY}deg`,
-        });
-    }, []);
+        tiltLogo((0.5 - y) * 34, (x - 0.5) * 38);
+    };
 
     return (
         <div
             className="heroSection"
-            onMouseEnter={() => setLogoHover(true)}
-            onMouseMove={handleHeroMove}
-            onMouseLeave={() => {
-                setLogoHover(false);
-                setLogoTilt({
-                    rotateX: "0deg",
-                    rotateY: "0deg",
-                });
-            }}
+            onPointerMove={handleHeroMove}
+            onPointerLeave={() => tiltLogo(0, 0)}
         >
             <div className="heroWrapper">
                 <motion.img
                     id='heroIcon'
                     src={HeroIcon}
-                    alt="Studio Blindfold hero icon — creative branding and design agency"
+                    alt="Studio Blindfold creative studio icon"
                     className="heroIconMotion"
                     initial={iconIntro.initial}
                     animate={iconIntro.animate}
@@ -131,13 +118,9 @@ const NewHero = (props) => {
                 >
                 <div
                     id='heroLogo'
-                    className={logoHover ? "is-active" : ""}
-                    style={{
-                        "--logo-rotate-x": logoTilt.rotateX,
-                        "--logo-rotate-y": logoTilt.rotateY,
-                    }}
+                    ref={logoRef}
                 >
-                    <img className="heroLogoBase" src={heroLogo} alt="Studio Blindfold logo" />
+                    <HeatLogo />
                 </div>
                 </motion.div>
                 <motion.div
@@ -154,16 +137,22 @@ const NewHero = (props) => {
                             }
                     }
                 >
-                    <a
-                        href={gmailComposeUrl}
-                        className="heroCtaButton"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        <span>let's chat</span>
-                        <Mail size={16} strokeWidth={1.8} aria-hidden="true" />
-                    </a>
+                    <div className="heroPositioning">
+                        <h1>We create brands that refuse to blend in.</h1>
+                    </div>
+                    <div className="heroCtaActions">
+                        <Link href="/contact" className="heroCtaButton">
+                            <span>Start a project</span>
+                            <Mail size={16} strokeWidth={1.8} aria-hidden="true" />
+                        </Link>
+                        <Link href="/work/websites" className="heroWorkLink">View our work</Link>
+                    </div>
                 </motion.div>
+            </div>
+            <div className="heroCorners">
+                <a href="mailto:blindfold.studioz@gmail.com">blindfold.studioz@gmail.com</a>
+                <Link href="/contact" className="heroCorners__open">Open for new projects</Link>
+                <StudioClock />
             </div>
         </div>
     );

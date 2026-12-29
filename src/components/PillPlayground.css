@@ -1,0 +1,25 @@
+.playground { --floor: clamp(460px, min(74svh, 62vw + 220px), 860px); }
+.pills { --size: clamp(44px, 3.25vw + 33px, 100px); position: relative; height: var(--floor); margin: 0; padding: 0; list-style: none; overflow: clip; touch-action: pan-y; user-select: none; }
+.playground { position: relative; }
+/* Without a mouse there is no light to follow, so a violet one rests on the floor. It shines on past it, so the services start without an edge. */
+@media (hover: none) {
+  .playground::before { content: ''; position: absolute; inset: 0 0 calc(clamp(320px, 46vw, 820px) * -0.72); background: radial-gradient(clamp(320px, 46vw, 820px) circle at 50% var(--floor), rgba(73, 1, 255, 0.36), transparent 72%); pointer-events: none; }
+}
+.playground + .section { z-index: 1; background: none; }
+
+.pill { position: absolute; top: 0; left: 0; display: inline-flex; align-items: center; height: var(--size); padding: 0 calc(var(--size) * 0.48); border: 1px solid rgba(255, 255, 255, 0.25); border-top-color: rgba(255, 255, 255, 0.45); border-radius: 999px; background-color: rgba(28, 24, 40, 0.72); background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05)); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.35); color: #fff; font-family: 'Altone Trial', sans-serif; font-size: calc(var(--size) * 0.27); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; visibility: hidden; cursor: grab; will-change: transform; transition: background-color 900ms ease; }
+.pill.is-hit { background-color: #4901ff; transition-duration: 60ms; }
+.pills.is-dragging, .pills.is-dragging .pill { cursor: grabbing; }
+
+@media (hover: hover) {
+  .pill:hover { background-color: #4901ff; transition-duration: 120ms; }
+}
+
+@media (max-width: 699px) {
+  .playground { --floor: clamp(430px, 68svh, 580px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pills { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 12px; height: auto; padding: 72px 20px; }
+  .pill { position: static; visibility: visible; cursor: default; }
+}

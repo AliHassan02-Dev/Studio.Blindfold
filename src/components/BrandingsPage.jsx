@@ -4,6 +4,7 @@ import React, { useEffect } from 'react';
 import { useLayout } from '../context/LayoutContext';
 import GallerySection from './GallerySection';
 import { brandingData } from '../data/brandingData';
+import { startAtTop } from '../utils/scroll';
 
 const BrandingsPage = (props) => {
   const context = useLayout();
@@ -12,11 +13,11 @@ const BrandingsPage = (props) => {
   const setIsGalleryHovered = props.setIsGalleryHovered ?? context.setIsGalleryHovered;
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    startAtTop();
   }, []);
 
   return (
-    <div style={{ paddingTop: '160px', minHeight: '100vh', backgroundColor: 'var(--bg-color)' }}>
+    <div style={{ paddingTop: '160px', minHeight: '100vh' }}>
       <GallerySection
         activeGalleryItem={activeGalleryItem}
         setActiveGalleryItem={setActiveGalleryItem}

@@ -3,9 +3,11 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
-import { X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import PaintTitle from './PaintTitle';
 import './CircularBookCarousel.css';
 import { bookProjects } from '../data/projectsData';
+import { imageProps } from '../utils/media';
 
 const BOOKS = bookProjects
   .filter(book => book.featured)
@@ -31,6 +33,8 @@ const CircularBookCarousel = () => {
   const containerRef = useRef(null);
   const itemsRef = useRef([]);
   const notchRef = useRef(null);
+  // How far the closed stack is fanned out (0 to 1) and which way it leans; follows scroll and pointer
+  const fanRef = useRef({ now: 0, lean: 0, drawn: -1, pointer: null });
   const notchContentRefs = useRef({
     title: null,
     descLines: [],
@@ -73,18 +77,19 @@ const CircularBookCarousel = () => {
       if (!revealedState && !animatingState) {
         const isHovered = hoveredIndex === i;
         const depthOffset = i - (TOTAL_BOOKS - 1) / 2;
+        const { now: fan, lean } = fanRef.current;
         gsap.to(item, {
-          x: depthOffset * 16,
-          y: Math.abs(depthOffset) * 3,
+          x: depthOffset * (6 + fan * (isMobile ? 17 : 46)),
+          y: Math.abs(depthOffset) * (1 + fan * 7) - (isHovered ? 26 : 0),
           z: -i * 30,
-          rotationY: depthOffset * -8,
-          rotationZ: depthOffset * 10,
+          rotationY: depthOffset * -8 * fan + lean * 14,
+          rotationZ: depthOffset * (2 + fan * 9) + lean * 5,
           scale: isHovered ? 1.14 : 1.05,
-          opacity: 1 - (i * 0.1),
-          filter: `brightness(${100 - i * 8}%)`,
-          duration: 0.8,
+          opacity: 1,
+          filter: `brightness(${isHovered ? 108 : 100 - i * 7}%)`,
+          duration: 0.5,
           ease: 'power3.out',
-          zIndex: TOTAL_BOOKS - i,
+          zIndex: isHovered ? 100 : TOTAL_BOOKS - i,
           overwrite: 'auto'
         });
       } else {
@@ -217,6 +222,19 @@ const CircularBookCarousel = () => {
           dragRef.current.lastUpdateRotation = -999;
           dragRef.current.lastUpdateRevealed = false;
         }
+        // The stack opens like a hand of cards as it scrolls in, wider when the pointer is near
+        const fan = fanRef.current;
+        const box = containerRef.current?.getBoundingClientRect();
+        if (box && box.bottom > 0 && box.top < window.innerHeight) {
+          const arrived = Math.min(1, Math.max(0, (window.innerHeight * 0.95 - box.top) / (window.innerHeight * 0.8)));
+          const target = arrived * (fan.pointer ? 1.12 : 0.72);
+          fan.now += (target - fan.now) * 0.09;
+          fan.lean += ((fan.pointer ? fan.pointer.x : 0) - fan.lean) * 0.09;
+          if (Math.abs(fan.now + fan.lean * 0.5 - fan.drawn) > 0.004) {
+            fan.drawn = fan.now + fan.lean * 0.5;
+            updatePositions(0, false, false);
+          }
+        }
       }
       raf = requestAnimationFrame(tick);
     };
@@ -331,6 +349,14 @@ const CircularBookCarousel = () => {
     }
   };
 
+  const step = (direction) => handleBookClick((activeIndex + direction + TOTAL_BOOKS) % TOTAL_BOOKS);
+
+  const followPointer = (event) => {
+    if (event.pointerType !== 'mouse') return;
+    const box = event.currentTarget.getBoundingClientRect();
+    fanRef.current.pointer = { x: ((event.clientX - box.left) / box.width - 0.5) * 2 };
+  };
+
   const splitText = (text) => {
     const words = text.split(' ');
     const lines = [];
@@ -341,13 +367,15 @@ const CircularBookCarousel = () => {
   };
 
   return (
-    <section className="section circular-carousel-section">
-      <div className={`carousel-titles ${isRevealed ? '' : 'carousel-titles--hidden'}`}>
-        <div className="services-subtitle">Explore Collection</div>
-        <h2 className="services-title">Book Gallery</h2>
-      </div>
+    <section className={`section circular-carousel-section ${isRevealed ? 'is-open' : ''}`}>
+      <PaintTitle first="book" last="gallery" />
 
-      <div className="carousel-container" ref={containerRef}>
+      <div
+        className="carousel-container"
+        ref={containerRef}
+        onPointerMove={followPointer}
+        onPointerLeave={() => { fanRef.current.pointer = null; }}
+      >
         <div className="carousel-wheel">
           {BOOKS.map((book, i) => (
             <div
@@ -358,7 +386,7 @@ const CircularBookCarousel = () => {
               onMouseEnter={() => !isRevealed && setHoveredIndex(i)}
               onMouseLeave={() => !isRevealed && setHoveredIndex(null)}
             >
-              <img src={book.cover} alt={book.title} />
+              <img {...imageProps(book.cover, '(max-width: 768px) 360px, 540px')} alt={book.title} loading="lazy" decoding="async" />
             </div>
           ))}
         </div>
@@ -370,6 +398,7 @@ const CircularBookCarousel = () => {
           <button
             ref={(el) => (notchContentRefs.current.close = el)}
             className="notch-close-btn"
+            aria-label="Close the book gallery"
             onClick={runHideSequence}
           >
             <X size={18} />
@@ -401,6 +430,8 @@ const CircularBookCarousel = () => {
             ref={(el) => (notchContentRefs.current.right = el)}
             className="notch-content-right"
           >
+            <button type="button" className="notch-step" aria-label="Previous book" onClick={() => step(-1)}><ChevronLeft size={20} /></button>
+            <button type="button" className="notch-step" aria-label="Next book" onClick={() => step(1)}><ChevronRight size={20} /></button>
             <Link href={`/project/${BOOKS[activeIndex]?.slug}`} className="notch-btn">
               Read More
             </Link>
@@ -409,7 +440,7 @@ const CircularBookCarousel = () => {
       </div>
 
       <div className={`reveal-trigger ${isRevealed ? 'reveal-trigger--hidden' : ''}`}>
-        <button className="click-reveal-btn" onClick={runRevealSequence}>
+        <button className="click-reveal-btn" onClick={() => runRevealSequence()}>
           <div className="mouse-indicator"></div>
           <span>Click to Reveal</span>
         </button>

@@ -1,14 +1,13 @@
 import ContactPage from '../../src/components/ContactPage';
+import { pageMetadata } from '../../src/utils/seo';
 
-export const metadata = {
-  title: 'Contact Studio Blindfold | Start a Brand Identity Design Project',
+export const metadata = pageMetadata({
+  title: 'Contact Studio Blindfold | Start a Creative or Digital Project',
   description:
-    'Contact Studio Blindfold for brand identity design, logo systems, websites, app design, motion graphics, and launch assets for startups and digital businesses.',
-  alternates: {
-    canonical: 'https://studioblindfold.com/contact',
-  },
-};
+    'Tell us about your branding, website, application, motion or publishing project. Request a quote from Studio Blindfold.',
+  path: '/contact',
+});
 
-export default function Page(props) {
-  return <ContactPage {...props} />;
+export default function Page() {
+  return <ContactPage />;
 }

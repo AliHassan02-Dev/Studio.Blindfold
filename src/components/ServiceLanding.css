@@ -1,0 +1,12 @@
+/* New routes only: reuse the authors page typography, buttons and spacing. */
+.service-landing__crumb { color: var(--muted); font-size: 14px; margin-bottom: 30px; }
+.service-landing__hero { max-width: 850px; }
+.service-landing__hero .authors-hero__intro { margin-top: 28px; max-width: 760px; }
+.service-landing__deliverables, .service-landing__links, .service-landing__projects { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px; padding: 0; }
+.service-landing__projects { grid-template-columns: repeat(3,minmax(0,1fr)); margin-bottom: 24px; }
+.service-landing__deliverables li, .service-landing__links li { border-top: 1px solid #393939; padding-top: 20px; }
+.service-landing__deliverables h3, .service-landing__projects h3 { font-size: 24px; margin: 12px 0 8px; }
+.service-landing__deliverables p, .service-landing__links p, .service-landing__projects p { font-size: 16px; line-height: 1.6; color: var(--muted); }
+.service-landing__projects img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #141414; display: block; }
+.service-landing__projects a { color: #fff; text-decoration: none; }
+@media(max-width: 700px) { .service-landing__projects, .service-landing__deliverables, .service-landing__links { grid-template-columns: 1fr; gap: 24px; } }

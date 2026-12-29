@@ -1,14 +1,13 @@
 import WebsitesPage from '../../../src/components/WebsitesPage';
+import { pageMetadata } from '../../../src/utils/seo';
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Web Design & Development Portfolio | Studio Blindfold — Custom Websites for Startups',
   description:
-    "Explore Studio Blindfold's web design and development portfolio. We build custom, conversion-focused websites for startups and tech companies across Silicon Valley, New York, Los Angeles, and Canada.",
-  alternates: {
-    canonical: 'https://studioblindfold.com/work/websites',
-  },
-};
+    "Explore Studio Blindfold's web design and development portfolio. We build custom, conversion-focused websites for startups and tech companies worldwide.",
+  path: '/work/websites',
+});
 
-export default function Page(props) {
-  return <WebsitesPage {...props} />;
+export default function Page() {
+  return <WebsitesPage />;
 }

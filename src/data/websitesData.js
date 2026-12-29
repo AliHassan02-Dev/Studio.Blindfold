@@ -2,15 +2,12 @@ export const websitesData = [
   {
     id: 1,
     slug: "blue-oceans",
-    projectName: "Blueo Oceans",
-    projectDescription: "A dynamic and responsive corporate website for Blueoceans, featuring a modern aesthetic and seamless navigation across all devices.",
+    projectName: "Blue Ocean Strategic Partners",
+    projectDescription: "A dynamic and responsive corporate website for Blue Ocean Strategic Partners, featuring a modern aesthetic and seamless navigation across all devices.",
     thumbnail: "/assets/Projects/Websites/Thumbnails/Blueoceans-Thumbnail.webp",
     service: "Website Development",
-    hasBeforeAfter: true,
-    projectImage: {
-      before: "/assets/Projects/Websites/Before/Blue Oceans(before).png",
-      after: "/assets/Projects/Websites/After/BlueOceans(after).png"
-    },
+    hasBeforeAfter: false,
+    projectImage: "/assets/Projects/Websites/After/BlueOceans(after).png",
     websiteLink: "https://blueoceansp.ai/",
     featured: true
   },
@@ -21,41 +18,32 @@ export const websitesData = [
     projectDescription: "A fully custom web application tailored for 9toFit Coaching, designed to enhance user engagement and streamline the online coaching process.",
     thumbnail: "/assets/Projects/Websites/Thumbnails/9toFit-Thumbnail.webp",
     service: "Website Development",
-    hasBeforeAfter: true,
-    projectImage: {
-      before: "/assets/Projects/Websites/Before/9toFit Coaching(before).png",
-      after: "/assets/Projects/Websites/After/9toFit(After).png"
-    },
+    hasBeforeAfter: false,
+    projectImage: "/assets/Projects/Websites/After/9toFit(After).png",
     websiteLink: "https://9tofit.nl/",
     featured: true
   },
   {
     id: 3,
     slug: "loopylamb",
-    projectName: "Loopylamb",
-    projectDescription: "An engaging e-commerce platform for Loopylamb, focusing on a robust shopping experience from catalog showcasing to secure checkout.",
+    projectName: "The Loopy Lamb",
+    projectDescription: "An engaging e-commerce platform for The Loopy Lamb, focusing on a robust shopping experience from catalog showcasing to secure checkout.",
     thumbnail: "/assets/Projects/Websites/Thumbnails/Loopylamb-Thumbnail.webp",
     service: "Website Development",
-    hasBeforeAfter: true,
-    projectImage: {
-      before: "/assets/Projects/Websites/Before/Loopy(before).jpg",
-      after: "/assets/Projects/Websites/After/Loopy(after).png"
-    },
+    hasBeforeAfter: false,
+    projectImage: "/assets/Projects/Websites/After/Loopy(after).png",
     websiteLink: "https://theloopylambcrochet.com/",
     featured: true
   },
   {
     id: 4,
     slug: "jessica",
-    projectName: "Jessica",
-    projectDescription: "A creative portfolio and personal branding website for Jessica, built to showcase achievements with elegant layouts and interactive elements.",
+    projectName: "Jess L. Jackson",
+    projectDescription: "A creative portfolio and personal branding website for the author Jess L. Jackson, built to showcase achievements with elegant layouts and interactive elements.",
     thumbnail: "/assets/Projects/Websites/Thumbnails/Jessica-Thumbnail.webp",
     service: "Website Development",
-    hasBeforeAfter: true,
-    projectImage: {
-      before: "/assets/Projects/Websites/Before/Jessica(before).png",
-      after: "/assets/Projects/Websites/After/Jessica(after).png"
-    },
+    hasBeforeAfter: false,
+    projectImage: "/assets/Projects/Websites/After/Jessica(after).png",
     websiteLink: "https://jessljackson.com/",
     featured: true
   },
@@ -84,11 +72,8 @@ export const websitesData = [
     projectDescription: "A vibrant online ordering and menu showcase website for MexSabor, designed to drive local customer engagement to their restaurant.",
     thumbnail: "/assets/Projects/Websites/Thumbnails/MexSabor-Thumbnail.webp",
     service: "Website Development",
-    hasBeforeAfter: true,
-    projectImage: {
-      before: "/assets/Projects/Websites/Before/MexSabor(before).jpg",
-      after: "/assets/Projects/Websites/After/MexSabor(after).png"
-    },
+    hasBeforeAfter: false,
+    projectImage: "/assets/Projects/Websites/After/MexSabor(after).png",
     websiteLink: "https://mexsabor.online/",
     featured: true
   },

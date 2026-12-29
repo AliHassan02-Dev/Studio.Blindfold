@@ -50,8 +50,8 @@ const useSEOMeta = ({ title, description, canonical }) => {
     if (twDesc && description) twDesc.setAttribute('content', description);
 
     // Restore homepage values on unmount
-    const originalTitle = 'Brand Identity Design Agency for Startups | Studio Blindfold';
-    const originalDesc = 'Studio Blindfold is a brand identity design agency for startups, SaaS companies, and digital businesses. We create logos, visual identity systems, websites, app design, motion, and launch assets.';
+    const originalTitle = 'Studio Blindfold | Independent Creative & Digital Studio';
+    const originalDesc = 'Studio Blindfold is an independent creative and digital studio for ambitious businesses worldwide. We create brand identities, websites, apps, motion and publishing design.';
     const originalCanonical = 'https://studioblindfold.com/';
 
     return () => {

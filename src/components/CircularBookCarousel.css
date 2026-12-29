@@ -1,27 +1,17 @@
 .circular-carousel-section {
   width: 100%;
-  min-height: 100vh;
-  background-color: var(--bg-color);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   position: relative;
   overflow: hidden;
-  padding: 100px 20px 220px; /* Increased bottom padding */
+  padding: clamp(70px, 9vw, 130px) 20px 64px;
+  min-height: 0;
+  transition: padding-bottom 0.5s ease;
 }
 
-/* Titles */
-.carousel-titles {
-  text-align: center;
-  margin-bottom: 40px;
-  transition: opacity 0.5s ease;
-}
-
-.carousel-titles--hidden {
-  opacity: 0;
-  pointer-events: none;
-}
+.circular-carousel-section.is-open { padding-bottom: 220px; }
 
 /* Container */
 .carousel-container {
@@ -59,8 +49,6 @@
   user-select: none;
   border-radius: 8px;
   overflow: hidden;
-  transition: transform 0.4s cubic-bezier(0.2, 1, 0.3, 1), box-shadow 0.4s ease;
-  /* SHADOW REMOVED */
   box-shadow: none !important;
   transform-origin: center center;
 }
@@ -78,13 +66,6 @@
 .book-item.stacked, 
 .book-item.active {
   box-shadow: none !important;
-}
-
-/* Hover effect for stacked books */
-.book-item.stacked:hover {
-  transform: scale(1.17) translateY(-20px) !important;
-  z-index: 100 !important;
-  filter: brightness(110%) !important;
 }
 
 /* Apple-style Info Notch */
@@ -128,7 +109,7 @@
 
 .notch-title {
   color: #fff;
-  font-family: 'TT Firs Neue Trial', sans-serif;
+  font-family: 'Altone Trial', sans-serif;
   font-size: 20px;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -152,6 +133,9 @@
 }
 
 .notch-content-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   flex-shrink: 0;
   opacity: 0;
 }
@@ -213,8 +197,8 @@
 .click-reveal-btn {
   background: none;
   border: none;
-  color: var(--accent-light);
-  font-family: 'TT Firs Neue Trial', sans-serif;
+  color: #fff;
+  font-family: 'Altone Trial', sans-serif;
   font-size: 14px;
   letter-spacing: 0.3em;
   text-transform: uppercase;
@@ -226,14 +210,27 @@
   transition: color 0.3s ease;
 }
 
-.click-reveal-btn:hover {
+.click-reveal-btn { padding: 10px 24px; border-radius: 20px; }
+.click-reveal-btn:hover { background: #4901ff; }
+.click-reveal-btn:focus-visible, .notch-step:focus-visible, .notch-close-btn:focus-visible, .notch-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.notch-step {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
   color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease;
 }
+.notch-step:hover { background: rgba(255, 255, 255, 0.18); }
 
 .mouse-indicator {
   width: 1px;
   height: 30px;
-  background: var(--accent-color);
+  background: #4901ff;
   position: relative;
 }
 
@@ -259,7 +256,9 @@
   .carousel-container {
     height: 50vh;
   }
+  .circular-carousel-section.is-open { padding-bottom: 300px; }
   .info-notch {
+    bottom: -280px;
     width: 95%;
     padding: 24px;
     flex-direction: column;

@@ -5,9 +5,10 @@ import { useLayout } from '../context/LayoutContext';
 import { websitesData } from '../data/websitesData';
 import Intro from './Intro';
 import GallerySection from './GallerySection';
+import PillPlayground from './PillPlayground';
 import ServicesSection from './ServicesSection';
 import CircularBookCarousel from './CircularBookCarousel';
-import Testimonials from './Testimonials';
+import SelectedWork from './SelectedWork';
 import ContactSection from './ContactSection';
 import FooterSection from './FooterSection';
 import NewHero from './NewHero';
@@ -22,7 +23,7 @@ const Home = (props) => {
   const homepageWebsites = websitesData.slice(0, 7);
 
   return (
-    <>
+    <div className="home">
       <NewHero setLoaded={setLoaded} />
       <Intro />
       <GallerySection
@@ -30,13 +31,15 @@ const Home = (props) => {
         setActiveGalleryItem={setActiveGalleryItem}
         setIsGalleryHovered={setIsGalleryHovered}
         projects={homepageWebsites}
+        hint="Grab one and throw it."
       />
+      <PillPlayground />
       <ServicesSection />
       <CircularBookCarousel />
-      <Testimonials />
+      <SelectedWork />
       <ContactSection />
       <FooterSection />
-    </>
+    </div>
   );
 };
 

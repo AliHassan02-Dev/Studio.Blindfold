@@ -1,301 +1,127 @@
 'use client';
 
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import gsap from 'gsap';
 import './Header.css';
 
-const workLinks = [
+const WORK_LINKS = [
   { to: '/work/websites', label: 'Web & Apps' },
   { to: '/work/book-covers', label: 'Book Design & Publishing' },
   { to: '/work/video-animations', label: '2D-3D Video Animations' },
   { to: '/work/logos-brandings', label: 'Logo/Branding' },
 ];
 
+const LINKS = [
+  { to: '/work/websites', label: 'Work', under: '/work' },
+  { to: '/about', label: 'About' },
+  { to: '/authors', label: 'For Authors' },
+  { to: '/contact', label: 'Contact' },
+];
+
+// The word rolls up and its copy follows from below
+const Roll = ({ children }) => (
+  <span className="roll">
+    <span>{children}</span>
+    <span aria-hidden="true">{children}</span>
+  </span>
+);
+
 const Header = () => {
-  const [isStickyVisible, setIsStickyVisible] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isMobileWorksOpen, setIsMobileWorksOpen] = useState(false);
   const pathname = usePathname();
-  const stickyRef = useRef(null);
-  const contentRef = useRef(null);
-  const mobileMenuRef = useRef(null);
-  const mobilePanelRef = useRef(null);
-  const mobileMenuItemsRef = useRef([]);
+  const isHome = pathname === '/';
+  const [overHero, setOverHero] = useState(true);
+  const [isWorkOpen, setIsWorkOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const closing = useRef(0);
+  const toggleRef = useRef(null);
+  const closeRef = useRef(null);
+
+  // The homepage opens with the big logo, so the small one waits until that has scrolled away
+  useEffect(() => {
+    const update = () => setOverHero(window.scrollY < window.innerHeight * 0.55);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
 
   useEffect(() => {
-    const handleScroll = () => {
-      let threshold = 500;
-
-      if (pathname === '/') {
-        const videoWrap = document.querySelector('.video-wrap');
-        if (videoWrap) {
-          threshold = videoWrap.getBoundingClientRect().top + window.scrollY + videoWrap.offsetHeight;
-        } else {
-          threshold = window.innerHeight;
-        }
-      }
-
-      setIsStickyVisible(window.scrollY > threshold);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
+    setIsMenuOpen(false);
+    setIsWorkOpen(false);
   }, [pathname]);
 
   useEffect(() => {
-    if (!stickyRef.current || !contentRef.current) return;
-
-    const ctx = gsap.context(() => {
-      if (isStickyVisible) {
-        gsap.to(stickyRef.current, {
-          scaleX: 1,
-          opacity: 1,
-          duration: 0.8,
-          ease: 'power4.out',
-        });
-
-        const elements = contentRef.current.children;
-        gsap.fromTo(
-          elements,
-          { y: -15, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.6,
-            stagger: 0.05,
-            ease: 'power3.out',
-            delay: 0.2,
-          }
-        );
-      } else {
-        const elements = contentRef.current.children;
-        gsap.killTweensOf(elements);
-        gsap.to(elements, { opacity: 0, y: -10, duration: 0.2, overwrite: true });
-
-        gsap.to(stickyRef.current, {
-          scaleX: 0.5,
-          opacity: 0,
-          duration: 0.4,
-          ease: 'power3.inOut',
-          overwrite: true
-        });
-      }
-    });
-
-    return () => ctx.revert();
-  }, [isStickyVisible]);
-
-  useEffect(() => {
-    setIsMobileMenuOpen(false);
-    setIsMobileWorksOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    document.body.style.overflow = isMobileMenuOpen ? 'hidden' : '';
+    if (!isMenuOpen) return undefined;
+    const opener = toggleRef.current;
+    const onKey = (event) => { if (event.key === 'Escape') setIsMenuOpen(false); };
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    closeRef.current?.focus({ preventScroll: true });
     return () => {
       document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+      opener?.focus({ preventScroll: true });
     };
-  }, [isMobileMenuOpen]);
+  }, [isMenuOpen]);
 
-  useEffect(() => {
-    if (!mobileMenuRef.current || !mobilePanelRef.current) return;
+  const showWork = () => { clearTimeout(closing.current); setIsWorkOpen(true); };
+  const hideWork = () => { clearTimeout(closing.current); closing.current = setTimeout(() => setIsWorkOpen(false), 160); };
+  useEffect(() => () => clearTimeout(closing.current), []);
 
-    const items = mobileMenuItemsRef.current.filter(Boolean);
-
-    if (isMobileMenuOpen) {
-      gsap.set(mobileMenuRef.current, { pointerEvents: 'auto', display: 'block' });
-      gsap.fromTo(
-        mobileMenuRef.current,
-        { opacity: 0 },
-        { opacity: 1, duration: 0.3, ease: 'power2.out' }
-      );
-      gsap.fromTo(
-        mobilePanelRef.current,
-        { y: -28, opacity: 0, scale: 0.96 },
-        { y: 0, opacity: 1, scale: 1, duration: 0.55, ease: 'power4.out' }
-      );
-      gsap.fromTo(
-        items,
-        { y: 24, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.45, stagger: 0.06, delay: 0.08, ease: 'power3.out' }
-      );
-    } else {
-      const tl = gsap.timeline({
-        onComplete: () => {
-          if (mobileMenuRef.current) {
-            gsap.set(mobileMenuRef.current, { pointerEvents: 'none', display: 'none' });
-          }
-        }
-      });
-
-      tl.to(items, {
-        y: 18,
-        opacity: 0,
-        duration: 0.18,
-        stagger: 0.03,
-        ease: 'power2.in'
-      })
-        .to(
-          mobilePanelRef.current,
-          { y: -18, opacity: 0, scale: 0.98, duration: 0.25, ease: 'power2.inOut' },
-          0
-        )
-        .to(
-          mobileMenuRef.current,
-          { opacity: 0, duration: 0.22, ease: 'power2.inOut' },
-          0.02
-        );
-    }
-  }, [isMobileMenuOpen]);
-
-  const DesktopNav = () => (
-    <>
-      <div className="header-logo">
-        <Link href="/">
-          <img src="/assets/real/logo.svg" alt="Studio Blindfold Logo" />
-        </Link>
-      </div>
-      <nav className="header-nav">
-        <Link href="/" className="nav-link">Home</Link>
-        <Link href="/about" className="nav-link">About</Link>
-        <div className="nav-dropdown-wrapper">
-          <Link href="/work/websites" className="nav-link">Work</Link>
-          <div className="nav-dropdown-menu">
-            {workLinks.map((item) => (
-              <Link key={item.to} href={item.to} className="dropdown-link">
-                {item.label}
-              </Link>
-            ))}
-          </div>
-        </div>
-        <Link href="/contact" className="nav-link">Contact</Link>
-      </nav>
-      <div className="header-cta">
-        <Link href="/contact" className="cta-btn">Get Started</Link>
-      </div>
-    </>
-  );
-
-  const MobileBar = () => (
-    <>
-      <div className="header-logo">
-        <Link href="/">
-          <img src="/assets/real/logo.svg" alt="Studio Blindfold Logo" />
-        </Link>
-      </div>
-      <button
-        type="button"
-        className={`mobile-menu-toggle ${isMobileMenuOpen ? 'is-open' : ''}`}
-        aria-label="Toggle navigation menu"
-        aria-expanded={isMobileMenuOpen}
-        onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-      >
-        <span />
-        <span />
-        <span />
-      </button>
-    </>
-  );
+  const isHere = ({ to, under }) => (under ? pathname?.startsWith(under) : pathname === to);
 
   return (
-    <>
-      <header className="static-header">
-        <div className="header-container header-desktop">
-          <DesktopNav />
-        </div>
-        <div className="header-container header-mobile">
-          <MobileBar />
-        </div>
-      </header>
-
-      <div className="sticky-header-wrapper">
-        <div
-          className="sticky-header-notch"
-          ref={stickyRef}
-          style={{
-            opacity: 0,
-            transform: 'scaleX(0.5)',
-            pointerEvents: isStickyVisible ? 'auto' : 'none'
-          }}
-        >
-          <div className="header-container header-desktop" ref={contentRef}>
-            <DesktopNav />
-          </div>
-          <div className="header-container header-mobile">
-            <MobileBar />
-          </div>
-        </div>
-      </div>
-
-      <div className="mobile-menu-overlay" ref={mobileMenuRef} onClick={() => setIsMobileMenuOpen(false)}>
-        <div className="mobile-menu-panel" ref={mobilePanelRef} onClick={(e) => e.stopPropagation()}>
-          <div className="mobile-menu-top">
-            <span className="mobile-menu-kicker">Navigation</span>
-            <button
-              type="button"
-              className="mobile-menu-close"
-              aria-label="Close navigation menu"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              <span />
-              <span />
-            </button>
-          </div>
-
-          <div className="mobile-menu-links">
-            <Link
-              href="/"
-              className="mobile-nav-link"
-              ref={(el) => (mobileMenuItemsRef.current[0] = el)}
-            >
-              Home
-            </Link>
-            <Link
-              href="/about"
-              className="mobile-nav-link"
-              ref={(el) => (mobileMenuItemsRef.current[1] = el)}
-            >
-              About
-            </Link>
-
-            <div
-              className={`mobile-work-group ${isMobileWorksOpen ? 'is-open' : ''}`}
-              ref={(el) => (mobileMenuItemsRef.current[2] = el)}
-            >
-              <button
-                type="button"
-                className="mobile-work-trigger"
-                onClick={() => setIsMobileWorksOpen((prev) => !prev)}
+    <header className={`site-header ${isHome && overHero ? 'is-over-hero' : ''}`}>
+      {/* This bar inverts whatever passes under it, so it can be read over any picture */}
+      <div className="site-header__bar">
+        <Link href="/" className="site-header__logo">
+          <img src="/assets/real/logo.svg" alt="Studio Blindfold Logo" />
+        </Link>
+        <p className="site-header__what">Independent creative &amp; digital studio</p>
+        <nav className="site-header__nav" aria-label="Main">
+          {LINKS.map((link) => {
+            const isWork = link.label === 'Work';
+            return (
+              <Link
+                key={link.to}
+                href={link.to}
+                className={`nav-link ${isHere(link) ? 'is-here' : ''}`}
+                aria-current={isHere(link) ? 'page' : undefined}
+                {...(isWork && { onMouseEnter: showWork, onMouseLeave: hideWork, onFocus: showWork, onBlur: hideWork })}
               >
-                <span>Work</span>
-                <span className="mobile-work-icon">+</span>
-              </button>
-              <div className="mobile-work-links">
-                {workLinks.map((item) => (
-                  <Link key={item.to} href={item.to} className="mobile-sub-link">
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            <Link
-              href="/contact"
-              className="mobile-nav-link"
-              ref={(el) => (mobileMenuItemsRef.current[3] = el)}
-            >
-              Contact
-            </Link>
-          </div>
-        </div>
+                <Roll>{link.label}</Roll>
+              </Link>
+            );
+          })}
+        </nav>
+        <Link href="/contact" className="cta-btn"><Roll>Get started</Roll></Link>
+        <button type="button" className="mobile-menu-toggle" ref={toggleRef} aria-expanded={isMenuOpen} aria-controls="site-menu" onClick={() => setIsMenuOpen(true)}>
+          Menu
+        </button>
       </div>
-    </>
+
+      <div className={`site-header__work ${isWorkOpen ? 'is-open' : ''}`} onMouseEnter={showWork} onMouseLeave={hideWork} onFocus={showWork} onBlur={hideWork}>
+        {WORK_LINKS.map((link) => <Link key={link.to} href={link.to} className="dropdown-link">{link.label}</Link>)}
+      </div>
+
+      <div className={`mobile-menu-overlay ${isMenuOpen ? 'is-open' : ''}`} id="site-menu" inert={!isMenuOpen} data-lenis-prevent>
+        <div className="mobile-menu-top">
+          <img src="/assets/real/logo.svg" alt="" />
+          <button type="button" className="mobile-menu-close" ref={closeRef} onClick={() => setIsMenuOpen(false)}>Close</button>
+        </div>
+        <nav className="mobile-menu-links" aria-label="Menu">
+          <Link href="/" className="mobile-nav-link">Home</Link>
+          <Link href="/about" className="mobile-nav-link">About</Link>
+          <Link href="/authors" className="mobile-nav-link">For Authors</Link>
+          <Link href="/contact" className="mobile-nav-link">Contact</Link>
+          <div className="mobile-work-links">
+            <p>Our work</p>
+            {WORK_LINKS.map((link) => <Link key={link.to} href={link.to} className="mobile-sub-link">{link.label}</Link>)}
+          </div>
+        </nav>
+        <Link href="/contact" className="ty-btn ty-btn--primary mobile-menu-cta">Start a project</Link>
+      </div>
+    </header>
   );
 };
 

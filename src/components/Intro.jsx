@@ -1,6 +1,8 @@
 'use client';
 
 import React from 'react';
+import CatchUs from './CatchUs';
+import CrookedLine from './CrookedLine';
 
 // Visually hidden utility — invisible to users, fully readable by search engines & screen readers
 const srOnly = {
@@ -20,30 +22,31 @@ const Intro = ({ isPage = false }) => {
     <section
       id="about"
       className={`section section-intro ${isPage ? 'section-page' : ''}`}
-      aria-label="About Studio Blindfold — Brand Identity and Creative Agency"
+      aria-label="About Studio Blindfold — Independent Creative & Digital Studio"
     >
       <div className="introContainer">
 
-        {/* Visually hidden H1 — primary SEO keyword signal for Google */}
-        <h1 style={srOnly}>
-          Studio Blindfold — Brand Identity Design Agency | Web Development, App Development &amp; Book Cover Design | Silicon Valley, New York, Los Angeles &amp; Canada
-        </h1>
+        {isPage && <h1 style={srOnly}>About Studio Blindfold — Independent Creative &amp; Digital Studio</h1>}
 
         <div className="daredevil-wrapper anim-fade-up">
           <p className="daredevil-text">WE'RE THE DAREDEVIL IN DESIGN</p>
-          <img src="/assets/real/eye.avif" alt="Studio Blindfold creative eye icon — branding and design agency" className="daredevil-icon" />
-          <p className="catch-us-text">catch us</p>
+          <CatchUs />
         </div>
 
         <h2 className="intro-heading anim-fade-up">
           many brands look good<br />
-          but don't feel right.
+          <CrookedLine>{"but don't feel right."}</CrookedLine>
         </h2>
         <p className="intro-paragraph anim-fade-up">
-          At Studio Blindfold, we don't just design—we expose.<br />
-          We tear through the surface to reveal the raw, unfiltered soul of your brand.<br />
-          Through brand identity design, web development, app development, and content built on instinct,<br />
-          we craft work for startups and tech companies that doesn't just look good—it feels dangerous.
+          {isPage ? (
+            <>Studio Blindfold is an independent creative and digital studio led by Faham Hassan.<br />
+              Based in Karachi, Pakistan, we work with ambitious businesses internationally.<br />
+              Our team brings creative direction, full-stack development and motion production together, from the first idea to the finished experience.</>
+          ) : (
+            <>At Studio Blindfold, we don't just design—we expose.<br />
+              From identity to digital experiences and motion, we turn ambitious ideas into bold realities.<br />
+              We work with emerging brands, established businesses and creative partners worldwide.</>
+          )}
         </p>
       </div>
     </section>

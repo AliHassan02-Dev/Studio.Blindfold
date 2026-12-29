@@ -7,7 +7,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "optimize-images": "node scripts/optimize-images.mjs",
+    "share-images": "node scripts/share-images.mjs",
+    "author-covers": "node scripts/author-covers.mjs",
+    "service-images": "node scripts/service-images.mjs",
+    "case-images": "node scripts/case-images.mjs",
+    "small-images": "node scripts/small-images.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",

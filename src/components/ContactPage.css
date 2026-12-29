@@ -1,0 +1,26 @@
+/* The contact page: the same form as on the homepage, larger and without its box */
+.section-form.section-page { padding-top: clamp(150px, 14vw, 230px); }
+.section-page .form-title { justify-content: center; margin-bottom: clamp(56px, 6.6vw, 116px); font-size: clamp(2.7rem, 9.4vw, 10.5rem); line-height: 0.95; letter-spacing: -0.045em; text-align: center; }
+.section-page .form-container { max-width: none; margin-bottom: clamp(90px, 10vw, 170px); padding: 0; border: 0; border-radius: 0; background: none; }
+.section-page .form-container h3 { margin-bottom: 34px; font-family: 'Altone Trial', sans-serif; font-size: clamp(1.5rem, 2.3vw, 2.5rem); line-height: 1.1; letter-spacing: -0.035em; }
+.section-page .quote-form, .section-page .form-row { gap: 34px; }
+.section-page .form-group { min-width: 0; }
+.section-page .form-group label { color: #b5b5b5; font-size: 15px; }
+.section-page .field-error { margin-top: 9px; font-size: 15px; letter-spacing: 0; color: #ff6b6b; }
+.section-page .form-group :is(input, select, textarea) { padding: 10px 0 14px; border-bottom-color: rgba(255, 255, 255, 0.28); font-size: clamp(17px, 1.35vw, 21px); }
+.section-page .form-group :is(input, select, textarea):focus { border-bottom-color: #4901ff; box-shadow: 0 1px 0 #4901ff; }
+.section-page .submit-btn { min-height: 62px; border-radius: 999px; font-size: 16px; }
+
+.contact-direct { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; font-style: normal; font-size: clamp(16px, 1.25vw, 19px); }
+.contact-direct a { padding: 4px 0; color: #fff; text-decoration: underline; text-decoration-color: #4901ff; text-decoration-thickness: 2px; text-underline-offset: 6px; overflow-wrap: anywhere; }
+.contact-direct a:hover { text-decoration-color: #fff; }
+.contact-direct a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.contact-direct__clock { margin: 14px 0 0; color: #b5b5b5; font-variant-numeric: tabular-nums; }
+
+@media (min-width: 980px) {
+  .section-page .formContainer { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(32px, 5vw, 96px); max-width: 1440px; }
+  .section-page :is(.form-title, .vigilante-brand) { grid-column: 1 / -1; }
+}
+@media (max-width: 979px) {
+  .contact-direct { margin-bottom: 56px; }
+}

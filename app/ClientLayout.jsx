@@ -9,9 +9,13 @@ import { usePathname } from 'next/navigation';
 
 import Loader from '../src/components/Loader';
 import CustomCursor from '../src/components/CustomCursor';
+import DotGrid from '../src/components/DotGrid';
 import Header from '../src/components/Header';
 import PageTransition from '../src/components/PageTransition';
+import WhatsAppChat from '../src/components/WhatsAppChat';
 import { LayoutProvider } from '../src/context/LayoutContext';
+import { markArrived, startAtTop } from '../src/utils/scroll';
+import { contactEventForLink, track } from '../src/utils/track';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -32,8 +36,10 @@ export default function ClientLayout({ children }) {
         }, 100);
       }
     } else if (typeof window !== 'undefined') {
-      window.scrollTo(0, 0);
+      startAtTop();
     }
+
+    markArrived();
 
     // Auto-dismiss loader after short delay as a safeguard
     const timer = setTimeout(() => {
@@ -41,6 +47,21 @@ export default function ClientLayout({ children }) {
     }, 400);
     return () => clearTimeout(timer);
   }, [pathname]);
+
+  // Record clicks on every contact link: contact page, WhatsApp, email and phone
+  useEffect(() => {
+    const onClick = (event) => {
+      const link = event.target.closest?.('a[href]');
+      const name = link && contactEventForLink(link);
+      if (!name) return;
+      track(name, {
+        page: window.location.pathname,
+        placement: link.dataset.cta || (link.closest('header, .sticky-header-wrapper, .mobile-menu-overlay') ? 'header' : link.closest('footer') ? 'footer' : 'page'),
+      });
+    };
+    document.addEventListener('click', onClick, true);
+    return () => document.removeEventListener('click', onClick, true);
+  }, []);
 
   // Prevent scroll when gallery modal is open
   useEffect(() => {
@@ -132,6 +153,7 @@ export default function ClientLayout({ children }) {
   return (
     <LayoutProvider value={layoutContextValue}>
       <div className="layout-container">
+        <DotGrid />
         <Loader loaded={loaded} />
 
         <CustomCursor
@@ -144,6 +166,8 @@ export default function ClientLayout({ children }) {
         <AnimatePresence mode="wait" initial={false}>
           <PageTransition key={pathname}>{children}</PageTransition>
         </AnimatePresence>
+
+        <WhatsAppChat />
       </div>
     </LayoutProvider>
   );

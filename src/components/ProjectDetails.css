@@ -10,7 +10,6 @@
 
 .section-project-details {
   padding: 132px 60px 140px;
-  background-color: #0a0a0a;
   min-height: 100vh;
   color: #fff;
   position: relative;
@@ -126,6 +125,11 @@
   position: relative;
   z-index: 1;
   filter: saturate(0.8) brightness(0.88);
+}
+
+/* One finished design: show its true colours, with nothing to reveal */
+.project-image-container--single .project-img-base {
+  filter: none;
 }
 
 /* Reveal Layer */
@@ -286,7 +290,8 @@
    FIXED BOTTOM LIQUID GLASS NOTCH
    ═══════════════════════════════════════════════════════════════ */
 .project-fixed-notch {
-  position: fixed;
+  /* Anchored to the project section, so it never covers the contact band or footer */
+  position: absolute;
   bottom: 24px;
   left: 50%;
   transform: translateX(-50%) scaleX(0);
@@ -330,7 +335,7 @@
 }
 
 .pd-notch-title {
-  font-family: 'TT Firs Neue Trial', 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Altone Trial', 'Helvetica Neue', Arial, sans-serif;
   font-size: 1.6rem;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -364,6 +369,9 @@
 
 .notch-right {
   flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   opacity: 0;
   transform: translateY(10px);
 }
@@ -372,6 +380,7 @@
 .notch-link-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 12px;
   padding: 14px 28px;
   background: #fff;
@@ -391,6 +400,18 @@
   transform: translateY(-2px);
   box-shadow: 0 8px 25px rgba(255, 255, 255, 0.25);
   background: #f0f0f0;
+}
+
+.notch-link-btn--ghost {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: none;
+}
+
+.notch-link-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: none;
 }
 
 .chain-icon {
@@ -425,7 +446,6 @@
   align-items: center;
   justify-content: center;
   gap: 24px;
-  background-color: #050505;
   color: #fff;
 }
 
@@ -445,8 +465,11 @@
     align-items: flex-start;
     padding: 20px 24px;
     gap: 20px;
-    bottom: 16px;
-    width: calc(100% - 32px);
+    /* Below the artwork instead of on top of it */
+    position: relative;
+    bottom: auto;
+    width: 100%;
+    margin-top: 16px;
   }
 
   .pd-notch-desc {
