@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from '../src/utils/contact';
 import './globals.css';
 import './app.css';
 import Script from 'next/script';
@@ -66,23 +67,15 @@ const organizationSchema = {
   image: `${SITE_URL}/assets/share/studio-blindfold.jpg`,
   description:
     'Studio Blindfold is an independent creative and digital studio for ambitious businesses worldwide. We create brand identities, websites, apps, motion and publishing design.',
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Karachi',
-    addressRegion: 'Sindh',
-    addressCountry: 'PK',
-  },
   founder: { '@type': 'Person', '@id': SITE_URL + '/#founder', name: 'Faham Hassan', jobTitle: 'Founder and Creative Director', worksFor: { '@id': ORGANIZATION_ID } },
   areaServed: 'Worldwide',
   hasOfferCatalog: { '@id': SITE_URL + '/services#catalog' },
-  email: 'blindfold.studioz@gmail.com',
-  telephone: '+923463308679',
+  email: CONTACT_EMAIL,
   // Add `sameAs: [...]` with the studio's social profile addresses once they are live.
   contactPoint: [
     {
       '@type': 'ContactPoint',
-      telephone: '+923463308679',
-      email: 'blindfold.studioz@gmail.com',
+      email: CONTACT_EMAIL,
       contactType: 'customer service',
       areaServed: 'Worldwide',
       availableLanguage: 'English',

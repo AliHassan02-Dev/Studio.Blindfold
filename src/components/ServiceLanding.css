@@ -9,4 +9,20 @@
 .service-landing__deliverables p, .service-landing__links p, .service-landing__projects p { font-size: 16px; line-height: 1.6; color: var(--muted); }
 .service-landing__projects img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #141414; display: block; }
 .service-landing__projects a { color: #fff; text-decoration: none; }
+.launch-offers__grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+.launch-offer { display:grid; grid-template-columns:minmax(130px,.75fr) minmax(0,1.25fr); overflow:hidden; background:#111; border:1px solid #393939; border-radius:18px; }
+.launch-offer__image { position:relative; min-height:100%; background:#171717; overflow:hidden; }
+.launch-offer__image img { display:block; width:100%; height:100%; min-height:280px; object-fit:cover; transition:transform .35s ease; }
+.launch-offer__image:hover img { transform:scale(1.04); }
+.launch-offer__image span { position:absolute; left:12px; bottom:12px; padding:7px 10px; background:#4901ff; color:#fff; font-size:12px; }
+.launch-offer__copy { padding:clamp(18px,2vw,28px); }
+.launch-offer__audience { color:#b8a6ff!important; font-size:12px!important; letter-spacing:.04em; }
+.launch-offer__copy h3 { font-size:clamp(24px,2.5vw,34px); font-weight:400; margin:8px 0; }
+.launch-offer__copy>p:not(.launch-offer__audience) { color:var(--muted); font-size:15px; line-height:1.5; }
+.launch-offer__copy ul { list-style:none; padding:0; margin:18px 0 22px; display:grid; gap:8px; }
+.launch-offer__copy li { color:#eee; font-size:14px; }
+.launch-offer__copy li::before { content:'•'; color:#a68aff; margin-right:9px; }
+.launch-offer .ty-btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 16px; text-decoration:none; }
 @media(max-width: 700px) { .service-landing__projects, .service-landing__deliverables, .service-landing__links { grid-template-columns: 1fr; gap: 24px; } }
+@media(max-width: 900px) { .launch-offers__grid { grid-template-columns:1fr; } }
+@media(max-width: 520px) { .launch-offer { grid-template-columns:1fr; } .launch-offer__image img { min-height:190px; max-height:240px; } }

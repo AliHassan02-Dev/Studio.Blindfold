@@ -4,9 +4,18 @@ import { servicePages, servicePath, studioQuestions } from '../data/servicePages
 import { contactHref } from '../utils/contact';
 import { videoPoster } from '../utils/media';
 import ContactCta from './ContactCta';
+import { GuideLinks } from './GuidePages';
 import FooterSection from './FooterSection';
 import './AuthorsPage.css';
 import './ServiceLanding.css';
+
+const launchOffers = [
+  { name:'Author Launch', audience:'For authors preparing to publish or promote a title.', includes:['Book cover design','Author website','Launch visuals'], focus:'Bring the book and author presence together.', service:'book-cover', slug:'author-website-design', work:'/work/book-covers', image:'/assets/small/the-heirs-of-sarah.webp' },
+  { name:'Brand Launch', audience:'For a new business or a brand ready for a clearer identity.', includes:['Logo system','Visual identity','Brand guidelines'], focus:'Create a consistent starting point across brand touchpoints.', service:'branding', slug:'branding', work:'/work/logos-brandings', image:'/assets/small/zetara-finance-branding.webp' },
+  { name:'Digital Launch', audience:'For businesses that need a connected brand and website.', includes:['Brand identity','Website design','Website development'], focus:'Move from visual direction to a working business website.', service:'website', slug:'web-design', work:'/work/websites', image:'/assets/small/blue-oceans.webp' },
+  { name:'E-commerce Launch', audience:'For product businesses building or refreshing an online store.', includes:['Storefront design','Product pages','Cart and checkout scope'], focus:'Plan the brand and shopping experience as one project.', service:'website', slug:'woocommerce-development', work:'/work/websites', image:'/assets/small/loopylamb.webp' },
+  { name:'Creative Partnership', audience:'For agencies needing dependable project-based creative support.', includes:['Branding and design','Web and digital','Motion production'], focus:'Agree on workflow, confidentiality and handover around your brief.', service:'multiple', slug:'white-label-design-services', work:'/about', image:'/assets/small/merchandise-me.webp' },
+];
 
 const Questions = ({ questions }) => <section className="authors-section authors-questions">
   <div className="authors-section__head"><h2>Good to know before you start</h2></div>
@@ -25,7 +34,7 @@ export default function ServiceLanding({ service }) {
       <section className="service-landing__hero">
         <h1 className="authors-hero__title">{service?.name || 'Creative & digital services'}</h1>
         <div className="authors-hero__intro">
-          <p>{service?.intro || 'Studio Blindfold is an independent creative and digital studio based in Karachi, Pakistan. We work with businesses, agencies, authors and publishers worldwide across branding, websites, apps, motion and books.'}</p>
+          <p>{service?.intro || 'Studio Blindfold is an independent creative and digital studio working with businesses, agencies, authors and publishers worldwide across branding, websites, apps, motion and books.'}</p>
           <div className="authors-hero__actions"><Link className="ty-btn ty-btn--primary" href={contactHref(service?.key)} data-cta="service-top">Get a quote</Link><Link className="ty-btn ty-btn--ghost" href={service?.work || '/about'}>See our work</Link></div>
         </div>
       </section>
@@ -50,9 +59,20 @@ export default function ServiceLanding({ service }) {
         <section className="authors-section"><div className="authors-section__head"><h2>Explore related services</h2></div><ServiceLinks omit={service.slug}/></section>
       </> : <>
         <section className="authors-section"><div className="authors-section__head"><h2>What we do</h2></div><ServiceLinks/></section>
+        <section className="authors-section launch-offers" aria-labelledby="launch-offers-title">
+          <div className="authors-section__head"><h2 id="launch-offers-title">Start with a clear brief.</h2><p>Defined starting points for common project needs. We confirm the final deliverables, schedule and quote after reviewing your brief.</p></div>
+          <div className="launch-offers__grid">{launchOffers.map(offer => <article className="launch-offer" key={offer.name}>
+            <Link className="launch-offer__image" href={offer.work}><img src={offer.image} alt={`Portfolio example for ${offer.name}`} loading="lazy" decoding="async"/><span>Explore work ↗</span></Link>
+            <div className="launch-offer__copy"><p className="launch-offer__audience">{offer.audience}</p><h3>{offer.name}</h3><p>{offer.focus}</p>
+              <ul>{offer.includes.map(item => <li key={item}>{item}</li>)}</ul>
+              <Link className="ty-btn ty-btn--primary" href={`/contact?service=${offer.service}&package=${offer.slug}`} data-cta={`package-${offer.slug}`}>Discuss this package</Link>
+            </div>
+          </article>)}</div>
+        </section>
         <section className="authors-section"><div className="authors-section__head"><h2>Meet the team</h2></div><ul className="service-landing__deliverables"><li><h3>Faham Hassan</h3><p>Founder and creative director — creative direction, technology, marketing and publishing.</p></li><li><h3>Full-stack development</h3><p>Website and application implementation.</p></li><li><h3>Video production</h3><p>Motion design, animation and video production.</p></li></ul><Link className="authors-link" href="/about">More about Studio Blindfold →</Link></section>
       </>}
       <Questions questions={service?.questions || studioQuestions}/>
+      <GuideLinks related={service ? (service.slug === 'book-design' ? '/authors' : servicePath(service.slug)) : undefined}/>
     </main>
     <ContactCta service={service?.key} title="Let's make something together."/>
     <FooterSection/>

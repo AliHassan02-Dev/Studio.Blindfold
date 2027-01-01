@@ -40,7 +40,7 @@ const Intro = ({ isPage = false }) => {
         <p className="intro-paragraph anim-fade-up">
           {isPage ? (
             <>Studio Blindfold is an independent creative and digital studio led by Faham Hassan.<br />
-              Based in Karachi, Pakistan, we work with ambitious businesses internationally.<br />
+              We work with ambitious businesses internationally.<br />
               Our team brings creative direction, full-stack development and motion production together, from the first idea to the finished experience.</>
           ) : (
             <>At Studio Blindfold, we don't just design—we expose.<br />

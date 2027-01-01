@@ -78,7 +78,7 @@ export const STEPS = [
   },
   {
     title: 'Get a quote',
-    text: 'We typically reply within 24–48 hours, with a price or a question or two.',
+    text: 'We review the project brief and follow up with a quote or questions to clarify the scope.',
   },
   {
     title: 'See the design',
@@ -107,7 +107,7 @@ export const QUESTIONS = [
   },
   {
     question: 'Do you work with authors in other countries?',
-    answer: 'Yes. We’re based in Karachi, Pakistan, and work with clients worldwide by email and WhatsApp.',
+    answer: 'Yes. We work with authors worldwide and coordinate projects through email and scheduled calls.',
   },
   {
     question: 'Can you design covers for Amazon KDP and IngramSpark?',

@@ -60,9 +60,7 @@ const ThankYouPage = (props) => {
 
           {/* Body */}
           <p className="ty-body">
-            Thanks for reaching out! We review every inquiry personally and
-            typically respond within <strong>24&ndash;48 hours</strong>. We'll
-            hit your inbox soon to say hi and discuss your project.
+            Thanks for reaching out. We’ll review the project details and follow up by email to discuss next steps.
           </p>
 
           {/* Info chips */}

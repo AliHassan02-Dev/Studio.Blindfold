@@ -1,4 +1,5 @@
 'use client';
+import { CONTACT_EMAIL } from '../utils/contact';
 
 import React from 'react';
 import Link from 'next/link';
@@ -14,6 +15,7 @@ const STUDIO = [
   ['/about', 'About'],
   ['/authors', 'For Authors'],
   ['/services', 'Services'],
+  ['/guides', 'Guides'],
   ['/contact', 'Contact'],
 ];
 
@@ -38,8 +40,7 @@ const FooterSection = () => (
       <div className="footer-list footer-list--contact anim-fade-up" itemScope itemType="https://schema.org/Organization">
         <meta itemProp="name" content="Studio Blindfold" />
         <h2>Get in touch</h2>
-        <a href="mailto:blindfold.studioz@gmail.com" itemProp="email">blindfold.studioz@gmail.com</a>
-        <a href="tel:+923463308679" itemProp="telephone">+92 346 3308679</a>
+        <a href={`mailto:${CONTACT_EMAIL}`} itemProp="email">{CONTACT_EMAIL}</a>
       </div>
     </div>
     <div className="footer-bottom">

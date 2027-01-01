@@ -3,14 +3,17 @@
 import React, { useState, useRef, useId, useEffect } from 'react';
 import emailjs from '@emailjs/browser';
 import { useRouter } from 'next/navigation';
-import { SERVICES, markEnquirySent, whatsAppUrl } from '../utils/contact';
+import { CONTACT_EMAIL, SERVICES, markEnquirySent } from '../utils/contact';
 import { track } from '../utils/track';
 import PaintShots from './PaintShots';
-import StudioClock from './StudioClock';
 
 const SERVICE_ID  = 'service_f9tt0v9';
 const TEMPLATE_ID = 'template_vsf0lnp';   // updated template ID
 const PUBLIC_KEY  = 'MsWLGKJhQrCnjUHj6';
+const PACKAGE_NAMES = {
+  'author-website-design':'Author Launch', branding:'Brand Launch', 'web-design':'Digital Launch',
+  'woocommerce-development':'E-commerce Launch', 'white-label-design-services':'Creative Partnership',
+};
 
 const INIT_FORM = {
   firstName: '',
@@ -26,6 +29,14 @@ const INIT_FORM = {
 const ContactSection = ({ isPage = false }) => {
   const TitleTag = isPage ? 'h1' : 'h2';
   const formRef = useRef(null);
+  const started = useRef(false);
+  const submitting = useRef(false);
+  const formPlacement = isPage ? 'contact_page' : 'homepage';
+  const trackStart = () => {
+    if (started.current) return;
+    started.current = true;
+    track('quote_form_start', { form_placement: formPlacement });
+  };
   const uid = useId();
   const router = useRouter();
   const [fields, setFields] = useState(INIT_FORM);
@@ -34,8 +45,14 @@ const ContactSection = ({ isPage = false }) => {
 
   // Links from the portfolio pre-select the service, e.g. /contact?service=website
   useEffect(() => {
-    const service = SERVICES[new URLSearchParams(window.location.search).get('service')];
-    if (service) setFields((prev) => ({ ...prev, service: prev.service || service }));
+    const params = new URLSearchParams(window.location.search);
+    const service = SERVICES[params.get('service')];
+    const packageName = PACKAGE_NAMES[params.get('package')];
+    if (service || packageName) setFields((prev) => ({
+      ...prev,
+      service: prev.service || service || '',
+      projectBrief: prev.projectBrief || (packageName ? `I’m interested in the ${packageName} package. Please help me scope it for my project.` : ''),
+    }));
   }, []);
 
   const validate = () => {
@@ -58,6 +75,8 @@ const ContactSection = ({ isPage = false }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitting.current) return;
+    trackStart();
     const errs = validate();
     if (Object.keys(errs).length) {
       setErrors(errs);
@@ -69,6 +88,7 @@ const ContactSection = ({ isPage = false }) => {
       return;
     }
 
+    submitting.current = true;
     setStatus('sending');
 
     // Build the template variables to match EmailJS template exactly:
@@ -90,6 +110,7 @@ const ContactSection = ({ isPage = false }) => {
       // GA4's standard event name for a new lead. No personal details are included.
       track('generate_lead', {
         method: 'contact_form',
+        form_placement: formPlacement,
         service: fields.service,
         budget: fields.budget || 'Not specified',
       });
@@ -100,8 +121,9 @@ const ContactSection = ({ isPage = false }) => {
       router.push('/thank-you');
     } catch (err) {
       console.error('EmailJS error:', err);
+      submitting.current = false;
       setStatus('error');
-      track('form_send_failed');
+      track('form_send_failed', { form_placement: formPlacement });
     }
   };
 
@@ -118,19 +140,6 @@ const ContactSection = ({ isPage = false }) => {
       </span>
     );
 
-  // If sending fails, the visitor can carry on in WhatsApp without retyping anything.
-  const whatsAppFallback = whatsAppUrl(
-    [
-      `Hi! I'm ${fields.firstName || 'interested in a project'}.`,
-      fields.service && `I need: ${fields.service}`,
-      fields.budget && `Budget (USD): ${fields.budget}`,
-      fields.timeline && `Timeline: ${fields.timeline}`,
-      fields.projectBrief,
-    ]
-      .filter(Boolean)
-      .join('\n')
-  );
-
   return (
     <section id="contact" className={`section section-form ${isPage ? 'section-page' : ''}`}>
       <PaintShots />
@@ -141,15 +150,14 @@ const ContactSection = ({ isPage = false }) => {
         </TitleTag>
         {isPage && (
           <address className="contact-direct anim-fade-up">
-            <a href="mailto:blindfold.studioz@gmail.com">blindfold.studioz@gmail.com</a>
-            <a href={whatsAppUrl()} target="_blank" rel="noopener noreferrer" data-cta="contact-page">WhatsApp +92 346 3308679</a>
-            <StudioClock className="contact-direct__clock" />
+            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
           </address>
         )}
         <div className="form-container anim-fade-up">
           <h3>Tell us about your project</h3>
+          <p className="form-intro">Share the essentials to get started. Budget and timing are optional; we can shape the scope together.</p>
 
-          <form className="quote-form" ref={formRef} onSubmit={handleSubmit} noValidate>
+          <form className="quote-form" ref={formRef} onSubmit={handleSubmit} onFocusCapture={trackStart} noValidate>
             <div className="form-row">
               <div className="form-group">
                 <label htmlFor={`${uid}-firstName`}>Name *</label>
@@ -183,7 +191,7 @@ const ContactSection = ({ isPage = false }) => {
 
             <div className="form-row">
               <div className="form-group">
-                <label htmlFor={`${uid}-phone`}>Phone / WhatsApp</label>
+                  <label htmlFor={`${uid}-phone`}>Phone (optional)</label>
                 <input
                   type="tel"
                   id={`${uid}-phone`} name="phone"
@@ -253,8 +261,8 @@ const ContactSection = ({ isPage = false }) => {
                   <path d="M12 8v4m0 4h.01"/>
                 </svg>
                 <span>
-                  Your message didn&apos;t send, but nothing you typed is lost. Try again, or{' '}
-                  <a href={whatsAppFallback} target="_blank" rel="noopener noreferrer">send it on WhatsApp</a>.
+                  Your message didn&apos;t send, but nothing you typed is lost. Please try again or email{' '}
+                  <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
                 </span>
               </div>
             )}
@@ -273,7 +281,7 @@ const ContactSection = ({ isPage = false }) => {
                 'REQUEST A QUOTE'
               )}
             </button>
-            <p className="form-note">We typically reply within 24–48 hours.</p>
+            <p className="form-note">We’ll review your brief and follow up to discuss the scope.</p>
           </form>
         </div>
 

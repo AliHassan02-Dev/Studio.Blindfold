@@ -7,6 +7,15 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const nextConfig = {
   reactStrictMode: true,
   outputFileTracingRoot: __dirname,
+  async redirects() {
+    return [
+      {
+        source: '/services/white-label',
+        destination: '/services/white-label-design-services',
+        permanent: true,
+      },
+    ];
+  },
   images: {
     unoptimized: true,
   },

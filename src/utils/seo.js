@@ -40,6 +40,7 @@ const WORK_PAGES = {
 // by `npm run share-images`.
 export const projectShareImage = (project) =>
   videoPoster(project, 1200)?.replace('q_auto,f_auto', 'h_630,c_pad,b_black,q_auto,f_jpg') ??
+  project.shareImage ??
   `/assets/share/projects/${project.slug}.jpg`;
 
 // Facts about a project for search engines. Everything here is also shown on the page.

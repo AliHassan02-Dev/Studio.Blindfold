@@ -12,7 +12,6 @@ export const contactEventForLink = (link) => {
   const url = new URL(link.href, window.location.href);
   if (url.protocol === 'mailto:') return 'email_click';
   if (url.protocol === 'tel:') return 'phone_click';
-  if (url.hostname === 'wa.me') return 'whatsapp_click';
   if (url.origin === window.location.origin && url.pathname === '/contact') return 'contact_cta_click';
   return null;
 };

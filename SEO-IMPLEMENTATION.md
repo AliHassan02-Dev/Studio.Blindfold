@@ -1,43 +1,41 @@
-# Studio Blindfold — Search visibility update
+# Studio Blindfold — Search and conversion implementation
 
-Based on the December 29, 2026 latest uploaded source. Existing source assets,
-animations, GSAP, Lenis, page transitions, gallery and contact functionality
-are preserved. The only visible changes to existing routes are updated portfolio
-copy, two useful author FAQs and a Services link in the existing footer.
+This document describes the current local project. Deploying the build and verifying live provider data are separate steps.
 
-## Included
-- 26 artwork-specific book-cover descriptions and 39 video descriptions based on
-  existing titles, formats and the confirmed trailer durations in authorsData.js.
-- Seven service landing pages and /services, with visible FAQs, selected portfolio
-  examples, links, deliverables and enquiry CTAs, using the existing author-page
-  typography/buttons and scoped layout CSS.
-- Canonical metadata, Service/FAQPage/BreadcrumbList/OfferCatalog structured data,
-  WebPage and VideoObject data, and linked founder/organization entity information.
-- Dynamic sitemap, expanded llms.txt, explicit search crawler permissions,
-  meaningful image/video labels.
-- No third-party analytics replacement, deployment, new dependency or changes
-  to training crawler permissions.
+## Current implementation
 
-## Start locally
-From the project root, run npm install (or npm ci) then npm run dev.
-Open http://localhost:3000. For production testing: npm run build && npm run start.
-Review /services, /services/branding, /services/web-design, /services/ecommerce,
- /services/animation, /services/app-development, /services/book-design,
- /services/white-label and the existing routes.
+- Artwork-specific descriptions for the existing book covers and video projects.
+- 16 service landing pages with unique descriptions, FAQs, deliverables, portfolio links and enquiry calls to action.
+- A services directory with five productized starting offers and a form that preselects the chosen service and package.
+- A permanent redirect from the duplicate `/services/white-label` URL to `/services/white-label-design-services`.
+- Canonical metadata, Service / FAQPage / BreadcrumbList / OfferCatalog structured data, WebPage and VideoObject data, and linked studio/founder entities.
+- Dynamic sitemap, `llms.txt`, crawler permissions and useful image/video labels.
+- GA4 lead-event code, including `quote_form_start`, `contact_cta_click` and `generate_lead`. No form PII is sent as analytics event parameters.
+- Client reviews with ratings and links to confirmed client work where matched; category examples are labeled as general service work.
+- Contact and author copy no longer promises a 24–48-hour response. The AI-readable project summary no longer describes MexSabor as an ordering site or Zetara as website work.
+- Existing animations, source assets, page transitions, gallery, contact form and project detail behavior remain part of the build.
 
-## Before deployment / external work
-- Approve service descriptions and pricing/timing wording, agency partnership
-  availability and claims. No invented testimonials, results or social links.
-- Verify official social profile URLs before adding Organization.sameAs.
-- Confirm actual video transcripts, publication dates, durations and captions;
-  add uploadDate only when verified. VideoObject entries without uploadDate are
-  descriptive schema, not necessarily eligible for Google video rich results.
-- Confirm rights, project briefs, outcomes and testimonials before expanding
-  case studies. Existing three case studies remain unchanged.
-- Verify production robots.txt, sitemap, canonicals and all external media.
-- Verify Google Search Console property, submit sitemap and inspect URLs.
-- Verify Bing Webmaster Tools and monitor indexing / AI Performance if available.
-- Measure production Core Web Vitals, real devices and contact conversions.
-- Track actual organic leads and search impressions, not invented GEO scores.
-- llms.txt and FAQ schema are informational; neither guarantees rankings,
-  rich results or AI citations. No fake reviews, doorway pages or hidden text.
+## Local review
+
+From the project root, run:
+
+```sh
+npm ci
+npm run dev
+```
+
+Open `http://localhost:3000`. Useful routes include `/services`, `/services/author-website-design`, `/services/book-cover-design`, `/services/woocommerce-development`, `/services/white-label-design-services`, `/about`, `/guides` and the project pages.
+
+For a production build, run `npm run build` and then `npm run start`.
+
+## Production checks still needed
+
+- Verify the contact email and EmailJS destination. The current Gmail fallback remains until the branded inbox is created, authenticated and tested.
+- In GA4 DebugView, verify the event sequence for a successful enquiry and check key-event settings for duplicate conversions. No live form was submitted as part of this local build.
+- In Google Search Console, check queries, pages, countries, indexing, sitemap processing and Core Web Vitals; submit the sitemap if needed.
+- Verify Bing Webmaster Tools and production crawler access.
+- Review service and guide copy, links, media, mobile layouts and the contact journey on the deployed site.
+- Add social profile references, client logos or external partner claims only after confirming the destination and permissions.
+- Plan the CRM destination before building a lead dashboard; the current form sends email and does not store a pipeline.
+
+Structured data, `llms.txt` and guide pages provide descriptive signals but do not guarantee search rankings, rich results or AI citations. Use actual Search Console, analytics and lead data to guide future expansion.

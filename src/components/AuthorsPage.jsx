@@ -7,6 +7,7 @@ import { contactHref } from '../utils/contact';
 import { videoPoster } from '../utils/media';
 import BookCover from './BookCover';
 import ContactCta from './ContactCta';
+import { GuideLinks } from './GuidePages';
 import CoverPicker from './CoverPicker';
 import FooterSection from './FooterSection';
 import './AuthorsPage.css';
@@ -146,11 +147,11 @@ const AuthorsPage = () => (
           ))}
         </dl>
       </section>
+      <GuideLinks related="/authors" />
     </div>
     <ContactCta
       title="Got a book on the way?"
       service="book-cover"
-      whatsAppMessage="Hi! I'm an author and I'd like to talk about my book 👋"
     />
     <FooterSection />
   </>

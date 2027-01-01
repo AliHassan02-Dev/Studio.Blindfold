@@ -14,6 +14,7 @@ const WORK_LINKS = [
 
 const LINKS = [
   { to: '/work/websites', label: 'Work', under: '/work' },
+  { to: '/services', label: 'Services', under: '/services' },
   { to: '/about', label: 'About' },
   { to: '/authors', label: 'For Authors' },
   { to: '/contact', label: 'Contact' },
@@ -111,6 +112,7 @@ const Header = () => {
         </div>
         <nav className="mobile-menu-links" aria-label="Menu">
           <Link href="/" className="mobile-nav-link">Home</Link>
+          <Link href="/services" className="mobile-nav-link">Services</Link>
           <Link href="/about" className="mobile-nav-link">About</Link>
           <Link href="/authors" className="mobile-nav-link">For Authors</Link>
           <Link href="/contact" className="mobile-nav-link">Contact</Link>

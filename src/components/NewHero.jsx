@@ -1,4 +1,5 @@
 'use client';
+import { CONTACT_EMAIL } from '../utils/contact';
 
 import React from 'react';
 import { Mail } from 'lucide-react';
@@ -6,7 +7,6 @@ import Link from 'next/link';
 import { motion, useReducedMotion } from "framer-motion";
 import { useLayout } from '../context/LayoutContext';
 import HeatLogo from './HeatLogo';
-import StudioClock from './StudioClock';
 import "./NewHero.css"
 
 const HeroIcon = "/assets/home/hero-icon.webp";
@@ -139,6 +139,7 @@ const NewHero = (props) => {
                 >
                     <div className="heroPositioning">
                         <h1>We create brands that refuse to blend in.</h1>
+                        <p>Brand identity, websites, apps, motion and publishing design for businesses, authors and agency teams worldwide.</p>
                     </div>
                     <div className="heroCtaActions">
                         <Link href="/contact" className="heroCtaButton">
@@ -150,9 +151,8 @@ const NewHero = (props) => {
                 </motion.div>
             </div>
             <div className="heroCorners">
-                <a href="mailto:blindfold.studioz@gmail.com">blindfold.studioz@gmail.com</a>
+                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
                 <Link href="/contact" className="heroCorners__open">Open for new projects</Link>
-                <StudioClock />
             </div>
         </div>
     );

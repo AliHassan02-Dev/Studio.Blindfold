@@ -858,7 +858,15 @@ body { overflow: visible; overflow-x: clip; }
 .form-container h3 {
   font-size: 1.25rem;
   font-weight: 400;
-  margin-bottom: 24px;
+  margin-bottom: 10px;
+}
+
+.form-intro {
+  max-width: 660px;
+  margin: 0 0 24px;
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.55;
 }
 
 .quote-form {

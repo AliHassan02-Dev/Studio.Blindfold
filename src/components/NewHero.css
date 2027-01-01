@@ -139,6 +139,7 @@
 }
 .heroPositioning { text-align: center; color: #fff; max-width: 100%; }
 .heroPositioning h1 { font-family: 'Altone Trial', sans-serif; font-weight: 400; font-size: clamp(22px, 2.6vw, 38px); line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; margin: 0 0 8px; }
+.heroPositioning p { max-width: 680px; margin: 0 auto; color: rgba(255,255,255,.76); font-size: clamp(14px, 1.15vw, 17px); line-height: 1.45; text-wrap: balance; }
 .heroCtaActions { display: flex; gap: 20px; align-items: center; justify-content: center; flex-wrap: wrap; }
 .heroWorkLink { font-size: 13px; color: #dedede; text-decoration: underline; text-underline-offset: 5px; }
 .heroWorkLink:focus-visible, .heroCtaButton:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }

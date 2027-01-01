@@ -1,10 +1,4 @@
-export const WHATSAPP_NUMBER = '923463308679'; // +92 country code for Pakistan
-
-const DEFAULT_WHATSAPP_MESSAGE =
-  "Hi! I found you on your website and I'd love to discuss a project 👋";
-
-export const whatsAppUrl = (message = DEFAULT_WHATSAPP_MESSAGE) =>
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'blindfold.studioz@gmail.com';
 
 // Services offered in the enquiry form. The key is used in links: /contact?service=website
 export const SERVICES = {

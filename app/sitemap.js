@@ -1,3 +1,4 @@
+import { guides, guidePath } from '../src/data/guides';
 import { projectsData } from '../src/data/projectsData';
 import { servicePages, servicePath } from '../src/data/servicePages';
 import { SITE_URL } from '../src/utils/seo';
@@ -8,6 +9,8 @@ const PAGES = [
   '/contact',
   '/authors',
   '/services',
+  '/guides',
+  ...guides.map(g => guidePath(g.slug)),
   ...servicePages.map(({ slug }) => servicePath(slug)),
   '/work/websites',
   '/work/book-covers',

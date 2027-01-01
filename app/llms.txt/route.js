@@ -1,3 +1,5 @@
+import { CONTACT_EMAIL } from '../../src/utils/contact';
+import { guides, guidePath } from '../../src/data/guides';
 import { SITE_URL } from '../../src/utils/seo';
 import { servicePages, servicePath } from '../../src/data/servicePages';
 
@@ -7,24 +9,27 @@ export const dynamic = 'force-static';
 export function GET() {
   const text = `# Studio Blindfold
 
-> Studio Blindfold is an independent creative and digital studio led by Faham Hassan and based in Karachi, Pakistan. It designs brand identities, websites and apps, video and animation, and books for businesses and authors worldwide.
+> Studio Blindfold is an independent creative and digital studio led by Faham Hassan. It designs brand identities, websites and apps, video and animation, and books for businesses and authors worldwide.
 
-Email: blindfold.studioz@gmail.com
-Phone and WhatsApp: +92 346 3308679
-Typical reply time: 24–48 hours
+Email: ${CONTACT_EMAIL}
 
 ## Services
 
 ${servicePages.map(s=>`- [${s.name}](${SITE_URL}${servicePath(s.slug)}): ${s.description}`).join('\n')}
 - [For authors](${SITE_URL}/authors): Book covers, full print jackets and book trailers.
 
+## Guides
+
+${guides.map(g=>`- [${g.title}](${SITE_URL}${guidePath(g.slug)}): ${g.description}`).join('\n')}
+
 ## Selected work
 
+- [9toFit Coaching](${SITE_URL}/project/9tofit): Custom website experience for a coaching business, including its performance scan and online coaching platform.
 - [Blue Salon](${SITE_URL}/project/blue-salon-branding): Brand identity in Arabic and English for a luxury store in Qatar, from gift tags to shop windows.
 - [The Loopy Lamb](${SITE_URL}/project/loopylamb): Online shop for a handmade crochet brand in Texas.
-- [Zetara Finance](${SITE_URL}/project/zetara-finance-branding): New logo, stationery and website design for a business lender.
+- [Zetara Finance](${SITE_URL}/project/zetara-finance-branding): New logo, colours and stationery for a small-business lender.
 - [Jess L. Jackson](${SITE_URL}/project/jessica): Website for a novelist, plus covers for two of the novels.
-- [MexSabor](${SITE_URL}/project/mexsabor): Menu and ordering website for a Mexican restaurant in Fresno, California.
+- [MexSabor](${SITE_URL}/project/mexsabor): Restaurant website for the menu, catering, location and gallery.
 - [Shoe Cookie](${SITE_URL}/project/shoe-cookie): A 45-second animated trailer for a book.
 
 ## Questions and answers
@@ -43,11 +48,11 @@ We quote for each project, because a logo, a website and a video are different a
 
 ### How do I start?
 
-Send us the contact form or a WhatsApp message with what you want made, any examples you like and your deadline. We typically reply within 24–48 hours.
+Send us the contact form with what you want made, any examples you like and your deadline. We review the brief and follow up to discuss the scope.
 
-### Where are you based?
+### Do you work with international clients?
 
-In Karachi, Pakistan. The studio is led by Faham Hassan, and we work with businesses and authors worldwide by email and WhatsApp.
+Yes. We work with businesses, agencies, authors and publishers worldwide, coordinating through email and scheduled calls.
 
 ## More
 

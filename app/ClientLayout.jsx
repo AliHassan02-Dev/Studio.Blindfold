@@ -12,7 +12,6 @@ import CustomCursor from '../src/components/CustomCursor';
 import DotGrid from '../src/components/DotGrid';
 import Header from '../src/components/Header';
 import PageTransition from '../src/components/PageTransition';
-import WhatsAppChat from '../src/components/WhatsAppChat';
 import { LayoutProvider } from '../src/context/LayoutContext';
 import { markArrived, startAtTop } from '../src/utils/scroll';
 import { contactEventForLink, track } from '../src/utils/track';
@@ -48,7 +47,7 @@ export default function ClientLayout({ children }) {
     return () => clearTimeout(timer);
   }, [pathname]);
 
-  // Record clicks on every contact link: contact page, WhatsApp, email and phone
+  // Record clicks on contact page and email links.
   useEffect(() => {
     const onClick = (event) => {
       const link = event.target.closest?.('a[href]');
@@ -167,7 +166,6 @@ export default function ClientLayout({ children }) {
           <PageTransition key={pathname}>{children}</PageTransition>
         </AnimatePresence>
 
-        <WhatsAppChat />
       </div>
     </LayoutProvider>
   );

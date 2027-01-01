@@ -87,5 +87,18 @@ export const websitesData = [
     hasBeforeAfter: false,
     projectImage: "/assets/Projects/Websites/Design Only/TONAL BALANCE.webp",
     featured: true
+  },
+  {
+    id: 8,
+    slug: "amigos-maler",
+    projectName: "Amigos Maler GmbH",
+    projectDescription: "A service-led digital experience for a painting and renovation company, bringing service discovery, property care and project enquiries into one customer journey.",
+    thumbnail: "https://amigos-maler-latest.vercel.app/assets/home/why-amigos-project.webp",
+    service: "Website Design & Development",
+    hasBeforeAfter: false,
+    projectImage: "https://amigos-maler-latest.vercel.app/assets/home/why-amigos-project.webp",
+    shareImage: "https://amigos-maler-latest.vercel.app/assets/home/why-amigos-project.webp",
+    websiteLink: "https://amigos-maler-latest.vercel.app/",
+    featured: true
   }
 ];
